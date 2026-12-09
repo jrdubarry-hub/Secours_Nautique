@@ -1,0 +1,1514 @@
+html
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f8">
+<title>Unité Nautique 65</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#171c52;--muted:#59637d;--line:#e4e1db;--blue:#1e5aa8;--indigo:#23196b;--red:#e62e4d;--sh:0 5px 16px rgba(23,28,82,.08)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(160deg,#dde4f2,#ede9e4 55%,#dfeef5);color:var(--ink);font:14.5px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0 0 9px}h1{font-size:1.5rem}h2{font-size:1.16rem}h3{font-size:.98rem}
+small,.muted{color:var(--muted)}a{color:var(--blue);overflow-wrap:anywhere;font-weight:600}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3c82d6;outline-offset:2px}
+
+.phone-shell{width:100%;max-width:440px;min-height:100dvh;margin:0 auto;background:linear-gradient(180deg,#eff4ff,var(--bg) 170px,var(--bg));position:relative}
+@media(min-width:470px){.phone-shell{box-shadow:0 0 46px rgba(23,28,82,.16)}}
+.top-accent{height:5px;background:linear-gradient(90deg,#10b981,#38bdf8,#6366f1,#ec4899,#f59e0b)}
+.top{padding:14px 15px 10px}.top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hero-date{font-size:1.56rem;font-weight:900;line-height:1.12;margin:0 0 4px;letter-spacing:-.025em}
+.hero-sub{font-size:.88rem;color:var(--muted);font-weight:550}.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-round,.avatar-round{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;position:relative}
+.icon-round{border:1px solid rgba(23,28,82,.07);background:#fff;box-shadow:0 4px 12px rgba(23,28,82,.11);font-size:1.15rem}
+.avatar-round{border:0;background:linear-gradient(135deg,#2d1f7a,#4a32a8);color:#fff;font-weight:800;font-size:.88rem;box-shadow:0 4px 12px rgba(45,31,122,.3)}
+.bell-badge{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:.69rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.role-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sub-banner{border-radius:18px;padding:12px 14px;margin:0 0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#151945;box-shadow:0 4px 12px rgba(23,28,82,.07)}
+.sub-banner h2{margin:0;font-size:1.1rem;font-weight:850}.sub-banner small{display:block;color:rgba(21,25,69,.76);font-weight:600;font-size:.78rem}
+main{padding:2px 15px calc(98px + env(safe-area-inset-bottom))}
+
+.flash-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 15px;margin:0 0 13px;border-radius:999px;border:0;background:linear-gradient(90deg,#e52549,#f74b68);color:#fff;font-size:.89rem;font-weight:750;text-align:left;box-shadow:0 7px 18px rgba(229,37,73,.28)}
+.flash-pill small{display:block;color:#ffe3e9;font-weight:500;font-size:.77rem}
+.flash-edit{flex-shrink:0;background:rgba(255,255,255,.24);color:#fff;border:0;border-radius:99px;padding:4px 9px;font-size:.76rem;font-weight:700}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 14px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/.96;min-height:102px;padding:11px 10px 10px 11px;border:1px solid rgba(255,255,255,.55);border-radius:20px;text-align:left;color:#141842;box-shadow:0 6px 15px rgba(23,28,82,.1);transition:transform .12s}
+.tile:active{transform:scale(.96)}.tile-top{display:flex;align-items:flex-start;justify-content:space-between;gap:3px}
+.tile-title{font-weight:850;font-size:clamp(.74rem,3.2vw,.86rem);line-height:1.15;overflow-wrap:break-word}
+.tile-pen{font-size:.68rem;opacity:.78;flex-shrink:0}.tile-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto}
+.tile-count{min-width:27px;height:27px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.95);color:#151942;font-weight:850;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(23,28,82,.12)}
+.tile-count.alert{background:#dc1b42;color:#fff}.tile-count.empty{visibility:hidden}
+.tile-ico{font-size:1.88rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(23,28,82,.14))}
+.t-train{background:linear-gradient(145deg,#9af4df,#64e3c8)}.t-inter{background:linear-gradient(145deg,#ffa4ae,#ff7e8f)}
+.t-ops{background:linear-gradient(145deg,#ffd39f,#ffb86c)}.t-staff{background:linear-gradient(145deg,#d7c0ff,#b898ff)}
+.t-kit{background:linear-gradient(145deg,#ffaadf,#ff85cc)}.t-req{background:linear-gradient(145deg,#ffea85,#ffd54f)}
+.t-map{background:linear-gradient(145deg,#9ceef2,#65d9e6)}.t-meteo{background:linear-gradient(145deg,#a8dcff,#77c2ff)}
+.t-hist{background:linear-gradient(145deg,#c9d9ff,#9db8ff)}
+
+.card{background:var(--card);border:1px solid rgba(23,28,82,.07);border-radius:18px;padding:13px 14px;margin:0 0 11px;box-shadow:var(--sh);overflow-wrap:anywhere}
+.card-wx{background:linear-gradient(145deg,#fff,#eaf5ff);border:1px solid #cce3fb}
+.card-hydro{background:linear-gradient(145deg,#fff,#e7fbf7);border:1px solid #bceee4}
+.card-pending{background:linear-gradient(145deg,#fffdf0,#fff3cc);border:2px solid #f0b429}
+.card-code{background:linear-gradient(145deg,#f5f2ff,#e9e2ff);border:1px solid #c9b8ff}
+.card-tap{display:block;width:100%;text-align:left;color:inherit;font:inherit}.card-tap:active{transform:scale(.99)}
+
+.login-wrap{padding:24px 16px}
+.login-hero{background:linear-gradient(135deg,#1d3c8a,#1d6eb5 55%,#16a3a3);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 10px 24px rgba(29,60,138,.24)}
+.login-hero h1{margin:0 0 4px;color:#fff;font-size:1.48rem}.login-hero p{margin:0;color:rgba(255,255,255,.9);font-size:.88rem}
+.note{padding:9px 11px;border-radius:12px;background:#eaf2fe;color:#213e66;font-size:.85rem}
+.note.ok{background:#daf5e3;color:#0e592d;border:1px solid #7dd69d}
+.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.between{justify-content:space-between}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+
+.disc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.disc-tab{min-height:34px;padding:5px 11px;border-radius:999px;font-size:.8rem;font-weight:800;border:2px solid transparent;background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(23,28,82,.07)}
+.disc-tab.active{box-shadow:0 0 0 2px var(--ink),0 4px 10px rgba(23,28,82,.16)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:9px 0}
+.calendar .dayname{text-align:center;color:var(--muted);font-size:.74rem;font-weight:800}
+.day{min-height:42px;min-width:0;padding:2px;border:1.5px solid var(--line);border-radius:10px;background:#faf9f6;color:var(--ink);font-weight:800;font-size:.86rem}
+.day.has-session{border-width:2px;box-shadow:0 2px 5px rgba(23,28,82,.12)}
+.day.today{box-shadow:inset 0 0 0 2px var(--indigo)}.day[aria-pressed=true]{outline:3px solid var(--indigo);outline-offset:-1px}
+.legend{display:flex;gap:5px;flex-wrap:wrap}
+
+.info-box{background:#f2f7ff;border:1px solid #cfe0f9;border-radius:13px;padding:9px 11px;margin:8px 0;font-size:.84rem}
+.info-box p{margin:4px 0 0}.info-obs{margin-top:6px;padding-top:6px;border-top:1px dashed #bdd4f5}
+.qa-box{margin-top:10px;padding:10px 11px;border-radius:14px;background:#f8f7fc;border:1px solid #dfdcf2}
+.qa-list{list-style:none;padding:0;margin:7px 0 0;display:flex;flex-direction:column;gap:6px}
+.qa-msg{padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #e6e3f2;font-size:.83rem}
+.qa-msg.trainer{background:#f1edff;border-color:#c8bbf7;border-left:4px solid #5935c9}
+.qa-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;font-size:.74rem}
+.notif-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:7px;font-size:.83rem}
+.notif-item.unread{background:#eef5ff;border-color:#9dc2f5;border-left:4px solid var(--blue)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.86rem;margin:8px 0}
+.kv dt{color:var(--muted);font-weight:650}.kv dd{margin:0;font-weight:700}
+
+/* Bleu = Garde | Vert = Repos | Rouge = Indisponible */
+.op-garde,.btn[data-act="reply"][data-val="garde"]{--opc:#124da3;--opf:#cfe4ff;--opb:#2b7ae4}
+.op-repos,.btn[data-act="reply"][data-val="repos"]{--opc:#0b6e3c;--opf:#c9f6dd;--opb:#1fa860}
+.op-non,.btn[data-act="reply"][data-val="non"]{--opc:#a8152d;--opf:#ffd1da;--opb:#e2304e}
+.op,.btn[data-act="reply"]{color:var(--opc);background:var(--opf);border:1.5px solid var(--opb)}
+.btn[data-act="reply"].selected,.btn.op-solid{color:#fff;background:var(--opc);border-color:var(--opc)}
+
+.slots{display:flex;gap:6px;padding:4px 0 10px;overflow-x:auto}
+.hour{flex:0 0 96px;min-height:92px;padding:6px 5px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:.82rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.hour.op{border-width:2px}.hour-time{font-size:.95rem;font-weight:900;line-height:1.1}
+.hour-my{font-size:.68rem;font-weight:850;padding:1px 6px;border-radius:99px;background:var(--opc);color:#fff}
+.counts{display:flex;justify-content:center;gap:3px;width:100%}
+.counts span{flex:1;text-align:center;border-radius:6px;padding:2px;font-size:.69rem;font-weight:850;border:1px solid var(--opb);background:var(--opf);color:var(--opc)}
+
+.recap-wrap{overflow-x:auto;margin-top:8px;border-radius:13px;border:1px solid var(--line);background:#fff}
+table.recap6{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem}
+table.recap6 th,table.recap6 td{padding:7px 6px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;vertical-align:middle;min-width:78px}
+table.recap6 th:last-child,table.recap6 td:last-child{border-right:0}table.recap6 tr:last-child td{border-bottom:0}
+table.recap6 thead th{background:#f2f5fb;font-weight:800;line-height:1.2}
+table.recap6 .sticky-col{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:110px;max-width:135px;border-right:2px solid #cfd6e3}
+table.recap6 thead .sticky-col{background:#eaf0fa;z-index:3}table.recap6 tr.totals-row td{background:#f8fafd;padding:5px 4px}
+table.recap6 td.cell-full{font-weight:850;color:var(--opc);background:var(--opf)}table.recap6 td.cell-empty{color:#b2bac9}
+.cell-stack{display:flex;flex-direction:column;gap:3px;align-items:center}
+.mini-tag{display:inline-block;border-radius:6px;padding:1px 5px;font-size:.68rem;font-weight:850;white-space:nowrap;border:1px solid var(--opb);background:var(--opf);color:var(--opc)}
+.tot-badges{display:flex;justify-content:center;gap:3px;flex-wrap:wrap}
+
+.shift-box{border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-top:8px;background:#fafbfe}
+.shift-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;padding:5px 8px;margin-top:5px;border-radius:10px;font-size:.82rem;border-left:4px solid var(--opb);background:var(--opf);color:var(--opc)}
+.shift-line strong{white-space:nowrap}
+.agent-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.9);color:var(--ink);border-radius:8px;padding:2px 7px;font-weight:700;font-size:.78rem}
+.agent-chip small{color:var(--muted);font-weight:600}.range-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+
+.feed-box{margin-top:10px;padding:10px 11px;border-radius:14px;background:#f7f9fd;border:1px solid #dbe4f2}
+.feed-list{list-style:none;padding:0 0 0 11px;margin:7px 0 0;border-left:3px solid #6b9be0}
+.feed-list li{padding:5px 0 6px;font-size:.83rem}.feed-list li+li{border-top:1px dashed #d7e1ef}
+.feed-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.74rem;color:var(--muted)}
+.feed-form{display:flex;gap:6px;margin-top:8px}.feed-form input{margin:0;min-height:38px;font-size:.84rem}
+.icon-del{background:none;border:0;color:var(--muted);font-weight:800;padding:0 4px;line-height:1}
+
+.wx-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.wx-mini{background:rgba(255,255,255,.92);border:1px solid #d5e6f8;border-radius:12px;padding:7px 5px;text-align:center}
+.wx-mini.now{background:#dceeff;border-color:#3a82d6}.wx-mini .ico{font-size:1.25rem;line-height:1.2}
+.wx-mini strong{display:block;font-size:.82rem}.wx-mini small{display:block;font-size:.7rem;line-height:1.2}
+.wx-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.wx-slot{background:#f5faff;border:1px solid #d7e7f8;border-radius:13px;padding:9px}.wx-slot.now{background:#e1f0ff;border-color:#3a82d6}
+.wx-slot-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.wx-big{font-size:1.45rem;line-height:1}.wx-temp{font-size:1rem;font-weight:850}.wx-rain{color:#15569c;font-weight:700}
+.hydro-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(23,28,82,.08)}
+.hydro-row:first-of-type{border-top:0;padding-top:4px}.hydro-val{font-size:1.22rem;font-weight:900;color:#0e5888;line-height:1.1}
+.spark{display:block;width:100%;height:36px;margin-top:6px;background:#eef7ff;border-radius:8px}
+
+.btn{min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:#fff;font-weight:650}
+.btn-sm{min-height:34px;padding:5px 10px;font-size:.82rem}
+.primary{background:linear-gradient(135deg,#1f5aa6,#2870cc);color:#fff;border-color:#1f5aa6}
+.danger{background:linear-gradient(135deg,#e52549,#cc1838);color:#fff;border-color:#cc1838}
+.success{background:linear-gradient(135deg,#13854d,#0f6e3f);color:#fff;border-color:#0f6e3f}
+.block{width:100%;margin-top:6px}
+label{display:block;font-weight:650;font-size:.88rem;margin:0 0 10px}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;min-height:41px;margin-top:4px;padding:7px 10px;border:1px solid #c5cedb;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}.check{display:flex;gap:8px;align-items:center;min-height:34px;font-weight:600}
+.check input{width:18px;height:18px;accent-color:var(--blue)}
+
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#eeecf6;color:var(--ink);padding:3px 9px;font-size:.75rem;font-weight:750}
+.pill.admin{background:#e8ddff;color:#4b24b8;border:1px solid #ccb8ff}
+.pill.sav{background:#ccf5f2;color:#09585c;border:1px solid #5bc3c7}
+.pill.plongeur{background:#d9e1ff;color:#203382;border:1px solid #7d94ea}
+.pill.red{background:#fddce2;color:#9c162a;border:1px solid #f08fa0}
+.pill.orange{background:#ffe6c4;color:#944105;border:1px solid #f0ad62}
+.pill.green{background:#d2f5de;color:#0f6331;border:1px solid #72cf94}
+.pill.grey{background:#ebeff4;color:#4c596e}
+.list{list-style:none;padding:0;margin:6px 0 0}.list>li{padding:9px 0;border-top:1px solid var(--line)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:4px 0}
+.table-wrap{overflow-x:auto;margin-top:6px;border-radius:12px;border:1px solid var(--line)}
+table.grid{width:100%;border-collapse:collapse;background:#fff;font-size:.82rem}
+table.grid th,table.grid td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.grid th{background:#f1f4fa;font-weight:750;white-space:nowrap}table.grid tr:last-child td{border-bottom:0}
+.roster-row{border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;background:#fafbfe}
+
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:30;background:#fff;border-top:1px solid rgba(23,28,82,.08);box-shadow:0 -4px 18px rgba(23,28,82,.09);padding-bottom:env(safe-area-inset-bottom)}
+nav .nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px 6px}
+nav button{position:relative;background:none;border:0;color:var(--muted);padding:4px 2px 2px;font-size:.7rem;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav .nav-ico{position:relative;width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem}
+nav .ni-home{background:#e2eeff}nav .ni-train{background:#d6f7ec}nav .ni-kit{background:#ffe0f2}nav .ni-hist{background:#e4ecff}
+nav .nav-dot{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:.65rem;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+nav [aria-current=page]{color:var(--indigo)}nav [aria-current=page] .nav-ico{outline:2px solid var(--blue);outline-offset:1px}
+nav .declare{color:var(--red)}
+nav .declare .nav-ico{width:52px;height:52px;margin-top:-22px;border-radius:50%;background:linear-gradient(145deg,#f53d5c,#cc1635);color:#fff;font-size:1.5rem;box-shadow:0 6px 18px rgba(229,45,75,.44),0 0 0 4px #fff}
+
+.photo{display:block;width:100%;max-height:260px;object-fit:contain;background:#eef2f6;border-radius:12px;margin:8px 0}
+dialog{width:min(calc(100% - 24px),416px);max-height:86vh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:20px;color:var(--ink);background:#fff;box-shadow:0 20px 50px rgba(23,28,82,.24)}
+dialog::backdrop{background:rgba(17,25,48,.55)}
+#toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:max-content;max-width:min(90vw,404px);padding:10px 15px;border-radius:12px;background:var(--indigo);color:#fff;font-weight:600;font-size:.86rem;box-shadow:0 8px 22px rgba(23,28,82,.28)}
+#dialogMessage:not(:empty){margin:7px 0;color:#a31c2e;font-weight:650}
+#map{height:340px;margin:8px 0 11px;border-radius:16px;background:#e6ecf2;border:1px solid var(--line);isolation:isolate}
+#printout{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#fff;color:#000;font:9.5pt/1.35 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>:not(#printout){display:none!important}#printout{display:block!important}
+  #printout .print-head{border-bottom:2px solid #171c52;padding-bottom:8px;margin-bottom:10px}
+  #printout h1{font-size:14pt;margin:0 0 3px;color:#171c52}
+  #printout table{border-collapse:collapse;width:100%;margin:10px 0}
+  #printout th,#printout td{border:1px solid #666;text-align:left;padding:4px 6px;overflow-wrap:anywhere}
+  #printout th{background:#efefef}#printout thead{display:table-header-group}#printout tr{break-inside:avoid}
+  #printout .visa{border:1px solid #777;padding:8px;min-height:55px;margin-top:10px;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="phone-shell">
+  <div class="top-accent" aria-hidden="true"></div>
+  <section id="login" class="login-wrap" hidden>
+    <div class="login-hero">
+      <h1>⚓ Unité Nautique 65</h1>
+      <p>Entraînements, opérationnel, matériel EPI, historique & météo · 65</p>
+    </div>
+    <div id="auth" class="card"></div>
+  </section>
+  <div id="app" hidden>
+    <header class="top" id="headerInner"></header>
+    <main>
+      <p id="storageWarning" class="note" hidden>Stockage indisponible : les saisies seront perdues si tu fermes la page.</p>
+      <div id="content"></div>
+      <section id="geo" hidden aria-label="Cartographie">
+        <div id="geoTop"></div>
+        <p id="mapStatus" class="muted" role="status"></p>
+        <div id="map" aria-label="Fond de carte"></div>
+        <div id="geoList"></div>
+      </section>
+    </main>
+    <nav aria-label="Navigation principale"><div class="nav-grid" id="navGrid"></div></nav>
+  </div>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<section id="printout"></section>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "nautique65_v2_local", WX_CACHE_KEY = "nautique65_wx_cache_v1", HYDRO_CACHE_KEY = "nautique65_hydro_cache_v2", H = 3600000;
+
+const DISC_STYLE = {
+  "SAV/SEV":{bg:"#7ee8a8",bd:"#1e9e52",tx:"#064521"},
+  "Plongée":{bg:"#7dc2ff",bd:"#1d6fd6",tx:"#0a2d66"},
+  "PPABE":{bg:"#ffbd6b",bd:"#d9680b",tx:"#5c2403"},
+  "Embarcation":{bg:"#cda1ff",bd:"#7b3fe4",tx:"#351073"}
+};
+const DISC_NAMES = Object.keys(DISC_STYLE);
+const CATS = ["Casque","Combinaison","Gilet","Corde","Chaussures","Cagoule","Lycra","Gants","Chaussons","Frontale","Couteau","Sifflet","Palmes","Tuba","Masque","Sac 40 litres","Sac 120 litres","Gilet autogonflant","Pantalon","Tee-shirt","Lycra jaune","Veste noire","Parka","Flash couleurs"];
+const DEFAULT_EPI = new Set(["Casque","Combinaison","Gilet","Gilet autogonflant","Corde","Chaussures","Gants","Couteau"]);
+const STATES = ["Neuf","Bon","Moyen","À remplacer","Hors service"];
+const SPECIALITES = ["SAV","Plongeur","Plongeur & SAV"];
+const ROLE_LABELS = {"SAV":"SAV uniquement","Plongeur":"Plongeur uniquement","Plongeur & SAV":"Plongeur & SAV"};
+const ETATS_OP = [["garde","De garde","G","🔵"],["repos","De repos","R","🟢"],["non","Indisponible","I","🔴"]];
+const DISPO = {garde:"De garde",repos:"De repos",non:"Indisponible"};
+const POINTAGE = ["Présent","Absent"];
+const RIVERS = {"Gave de Pau":[43.095,-0.075,11],"Adour":[43.233,0.078,11],"Neste":[42.920,0.369,11]};
+const CITIES_65 = {
+  "Bagnères-de-Bigorre":{lat:43.064,lon:0.149,secteur:"Adour"},
+  "Tarbes":{lat:43.233,lon:0.078,secteur:"Adour / Échez"},
+  "Vic-en-Bigorre":{lat:43.385,lon:0.053,secteur:"Adour / Échez"},
+  "Lourdes":{lat:43.091,lon:-0.046,secteur:"Gave de Pau"},
+  "Argelès-Gazost":{lat:43.003,lon:-0.098,secteur:"Gave de Pau"},
+  "Lannemezan":{lat:43.124,lon:0.385,secteur:"Neste"},
+  "Saint-Lary-Soulan":{lat:42.816,lon:0.323,secteur:"Neste"}
+};
+const MAP_BASES = [
+  {id:"ign",name:"IGN Plan",url:"https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png",attr:"© IGN · Géoplateforme"},
+  {id:"carto",name:"Plan clair",url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",attr:"© OpenStreetMap · © CARTO"},
+  {id:"osm",name:"OpenStreetMap",url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",attr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}
+];
+
+const demo = () => ({
+  appCode:"NAUT65",
+  people:[{id:"demo",nom:"Démo",prenom:"Responsable",email:"responsable@exemple.test",pin:"DEMO65",centre:"CIS Bagnères-de-Bigorre",spe:"Plongeur & SAV",statut:"SPP",conv:false,vl:false,admin:true,active:true,status:"approved",createdAt:Date.now()}],
+  training:[],incidents:[],events:[],kit:[],customCats:[],requests:[],access:[],notifs:[],zone:null,city:"Bagnères-de-Bigorre",
+  flash:"Vérification annuelle EPI : pensez à mettre à jour votre paquetage."
+});
+
+const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+const val = (f,k) => String(f.get(k) ?? "").trim();
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+const fmt = o => new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",...o});
+const dateLong = fmt({dateStyle:"full"}), dateHero = fmt({weekday:"long",day:"numeric",month:"long"});
+const dateMonth = fmt({month:"long",year:"numeric"}), dateTime = fmt({dateStyle:"short",timeStyle:"short"});
+const dayShortFmt = fmt({weekday:"short"}), clockFmt = fmt({hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const slotDate = fmt({day:"2-digit",month:"2-digit"}), slotHour = fmt({hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const slotHourTz = fmt({hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"short"});
+const partsFmt = fmt({year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+
+function parisKey(t){
+  const p = Object.fromEntries(partsFmt.formatToParts(t).map(x=>[x.type,x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour==="24"?"00":p.hour}:${p.minute}`;
+}
+const today = () => parisKey(Date.now()).slice(0,10);
+const hourShort = t => parisKey(t).slice(11,13) + "h";
+const nowHourParis = () => Number(parisKey(Date.now()).slice(11,13));
+const civil = s => new Date(s + "T12:00:00Z");
+const dayKey = (y,m,d) => new Date(Date.UTC(y,m,d,12)).toISOString().slice(0,10);
+function parisStart(s){
+  const utc = Date.parse(s + "Z");
+  const found = [utc-H, utc-2*H].filter(t => Number.isFinite(t) && parisKey(t) === s);
+  return found.length === 1 ? found[0] : null;
+}
+
+function normalizeSpe(spe, isAdmin){
+  if (!spe) return isAdmin ? "Plongeur & SAV" : "SAV";
+  const low = spe.toLowerCase(), s = low.includes("sav"), p = low.includes("plongeur");
+  return s && p ? "Plongeur & SAV" : p ? "Plongeur" : "SAV";
+}
+function hydrate(raw){
+  const base = demo(), data = {...base,...raw};
+  data.appCode = String(data.appCode || "NAUT65").trim().toUpperCase() || "NAUT65";
+  data.people = (Array.isArray(data.people) && data.people.length ? data.people : base.people).map(p => {
+    const status = p.status || (p.active === false ? "disabled" : "approved");
+    return {centre:"",statut:"SPP",conv:false,vl:false,createdAt:Date.now(),...p,status,active:status==="approved",spe:status==="pending"?(p.spe||""):normalizeSpe(p.spe,p.admin)};
+  });
+  data.training = (Array.isArray(data.training) ? data.training : []).map(e => {
+    const members = {};
+    for (const [k,m] of Object.entries(e.members || {})) members[k] = {...m,presence:m.presence==="Absent"?"Absent":"Présent",repas:!!m.repas};
+    return {info:"",messages:[],done:false,doneAt:null,doneBy:"",...e,info:String(e.info||""),messages:Array.isArray(e.messages)?e.messages:[],done:!!e.done,members};
+  });
+  data.incidents = (Array.isArray(data.incidents) ? data.incidents : []).map(i => ({target:i.target||"Tous",logs:Array.isArray(i.logs)?i.logs:[],closedAt:i.closedAt||null,...i}));
+  data.events = (Array.isArray(data.events) ? data.events : []).map(ev => ({closedAt:ev.closedAt||null,...ev}));
+  data.kit = (Array.isArray(data.kit) ? data.kit : []).map(k => ({epi:typeof k.epi==="boolean"?k.epi:DEFAULT_EPI.has(k.type),verifDate:k.verifDate||"",verifBy:k.verifBy||"",verifNote:k.verifNote||"",serial:k.serial||"",...k}));
+  data.customCats = Array.isArray(data.customCats) ? [...new Set(data.customCats.map(x=>String(x||"").trim()).filter(x=>x && !CATS.includes(x)))] : [];
+  data.notifs = Array.isArray(data.notifs) ? data.notifs.slice(0,80) : [];
+  if (!CITIES_65[data.city]) data.city = "Bagnères-de-Bigorre";
+  return data;
+}
+
+let S = demo(), durable = true, logged = "";
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { const p = JSON.parse(raw); if (!Array.isArray(p.people) || !Array.isArray(p.training)) throw Error(); S = hydrate(p); }
+  localStorage.setItem(KEY+"_probe","1"); localStorage.removeItem(KEY+"_probe");
+} catch (_) { durable = false; }
+try { logged = sessionStorage.getItem(KEY) || ""; } catch (_) {}
+
+let page="home", selected=today(), registering=false, regConfirmMsg="", trainFilter="all";
+let opsView="table6", opsSpeFilter="all", histFilter="all", staffFilter="all";
+let kitFilter="all", kitMode="agents", kitSearch="", weatherSub="wx", hydroRiver="all";
+let geoMode="acces", river="", baseIdx=0, recenter=true, focusPoint="", activeSlot=null, activeTranche=null;
+let toastTimer, leafletPromise, map, tiles, drawn, drawnBase="", mapRun=0;
+let wxState={loading:false,error:"",data:null,city:""}, hydroState={loading:false,error:"",data:null};
+
+const person = id => S.people.find(a=>a.id===id);
+const me = () => S.people.find(a=>a.id===logged && a.status==="approved");
+const admin = () => !!me()?.admin;
+const fullname = id => { const a = person(id); return a ? `${a.prenom} ${a.nom}` : "Agent"; };
+const find = (k,id) => S[k].find(x=>x.id===id);
+const etatValide = v => ETATS_OP.some(([k])=>k===v);
+const allKitCats = () => [...CATS, ...(S.customCats||[]).filter(c=>!CATS.includes(c))];
+
+const hasSav = a => !!a && (a.admin || /sav/i.test(a.spe||""));
+const hasPlongeur = a => !!a && (a.admin || /plongeur/i.test(a.spe||""));
+const matchesSpeFilter = (a,f) => !a || f==="all" ? true : f==="sav" ? /sav/i.test(a.spe||"") : f==="plongeur" ? /plongeur/i.test(a.spe||"") : /sav/i.test(a.spe||"") && /plongeur/i.test(a.spe||"");
+const isTrainerOn = (a,e) => !!a && e?.members?.[a.id]?.role === "Formateur";
+const canManageSession = (a,e) => !!a && (a.admin || isTrainerOn(a,e));
+const canEnrollTraining = (a,e) => !a || !e ? false : a.admin ? true : e.type==="SAV/SEV" ? hasSav(a) : e.type==="Plongée" ? hasPlongeur(a) : hasSav(a)||hasPlongeur(a);
+const canReplyIncident = (a,i) => !a || !i ? false : a.admin || !i.target || i.target==="Tous" ? true : i.target==="SAV" ? hasSav(a) : i.target==="Plongeur" ? hasPlongeur(a) : true;
+const speBadges = spe => {
+  const s = (spe||"").toLowerCase(); let h = "";
+  if (s.includes("plongeur")) h += '<span class="pill plongeur">Plongeur</span>';
+  if (s.includes("sav")) h += '<span class="pill sav">SAV</span>';
+  return h || '<span class="pill grey">Rôle à attribuer</span>';
+};
+
+// Notifications
+function pushNotif(state, recipients, title, body, link=null){
+  const ids = [...new Set((recipients||[]).filter(Boolean))];
+  if (!ids.length) return;
+  if (!Array.isArray(state.notifs)) state.notifs = [];
+  state.notifs.unshift({id:uid(),to:ids,title,body,at:Date.now(),readBy:[],link});
+  if (state.notifs.length > 80) state.notifs = state.notifs.slice(0,80);
+}
+const myNotifs = () => { const a = me(); return a ? (S.notifs||[]).filter(n=>Array.isArray(n.to)&&n.to.includes(a.id)) : []; };
+const unreadNotifCount = () => { const a = me(); return a ? myNotifs().filter(n=>!(n.readBy||[]).includes(a.id)).length : 0; };
+const sessionLeaders = (st,e,ex="") => {
+  const ids = new Set();
+  for (const p of st.people) if (p.admin && p.status==="approved") ids.add(p.id);
+  for (const [id,m] of Object.entries(e?.members||{})) if (m.role==="Formateur") ids.add(id);
+  if (ex) ids.delete(ex);
+  return [...ids];
+};
+const sessionParticipants = (e,ex="") => [...new Set(Object.keys(e?.members||{}).filter(id=>id!==ex))];
+
+function addOneYear(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); if (!m) return "";
+  const y = +m[1]+1, mo = +m[2], d = +m[3], leap = (y%4===0&&y%100!==0)||y%400===0;
+  return `${y}-${String(mo).padStart(2,"0")}-${String(mo===2&&d===29&&!leap?28:d).padStart(2,"0")}`;
+}
+function epiInfo(item){
+  if (!item?.epi) return {code:"none",label:"Hors EPI",due:"",cls:"grey",urgent:false};
+  if (!item.verifDate) return {code:"missing",label:"À vérifier",due:"",cls:"red",urgent:true};
+  const due = addOneYear(item.verifDate), diff = Math.round((civil(due)-civil(today()))/86400000);
+  if (diff < 0) return {code:"late",label:`Dépassé (${Math.abs(diff)} j)`,due,cls:"red",urgent:true};
+  if (diff <= 30) return {code:"soon",label:`Bientôt (J-${diff})`,due,cls:"orange",urgent:false};
+  return {code:"ok",label:"Conforme",due,cls:"green",urgent:false};
+}
+
+const pendingPeopleCount = () => S.people.filter(p=>p.status==="pending").length;
+const approvedPeople = () => S.people.filter(p=>p.status==="approved");
+const visibleKitScope = () => admin() ? S.kit : S.kit.filter(k=>k.agent===me()?.id);
+const visibleUrgentEpiCount = () => visibleKitScope().filter(k=>epiInfo(k).urgent).length;
+const visiblePendingRequests = () => (admin() ? S.requests : S.requests.filter(r=>r.agent===me()?.id)).filter(d=>d.status==="En attente").length;
+
+const activeTrainings = () => S.training.filter(t=>!t.done);
+const archivedTrainings = () => S.training.filter(t=>t.done);
+const activeIncidents = () => S.incidents.filter(i=>!i.closed);
+const archivedIncidents = () => S.incidents.filter(i=>i.closed);
+const eventOpen = e => !e.closed && Date.now() < e.start + e.hours*H;
+const activeEvents = () => S.events.filter(eventOpen);
+const archivedEvents = () => S.events.filter(e=>!eventOpen(e));
+const historyTotalCount = () => archivedTrainings().length + archivedIncidents().length + archivedEvents().length;
+const monthTrainingsCount = () => { const ym = today().slice(0,7); return activeTrainings().filter(t=>t.date.startsWith(ym)).length; };
+let lastActiveOpsCount = activeEvents().length;
+
+const button = (l,act,id="",v="",cls="") => `<button type="button" class="btn ${cls}" data-act="${act}" data-id="${esc(id)}" data-val="${esc(v)}">${esc(l)}</button>`;
+const field = (l,n,v="",a="") => `<label>${esc(l)}<input name="${n}" value="${esc(v)}" ${a}></label>`;
+const area = (l,n,v="",a="") => `<label>${esc(l)}<textarea name="${n}" maxlength="800" ${a}>${esc(v)}</textarea></label>`;
+const options = (arr,v) => arr.map(x=>`<option ${x===v?"selected":""}>${esc(x)}</option>`).join("");
+const pick = (l,n,arr,v) => `<label>${esc(l)}<select name="${n}">${options(arr,v)}</select></label>`;
+const check = (l,n,on) => `<label class="check"><input type="checkbox" name="${n}" ${on?"checked":""}>${esc(l)}</label>`;
+const pill = (t,cls="") => `<span class="pill${cls?" "+cls:""}">${esc(t)}</span>`;
+const opPill = (v,t) => `<span class="pill op op-${v}">${esc(t)}</span>`;
+const discPill = t => { const st = DISC_STYLE[t]; return st ? `<span class="pill" style="background:${st.bg};color:${st.tx};border:1.5px solid ${st.bd}">${esc(t)}</span>` : pill(t); };
+const subBanner = (cls,t,sub="",r="") => `<div class="sub-banner ${cls}"><div><h2>${t}</h2>${sub?`<small>${esc(sub)}</small>`:""}</div>${r}</div>`;
+
+function say(t){
+  if ($("dialog").open && $("dialogMessage")) { $("dialogMessage").textContent = t; return; }
+  const b = $("toast"); b.textContent = t; b.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ b.hidden = true; }, 4200);
+}
+function closePopup(){ const d = $("dialog"); if (d.open) { if (typeof d.close==="function") d.close(); else d.removeAttribute("open"); } }
+function popup(title, html, save=null, label="Enregistrer"){
+  const d = $("dialog");
+  d.innerHTML = `<div class="bar between" style="margin-bottom:10px"><h2 id="dialogTitle" style="margin:0">${esc(title)}</h2>${button("Fermer","close","","","btn-sm")}</div>
+    <form id="popupForm">${html}<p id="dialogMessage" role="status"></p>${save?`<button class="btn primary block" type="submit">${esc(label)}</button>`:""}</form>`;
+  const f = $("popupForm");
+  f.onsubmit = async e => {
+    e.preventDefault(); if (!save) return;
+    const b = f.querySelector('[type="submit"]'); b.disabled = true; $("dialogMessage").textContent = "";
+    try { await save(new FormData(f), f); } catch (err) { if (f.isConnected && d.open) say(err.message || "Action impossible."); } finally { b.disabled = false; }
+  };
+  if (!d.open) { if (typeof d.showModal==="function") d.showModal(); else d.setAttribute("open",""); }
+}
+function change(edit, msg="Enregistré", after=null){
+  const copy = JSON.parse(JSON.stringify(S)); edit(copy);
+  if (durable) { try { localStorage.setItem(KEY, JSON.stringify(copy)); } catch (_) { say("Stockage plein ou bloqué."); return false; } }
+  S = copy; lastActiveOpsCount = activeEvents().length; closePopup();
+  if (after) after(); render(); if (msg) say(msg); return true;
+}
+function session(id){
+  logged = id; registering = false; regConfirmMsg = ""; page = "home"; selected = today(); kitFilter = "all"; kitSearch = "";
+  try { if (id) sessionStorage.setItem(KEY,id); else sessionStorage.removeItem(KEY); } catch (_) {}
+}
+function go(p){ closePopup(); page = p; render(); window.scrollTo(0,0); }
+
+// === MÉTÉO (OPEN-METEO) & HAUTEURS D'EAU (HUB'EAU : GAVE, TARBES & VIC, NESTE) ===
+const WMO = {0:["☀️","Dégagé",1],1:["🌤️","Peu nuageux",2],2:["⛅","Éclaircies",3],3:["☁️","Couvert",4],45:["🌫️","Brouillard",5],48:["🌫️","Brouillard givrant",6],51:["🌦️","Bruine faible",7],53:["🌦️","Bruine",8],55:["🌦️","Bruine dense",9],56:["🌨️","Bruine verglaç.",13],57:["🌨️","Bruine verglaç.",14],61:["🌦️","Pluie faible",10],63:["🌧️","Pluie modérée",12],65:["🌧️","Pluie forte",16],66:["🌨️","Pluie verglaç.",17],67:["🌨️","Pluie verglaç.",18],71:["❄️","Neige faible",12],73:["❄️","Neige modérée",14],75:["❄️","Neige forte",16],77:["❄️","Grains neige",11],80:["🌦️","Averses faibles",11],81:["🌧️","Averses",13],82:["⛈️","Fortes averses",17],85:["🌨️","Averses neige",14],86:["🌨️","Chutes neige",16],95:["⛈️","Orage",19],96:["⛈️","Orage & grêle",20],99:["⛈️","Orage fort",21]};
+const wmoInfo = c => WMO[c] || ["🌤️","Variable",2];
+const loadCache = k => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (_) { return null; } };
+async function fetchJson(url, ms=9000){
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), ms);
+  try { const r = await fetch(url,{signal:c.signal}); if (!r.ok) throw Error(); return await r.json(); } finally { clearTimeout(t); }
+}
+function parseWeather(raw, city){
+  const h = raw.hourly || {}, times = h.time || [], byDay = new Map();
+  for (let i=0;i<times.length;i++){
+    const day = times[i].slice(0,10), hr = +times[i].slice(11,13);
+    const b = hr<6?"nuit":hr<12?"matin":hr<18?"aprem":"soir";
+    if (!byDay.has(day)) byDay.set(day,{nuit:[],matin:[],aprem:[],soir:[]});
+    byDay.get(day)[b].push({temp:+h.temperature_2m?.[i],rain:+(h.precipitation?.[i]||0),prob:+(h.precipitation_probability?.[i]||0),code:+(h.weather_code?.[i]??0),wind:+(h.wind_speed_10m?.[i]||0),gust:+(h.wind_gusts_10m?.[i]||0)});
+  }
+  const sum = arr => {
+    if (!arr.length) return null;
+    const ts = arr.map(x=>x.temp).filter(Number.isFinite);
+    let dom = arr[0].code; for (const x of arr) if (wmoInfo(x.code)[2] > wmoInfo(dom)[2]) dom = x.code;
+    return {tMin:ts.length?Math.round(Math.min(...ts)):0,tMax:ts.length?Math.round(Math.max(...ts)):0,rain:Math.round(arr.reduce((s,x)=>s+(Number.isFinite(x.rain)?x.rain:0),0)*10)/10,prob:Math.round(Math.max(...arr.map(x=>x.prob))),wind:Math.round(Math.max(...arr.map(x=>x.wind))),gust:Math.round(Math.max(...arr.map(x=>x.gust))),code:dom};
+  };
+  const c = raw.current || {};
+  return {city,fetchedAt:Date.now(),current:{temp:Number.isFinite(+c.temperature_2m)?Math.round(+c.temperature_2m):null,code:+(c.weather_code??0),wind:Math.round(+(c.wind_speed_10m||0)),gust:Math.round(+(c.wind_gusts_10m||0)),rain:Math.round(+(c.precipitation||0)*10)/10},days:[...byDay.entries()].map(([date,b])=>({date,nuit:sum(b.nuit),matin:sum(b.matin),aprem:sum(b.aprem),soir:sum(b.soir)}))};
+}
+async function ensureWeather(force=false){
+  const city = CITIES_65[S.city] ? S.city : "Bagnères-de-Bigorre";
+  if (!force && wxState.data && wxState.city===city && Date.now()-wxState.data.fetchedAt<20*60000) return;
+  const cached = loadCache(WX_CACHE_KEY), same = cached?.city===city && Array.isArray(cached.days) ? cached : null;
+  if (!force && same && Date.now()-same.fetchedAt<20*60000) { wxState={loading:false,error:"",data:same,city}; updateLiveWidgets(); return; }
+  wxState = {loading:true,error:"",data:same||(wxState.city===city?wxState.data:null),city}; updateLiveWidgets();
+  const {lat,lon} = CITIES_65[city];
+  try {
+    const parsed = parseWeather(await fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,precipitation&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m&timezone=Europe%2FParis&forecast_days=5`, 8500), city);
+    wxState = {loading:false,error:"",data:parsed,city};
+    try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify(parsed)); } catch (_) {}
+  } catch (_) {
+    wxState = {loading:false,error:"Météo en direct indisponible (hors ligne).",data:same||(wxState.city===city?wxState.data:null),city};
+  } finally { updateLiveWidgets(); }
+}
+
+const isTarbesSt = st => { const t = norm(`${st.commune} ${st.name}`); return t.includes("tarbes") || t.includes("aureilhan") || t.includes("semeac") || t.includes("soues"); };
+const isVicSt = st => { const t = norm(`${st.commune} ${st.name}`); return t.includes("vic-en-bigorre") || t.includes("vic en bigorre") || t.includes("borderes") || t.includes("andrest") || t.includes("bazet") || t.includes("estirac") || t.includes("maubourguet"); };
+const isTarbesOrVic = st => isTarbesSt(st) || isVicSt(st);
+function classifyRiver65(st){
+  const txt = norm(`${st.libelle_cours_eau||""} ${st.libelle_station||""} ${st.libelle_site||""}`), com = norm(st.libelle_commune||"");
+  if (txt.includes("gave de pau")) return "Gave de Pau";
+  if (txt.includes("adour") || txt.includes("echez")) return "Adour";
+  if (txt.includes("neste")) return "Neste";
+  if (["tarbes","aureilhan","vic-en-bigorre","vic en bigorre","borderes","estirac","maubourguet"].some(k=>com.includes(k))) return "Adour";
+  return "";
+}
+function stationPriority(st){
+  const t = norm(`${st.commune} ${st.name}`);
+  const i = ["tarbes","vic-en-bigorre","vic en bigorre","aureilhan","borderes","andrest","estirac","maubourguet","lourdes","bagneres","argeles","luz","sarrancolin","arreau"].findIndex(k=>t.includes(k));
+  return i >= 0 ? i : 50;
+}
+async function ensureHydro(force=false){
+  if (!force && hydroState.data && Date.now()-hydroState.data.fetchedAt<10*60000) return;
+  const cached = loadCache(HYDRO_CACHE_KEY), valid = cached && Array.isArray(cached.stations) ? cached : null;
+  if (!force && valid && Date.now()-valid.fetchedAt<10*60000) { hydroState={loading:false,error:"",data:valid}; updateLiveWidgets(); return; }
+  hydroState = {loading:true,error:"",data:valid||hydroState.data}; updateLiveWidgets();
+  try {
+    const stJson = await fetchJson("https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations?code_departement=65&size=500", 10000);
+    const raw = Array.isArray(stJson.data) ? stJson.data : [], act = raw.filter(s=>s.en_service!==false), pool = act.length ? act : raw;
+    const seen = new Set(), matched = [];
+    for (const st of pool){
+      const riv = classifyRiver65(st); if (!riv || !st.code_station || seen.has(st.code_station)) continue;
+      seen.add(st.code_station);
+      matched.push({code:st.code_station,site:st.code_site||"",name:st.libelle_station||st.libelle_site||st.code_station,commune:st.libelle_commune||"",coursEau:st.libelle_cours_eau||riv,river:riv});
+    }
+    matched.sort((a,b)=>stationPriority(a)-stationPriority(b)||a.commune.localeCompare(b.commune));
+    const sel = matched.slice(0,36); if (!sel.length) throw Error();
+
+    const sinceH = new Date(Date.now()-24*H).toISOString().slice(0,19)+"Z", sinceQ = new Date(Date.now()-6*H).toISOString().slice(0,19)+"Z";
+    const chunk = (a,n) => { const o=[]; for(let i=0;i<a.length;i+=n) o.push(a.slice(i,i+n)); return o; };
+    const [hRes, qRes] = await Promise.all([
+      Promise.allSettled(chunk(sel.map(s=>s.code),4).map(b=>fetchJson(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${encodeURIComponent(b.join(","))}&grandeur_hydro=H&date_debut_obs=${encodeURIComponent(sinceH)}&sort=desc&size=1500`, 9500))),
+      Promise.allSettled(chunk(sel.map(s=>s.code),6).map(b=>fetchJson(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${encodeURIComponent(b.join(","))}&grandeur_hydro=Q&date_debut_obs=${encodeURIComponent(sinceQ)}&sort=desc&size=800`, 8000)))
+    ]);
+    const byH = new Map(), byQ = new Map();
+    const recH = list => { for (const o of list||[]){ const ts=Date.parse(o.date_obs), mm=+o.resultat_obs, keys=[o.code_station,o.code_site].filter(Boolean); if(!keys.length||!Number.isFinite(ts)||o.resultat_obs==null||!Number.isFinite(mm)) continue; for(const k of keys){ if(!byH.has(k)) byH.set(k,[]); byH.get(k).push({ts,mm}); } } };
+    for (const r of hRes) if (r.status==="fulfilled") recH(r.value?.data);
+    for (const r of qRes) if (r.status==="fulfilled") for (const o of r.value?.data||[]){
+      const ts=Date.parse(o.date_obs), ls=+o.resultat_obs, keys=[o.code_station,o.code_site].filter(Boolean);
+      if(!keys.length||!Number.isFinite(ts)||o.resultat_obs==null||!Number.isFinite(ls)) continue;
+      for(const k of keys){ const prev=byQ.get(k); if(!prev||ts>prev.ts) byQ.set(k,{ts,m3s:Math.round(ls/100)/10}); }
+    }
+    const missingTV = sel.filter(st=>isTarbesOrVic(st)&&!byH.has(st.code)&&!(st.site&&byH.has(st.site)));
+    if (missingTV.length){
+      const fb = await Promise.allSettled(missingTV.slice(0,4).map(st=>fetchJson(`https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=${encodeURIComponent(st.code)}&grandeur_hydro=H&sort=desc&size=24`, 7000)));
+      for (const r of fb) if (r.status==="fulfilled") recH(r.value?.data);
+    }
+    const orderR = {"Gave de Pau":0,"Adour":1,"Neste":2}, stations = [];
+    for (const st of sel){
+      const rawPts = byH.get(st.code) || (st.site ? byH.get(st.site) : null); if (!rawPts?.length) continue;
+      const u = new Map(); for (const p of rawPts) u.set(p.ts,p.mm);
+      const pts = [...u.entries()].map(([ts,mm])=>({ts,mm})).sort((a,b)=>a.ts-b.ts), latest = pts[pts.length-1];
+      let ref = pts[0]; for (let i=pts.length-2;i>=0;i--) if (latest.ts-pts[i].ts>=45*60000) { ref=pts[i]; break; }
+      const deltaCm = (latest.ts-ref.ts)/60000>=15 ? Math.round((latest.mm-ref.mm)/10) : 0;
+      const step = Math.max(1,Math.floor(pts.length/20)), series = [];
+      for (let i=0;i<pts.length;i+=step) series.push(pts[i].mm);
+      if (series[series.length-1]!==latest.mm) series.push(latest.mm);
+      const q = byQ.get(st.code) || (st.site ? byQ.get(st.site) : null);
+      stations.push({...st,hM:latest.mm/1000,at:latest.ts,deltaCm,qM3s:q?q.m3s:null,series});
+    }
+    stations.sort((a,b)=>(orderR[a.river]??9)-(orderR[b.river]??9)||stationPriority(a)-stationPriority(b)||a.commune.localeCompare(b.commune));
+    const res = {fetchedAt:Date.now(),stations};
+    hydroState = {loading:false,error:stations.length?"":"Aucune mesure temps réel reçue sur 24 h.",data:res};
+    try { localStorage.setItem(HYDRO_CACHE_KEY, JSON.stringify(res)); } catch (_) {}
+  } catch (_) {
+    hydroState = {loading:false,error:"Hauteurs d’eau en direct indisponibles (hors ligne).",data:valid||hydroState.data};
+  } finally { updateLiveWidgets(); }
+}
+
+const fmtHeight = m => Number.isFinite(m) ? m.toFixed(2).replace(".",",")+" m" : "—";
+const trendBadge = d => d>=10 ? pill(`↗ +${d} cm`,"red") : d>=2 ? pill(`↗ +${d} cm`,"orange") : d<=-2 ? pill(`↘ ${d} cm`,"green") : pill("→ Stable","grey");
+function sparklineSvg(s){
+  if (!Array.isArray(s) || s.length<2) return "";
+  const min=Math.min(...s), max=Math.max(...s), span=Math.max(20,max-min), W=240, Ht=34, p=4;
+  const pts = s.map((v,i)=>`${(p+(i/(s.length-1))*(W-p*2)).toFixed(1)},${(Ht-p-((v-min)/span)*(Ht-p*2)).toFixed(1)}`);
+  return `<svg class="spark" viewBox="0 0 ${W} ${Ht}" preserveAspectRatio="none" aria-hidden="true"><polygon fill="rgba(30,90,168,.15)" points="${p},${Ht-p} ${pts.join(" ")} ${W-p},${Ht-p}"></polygon><polyline fill="none" stroke="#1e5aa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}"></polyline></svg>`;
+}
+const curBucket = () => { const h=nowHourParis(); return h<6?"nuit":h<12?"matin":h<18?"aprem":"soir"; };
+
+function renderHeaderClockLine(){
+  const el = $("headerWeatherLine"); if (!el) return;
+  const cur = wxState.data?.city===S.city ? wxState.data.current : null;
+  el.textContent = `${clockFmt.format(Date.now())} · ${S.city} · ${cur&&cur.temp!==null?`${wmoInfo(cur.code)[0]} ${cur.temp}°C`:(wxState.loading?"Météo…":"Hors ligne")}`;
+}
+function renderHomeWeatherCard(){
+  const data = wxState.data?.city===S.city ? wxState.data : null, d0 = data?.days.find(d=>d.date===today()) || data?.days[0], cs = curBucket();
+  if (!d0) return `<div class="bar between"><strong>🌤️ Météo par demi-journée · ${esc(S.city)}</strong><small>${esc(wxState.loading?"Chargement…":"Voir ›")}</small></div><small style="display:block;margin-top:4px">${esc(wxState.error||"Actualisation…")}</small>`;
+  return `<div class="bar between"><strong>🌤️ Météo · ${esc(S.city)}</strong><small>5 jours & crues ›</small></div>
+    <div class="wx-mini-grid">${[["matin","Matin",d0.matin],["aprem","Après-midi",d0.aprem],["soir","Soirée",d0.soir]].map(([k,l,s])=>s?`<div class="wx-mini${cs===k?" now":""}"><small>${l}</small><div class="ico">${wmoInfo(s.code)[0]}</div><strong>${s.tMin}°/${s.tMax}°</strong><small>${s.rain>0?`💧${s.rain}mm`:"0 mm"} · ${s.gust}km/h</small></div>`:`<div class="wx-mini"><strong>${l}</strong><small>—</small></div>`).join("")}</div>`;
+}
+function renderHomeHydroCard(){
+  const sts = hydroState.data?.stations || [], picks = [];
+  const add = s => { if (s && !picks.some(x=>x.code===s.code)) picks.push(s); };
+  add(sts.find(s=>s.river==="Gave de Pau"));
+  add(sts.find(isTarbesSt) || sts.find(s=>s.river==="Adour"));
+  add(sts.find(isVicSt));
+  if (picks.length < 3) add(sts.find(s=>s.river==="Adour" && !picks.some(x=>x.code===s.code)));
+  if (!picks.length) return `<div class="bar between"><strong>🌊 Hauteurs d’eau · Gave, Tarbes & Vic</strong><small>${hydroState.loading?"Chargement…":"Voir ›"}</small></div><small style="display:block;margin-top:3px">${esc(hydroState.error||"Mesures Hub’Eau 65…")}</small>`;
+  return `<div class="bar between" style="margin-bottom:4px"><strong>🌊 Hauteurs d’eau · Gave, Tarbes & Vic</strong><small>Stations 65 ›</small></div>
+    ${picks.map(st=>`<div class="hydro-row"><div><strong>${esc(st.commune||st.river)}</strong> · <small>${esc(st.coursEau||st.river)}</small><div class="muted" style="font-size:.74rem">Mesure ${esc(clockFmt.format(st.at))}${st.qM3s!==null?` · ${st.qM3s.toString().replace(".",",")} m³/s`:""}</div></div><div class="bar">${trendBadge(st.deltaCm)}<span class="hydro-val">${esc(fmtHeight(st.hM))}</span></div></div>`).join("")}`;
+}
+function renderHydroSectionHtml(){
+  const all = hydroState.data?.stations || [];
+  const flt = hydroRiver==="all" ? all : hydroRiver==="tarbes_vic" ? all.filter(isTarbesOrVic) : all.filter(s=>s.river===hydroRiver);
+  const cnt = r => all.filter(s=>s.river===r).length, cntTV = all.filter(isTarbesOrVic).length;
+  const directVic = all.some(s=>norm(`${s.commune} ${s.name}`).includes("vic-en-bigorre")||norm(`${s.commune} ${s.name}`).includes("vic en bigorre"));
+  return `<section class="card card-hydro">
+    <div class="bar between" style="margin-bottom:8px"><div><strong>🌊 Hauteurs d’eau en direct (65)</strong><small style="display:block">${hydroState.data?`Maj ${esc(dateTime.format(hydroState.data.fetchedAt))} · Hub’Eau`:"Source Hub’Eau / Eaufrance"}</small></div>${button(hydroState.loading?"…":"↻ Maj","refreshHydro","","","btn-sm")}</div>
+    <div class="bar" style="margin-bottom:8px">${button(`Toutes (${all.length})`,"hydroRiver","all","",hydroRiver==="all"?"primary btn-sm":"btn-sm")}${button(`Tarbes / Vic (${cntTV})`,"hydroRiver","tarbes_vic","",hydroRiver==="tarbes_vic"?"primary btn-sm":"btn-sm")}${button(`Gave (${cnt("Gave de Pau")})`,"hydroRiver","Gave de Pau","",hydroRiver==="Gave de Pau"?"primary btn-sm":"btn-sm")}${button(`Adour / Échez (${cnt("Adour")})`,"hydroRiver","Adour","",hydroRiver==="Adour"?"primary btn-sm":"btn-sm")}${button(`Neste (${cnt("Neste")})`,"hydroRiver","Neste","",hydroRiver==="Neste"?"primary btn-sm":"btn-sm")}</div>
+    <div class="bar"><a class="btn btn-sm" href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues ↗</a><a class="btn btn-sm" href="https://vigilance.meteofrance.fr/fr/hautes-pyrenees" target="_blank" rel="noopener">Vigilance 65 ↗</a></div></section>
+    ${hydroState.error?`<p class="note">${esc(hydroState.error)}</p>`:""}
+    ${!hydroState.loading&&hydroState.data&&!directVic&&(hydroRiver==="tarbes_vic"||hydroRiver==="Adour")?`<p class="note" style="font-size:.81rem">ℹ️ Aucune sonde temps réel Hub’Eau n’émet directement dans Vic-en-Bigorre à cet instant : les stations actives les plus proches sur l’<strong>Adour / Échez</strong> (Tarbes, Aureilhan, Bordères, Estirac, Maubourguet) sont affichées ci-dessous.</p>`:""}
+    ${flt.length?flt.map(st=>`<section class="card"><div class="bar between"><div><div class="bar" style="margin-bottom:3px">${pill(st.coursEau||st.river,st.river==="Gave de Pau"?"plongeur":st.river==="Adour"?"sav":"orange")}<small><strong>${esc(st.commune)}</strong></small></div><h3 style="margin:0">${esc(st.name)}</h3></div><div style="text-align:right"><div class="hydro-val">${esc(fmtHeight(st.hM))}</div>${st.qM3s!==null?`<small>${st.qM3s.toString().replace(".",",")} m³/s</small>`:""}</div></div><div class="bar between" style="margin-top:6px">${trendBadge(st.deltaCm)}<small>Mesure : ${esc(dateTime.format(st.at))}</small></div>${sparklineSvg(st.series)}</section>`).join(""):`<p class="card muted">${hydroState.loading?"Chargement des stations…":"Aucune station pour ce filtre."}</p>`}
+    <p class="muted" style="font-size:.78rem">Mesures temps réel Hub’Eau (Eaufrance). En cas de crue, référez-vous à Vigicrues.</p>`;
+}
+function renderWeatherPageHtml(){
+  const city=S.city, data=wxState.data?.city===city?wxState.data:null, auj=today(), cs=curBucket();
+  return `${subBanner("t-meteo","🌤️ Météo & Hauteurs d’eau","Demi-journées 65 · Gave, Tarbes & Vic",button(wxState.loading||hydroState.loading?"…":"↻ Maj","refreshAllWx","","","btn-sm"))}
+    <div class="bar" style="margin-bottom:10px">${button("🌤️ Météo demi-journée","weatherSub","wx","",weatherSub==="wx"?"primary btn-sm":"btn-sm")}${button(`🌊 Hauteurs d’eau (${hydroState.data?.stations?.length||0})`,"weatherSub","hydro","",weatherSub==="hydro"?"primary btn-sm":"btn-sm")}</div>
+    ${weatherSub==="hydro"?renderHydroSectionHtml():`<button type="button" class="card card-hydro card-tap" data-act="weatherSub" data-id="hydro">${renderHomeHydroCard()}</button>
+      <section class="card card-wx"><label>Commune / bassin versant (65)<select id="cityPicker">${Object.entries(CITIES_65).map(([n,c])=>`<option value="${esc(n)}" ${n===city?"selected":""}>${esc(n)} (${esc(c.secteur)})</option>`).join("")}</select></label>
+      ${data?.current&&data.current.temp!==null?`<div class="bar between"><div><strong style="font-size:1.15rem">${wmoInfo(data.current.code)[0]} ${data.current.temp}°C</strong><span> · ${esc(wmoInfo(data.current.code)[1])}</span><div class="muted" style="font-size:.82rem">Vent ${data.current.wind} km/h (raf. ${data.current.gust}) · Pluie ${data.current.rain} mm/h</div></div><small>Maj ${esc(clockFmt.format(data.fetchedAt))}</small></div>`:`<p class="muted">${esc(wxState.error||"Chargement…")}</p>`}
+      <div class="bar" style="margin-top:9px"><a class="btn btn-sm" href="https://vigilance.meteofrance.fr/fr/hautes-pyrenees" target="_blank" rel="noopener">Météo-France 65 ↗</a><a class="btn btn-sm" href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues ↗</a></div></section>
+      ${wxState.error?`<p class="note">${esc(wxState.error)}</p>`:""}
+      ${data?data.days.map((d,idx)=>{const slots=idx===0?[["matin","Matin 06–12h",d.matin],["aprem","Après-midi 12–18h",d.aprem],["soir","Soirée 18–00h",d.soir]]:[["nuit","Nuit 00–06h",d.nuit],["matin","Matin 06–12h",d.matin],["aprem","Après-midi 12–18h",d.aprem],["soir","Soirée 18–00h",d.soir]]; const tr=Math.round(slots.reduce((s,[,,x])=>s+(x?.rain||0),0)*10)/10; return `<section class="card"><div class="bar between"><h3 style="margin:0">${esc(cap(dateLong.format(civil(d.date))))}</h3>${pill(`💧 ${tr} mm`,tr>=20?"red":tr>=5?"orange":"grey")}</div><div class="wx-day-grid">${slots.map(([k,l,s])=>{if(!s)return"";const[ic,ds]=wmoInfo(s.code);return`<div class="wx-slot${d.date===auj&&cs===k?" now":""}"><div class="wx-slot-head"><small><strong>${esc(l)}</strong></small><span class="wx-big">${ic}</span></div><div class="wx-temp">${s.tMin}° / ${s.tMax}°C</div><small style="display:block">${esc(ds)}</small><small style="display:block" class="${s.rain>0?"wx-rain":""}">💧 ${s.rain} mm (${s.prob}%)</small><small style="display:block">💨 ${s.wind} · raf. ${s.gust} km/h</small></div>`;}).join("")}</div></section>`;}).join(""):'<p class="card muted">Prévisions indisponibles hors ligne.</p>'}`}`;
+}
+function updateLiveWidgets(){
+  renderHeaderClockLine();
+  if ($("homeWeatherCard")) $("homeWeatherCard").innerHTML = renderHomeWeatherCard();
+  if ($("homeHydroCard")) $("homeHydroCard").innerHTML = renderHomeHydroCard();
+  if ($("weatherHost")) { $("weatherHost").innerHTML = renderWeatherPageHtml(); bindCityPicker(); }
+}
+function bindCityPicker(){ const p = $("cityPicker"); if (p) p.onchange = e => { if (CITIES_65[e.target.value]) change(s=>{s.city=e.target.value;},"",()=>ensureWeather(false)); }; }
+
+// === CONNEXION, INSCRIPTION SIMPLIFIÉE & PERSONNEL CLOISONNÉ ===
+function auth(){
+  $("auth").innerHTML = registering
+    ? `<h2>Inscription agent</h2><p class="muted" style="font-size:.83rem">Activé dès validation par le responsable (rôle SAV / Plongeur).</p>
+       <form id="authForm"><div class="rows">${field("Nom","nom","",'required maxlength="60"')}${field("Prénom","prenom","",'required maxlength="60"')}</div>${field("Adresse mail","email","",'type="email" required maxlength="120"')}${field("Code de l’application","appCode","",'required maxlength="32" placeholder="Code remis par le responsable"')}<button class="btn primary block">Envoyer ma demande</button></form><br>${button("← Connexion","auth","","","btn-sm")}`
+    : `<h2>Connexion</h2>${regConfirmMsg?`<p class="note ok" style="margin-bottom:10px">${esc(regConfirmMsg)}</p>`:""}
+       <form id="authForm">${field("Adresse mail","email","",'type="email" required')}${field("Code de l’application","appCode","",'type="password" required placeholder="Code remis par le responsable"')}<button class="btn primary block">Se connecter</button></form><br>
+       <div class="bar">${button("Ouvrir démo responsable","demo","","","primary btn-sm")}${button("Créer un compte agent","auth","","","btn-sm")}</div>
+       <p class="muted" style="margin-top:9px;font-size:.81rem">Maquette locale · Code de test : <strong>${esc(S.appCode)}</strong></p>`;
+  $("authForm").onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget), email = val(f,"email").toLowerCase(), code = val(f,"appCode").toUpperCase();
+    if (!registering){
+      const a = S.people.find(x=>x.email===email);
+      if (!a) return say("Aucun compte trouvé avec ce mail.");
+      if (!(code===S.appCode.toUpperCase() || (a.pin && val(f,"appCode")===a.pin))) return say("Code incorrect.");
+      if (a.status==="pending") return say("Inscription en attente de validation.");
+      if (a.status!=="approved") return say("Compte désactivé.");
+      session(a.id); render(); ensureWeather(false); ensureHydro(false); return;
+    }
+    const nom = val(f,"nom"), prenom = val(f,"prenom");
+    if (!nom||!prenom||!email||!code) return say("Remplis tous les champs.");
+    if (code!==S.appCode.toUpperCase()) return say("Code de l’application incorrect.");
+    const ex = S.people.find(x=>x.email===email);
+    if (ex) return say(ex.status==="pending"?"Demande déjà en attente.":"Mail déjà inscrit.");
+    change(s=>{ s.people.unshift({id:uid(),nom,prenom,email,pin:"",centre:"",spe:"",statut:"SPP",conv:false,vl:false,admin:false,active:false,status:"pending",createdAt:Date.now()}); },"",()=>{
+      registering = false;
+      regConfirmMsg = `Demande envoyée pour ${prenom} ${nom} ! Connecte-toi en responsable pour la valider dans Personnel.`;
+    });
+  };
+}
+function rightsHtml(a){
+  if (a.admin) return "Accès complet Administrateur : validations, tout le personnel, tout le matériel/EPI, séances, PDF CFIS, opérationnel, historique et carte.";
+  const l = hasSav(a)&&hasPlongeur(a) ? ["Entraînements : SAV/SEV, Plongée, PPABE, Embarcation","Interventions : toutes"]
+    : hasPlongeur(a) ? ["Entraînements : Plongée, PPABE, Embarcation (SAV/SEV verrouillé)","Interventions : Tous et Plongeurs"]
+    : ["Entraînements : SAV/SEV, PPABE, Embarcation (Plongée verrouillée)","Interventions : Tous et SAV"];
+  l.push("Personnel & Matériel : accès uniquement à ton profil et à ton propre paquetage");
+  l.push("Stagiaire : lecture infos + échanges Q&A (pas de modification de séance)");
+  l.push("Si formateur sur une séance : réponses, désistements, repas, clôture (→ Historique) et PDF CFIS");
+  return l.map(x=>`• ${esc(x)}`).join("<br>");
+}
+function openProfile(){
+  const a = me(); if (!a) return;
+  popup("Mon profil & droits",`<p><strong>${esc(fullname(a.id))}</strong><br>${esc(a.centre||"Centre —")} · ${esc(a.statut)}${a.statut==="SPV"?(a.conv?" conv.":" non conv."):""}</p>
+    <div class="bar" style="margin-bottom:9px">${a.admin?pill("Administrateur","admin"):pill("Agent validé","green")}${speBadges(a.spe)}</div>
+    <p class="note" style="font-size:.81rem;margin-bottom:10px"><strong>Mes droits :</strong><br>${rightsHtml(a)}</p>
+    <div class="bar">${button("Modifier ma fiche","editPerson",a.id,"","btn-sm")}${a.admin?button("Personnel","go","staff","","primary btn-sm"):""}${button("Déconnexion","logout","","","danger btn-sm")}</div>`);
+}
+function bindStatutToggle(f){
+  const st = f?.elements.namedItem("statut"), cv = f?.elements.namedItem("conv"), w = f?.querySelector("[data-conv-wrap]");
+  if (!st||!cv||!w) return;
+  const sync = () => { const spv = st.value==="SPV"; w.hidden = !spv; cv.disabled = !spv; };
+  st.onchange = sync; sync();
+}
+function editPerson(id){
+  const a = person(id); if (!a || (!admin() && me()?.id!==id)) return;
+  popup("Fiche agent",`<div class="rows">${field("Nom","nom",a.nom,'required maxlength="60"')}${field("Prénom","prenom",a.prenom,'required maxlength="60"')}${field("Adresse mail","email",a.email,'type="email" required maxlength="120"')}${field("Centre de secours","centre",a.centre,'maxlength="80"')}
+    ${admin()?`<label>Rôle & droits<select name="spe">${SPECIALITES.map(s=>`<option value="${esc(s)}" ${s===a.spe?"selected":""}>${esc(ROLE_LABELS[s])}</option>`).join("")}</select></label>`:""}
+    ${pick("Statut","statut",["SPP","SPV"],a.statut||"SPP")}<div data-conv-wrap>${pick("Conventionné SPV","conv",["Non","Oui"],a.conv?"Oui":"Non")}</div></div>${check("Véhicule de service","vl",a.vl)}`, f => {
+      const nom=val(f,"nom"), prenom=val(f,"prenom"), email=val(f,"email").toLowerCase();
+      if (!nom||!prenom||!email) return say("Nom, prénom et mail obligatoires.");
+      if (S.people.some(x=>x.id!==id&&x.email===email)) return say("Adresse déjà utilisée.");
+      const statut = val(f,"statut"), spe = admin() ? val(f,"spe") : a.spe;
+      change(s=>{ Object.assign(s.people.find(x=>x.id===id),{nom,prenom,email,centre:val(f,"centre"),spe:SPECIALITES.includes(spe)?spe:a.spe,statut,conv:statut==="SPV"&&val(f,"conv")==="Oui",vl:f.has("vl")}); },"Fiche mise à jour");
+    });
+  bindStatutToggle($("popupForm"));
+}
+function editAppCode(){
+  if (!admin()) return;
+  popup("Code de l’application",field("Nouveau code","appCode",S.appCode,'required minlength="4" maxlength="24"'), f => {
+    const c = val(f,"appCode").toUpperCase().replace(/\s+/g,"");
+    if (c.length<4) return say("Minimum 4 caractères.");
+    change(s=>{ s.appCode = c; },"Code modifié : "+c);
+  });
+}
+function staff(){
+  const a = me();
+  // Non-administrateur : voit UNIQUEMENT son propre profil !
+  if (!admin()){
+    return `${subBanner("t-staff","👤 Mon profil","Personnel · fiche personnelle")}
+      <section class="card">
+        <div class="bar between" style="margin-bottom:8px">
+          <h3 style="margin:0">${esc(fullname(a.id))}</h3>
+          <div class="bar">${speBadges(a.spe)}${pill("Validé","green")}</div>
+        </div>
+        <dl class="kv">
+          <dt>Adresse mail</dt><dd>${esc(a.email)}</dd>
+          <dt>Centre de secours</dt><dd>${esc(a.centre || "Non renseigné")}</dd>
+          <dt>Statut</dt><dd>${esc(a.statut)}${a.statut==="SPV"?(a.conv?" (conventionné)":" (non conventionné)"):""}</dd>
+          <dt>Véhicule service</dt><dd>${a.vl ? "Oui" : "Non"}</dd>
+          <dt>Rôle attribué</dt><dd>${esc(ROLE_LABELS[a.spe] || a.spe)}</dd>
+        </dl>
+        <div class="bar" style="margin-top:10px">
+          ${button("Modifier ma fiche","editPerson",a.id,"","primary btn-sm")}
+          ${button("Déconnexion","logout","","","danger btn-sm")}
+        </div>
+      </section>
+      <section class="card">
+        <h3>🔑 Mes droits d’accès</h3>
+        <p class="muted" style="font-size:.82rem;margin:0">${rightsHtml(a)}</p>
+      </section>`;
+  }
+
+  // Administrateur : voit TOUT le personnel, validations & code appli
+  const pend = S.people.filter(p=>p.status==="pending"), valList = S.people.filter(p=>p.status!=="pending"), act = valList.filter(p=>p.status==="approved");
+  const flt = valList.filter(x=>staffFilter==="all"||(staffFilter==="savOnly"&&x.spe==="SAV")||(staffFilter==="plongOnly"&&x.spe==="Plongeur")||(staffFilter==="both"&&x.spe==="Plongeur & SAV"));
+  return `${subBanner("t-staff","👥 Personnel & Droits",`${pend.length} à valider · ${act.length} validé(s)`)}
+    <section class="card card-code"><div class="bar between"><div><small style="display:block;font-weight:700">CODE APPLICATION</small><strong style="font-size:1.25rem;letter-spacing:.06em">${esc(S.appCode)}</strong></div><div class="bar">${button("Copier","copyCode",S.appCode,"","btn-sm")}${button("Modifier","editAppCode","","","primary btn-sm")}</div></div></section>
+    ${pend.length?`<section class="card card-pending"><div class="bar between" style="margin-bottom:6px"><h3 style="margin:0">⏳ Inscriptions à valider (${pend.length})</h3>${pill("Action requise","red")}</div><ul class="list">${pend.map(p=>`<li><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><div class="muted" style="font-size:.81rem">${esc(p.email)} · ${esc(dateTime.format(p.createdAt||Date.now()))}</div><label style="margin:7px 0 6px;font-size:.82rem">Rôle :<select id="pendingRole_${esc(p.id)}"><option value="SAV">SAV uniquement</option><option value="Plongeur">Plongeur uniquement</option><option value="Plongeur & SAV">Plongeur & SAV</option></select></label><div class="bar">${button("✓ Valider","approvePerson",p.id,"","success btn-sm")}${button("✕ Refuser","rejectPerson",p.id,"","danger btn-sm")}</div></li>`).join("")}</ul></section>`:`<p class="note ok" style="margin-bottom:10px">✓ Aucune inscription en attente.</p>`}
+    <div class="bar" style="margin-bottom:10px">${button(`Tous (${act.length})`,"staffFilter","all","",staffFilter==="all"?"primary btn-sm":"btn-sm")}${button(`SAV seul (${act.filter(p=>p.spe==="SAV").length})`,"staffFilter","savOnly","",staffFilter==="savOnly"?"primary btn-sm":"btn-sm")}${button(`Plongeur seul (${act.filter(p=>p.spe==="Plongeur").length})`,"staffFilter","plongOnly","",staffFilter==="plongOnly"?"primary btn-sm":"btn-sm")}${button(`Plongeur & SAV (${act.filter(p=>p.spe==="Plongeur & SAV").length})`,"staffFilter","both","",staffFilter==="both"?"primary btn-sm":"btn-sm")}</div>
+    <section class="card"><h3>Équipe validée</h3><ul class="list">${flt.map(p=>`<li><div class="bar between"><strong>${esc(fullname(p.id))}</strong><div class="bar">${speBadges(p.spe)}${p.admin?pill("Admin","admin"):(p.status==="disabled"?pill("Désactivé","red"):"")}</div></div><div class="muted" style="font-size:.82rem;margin:3px 0">${esc(p.centre||"Centre —")} · ${esc(p.statut)}${p.statut==="SPV"?(p.conv?" conv.":" non conv."):""} · ${p.vl?"VL service":"Sans VL"}</div><div class="muted" style="font-size:.8rem">${esc(p.email)}</div><div class="bar" style="margin-top:6px">${button("Rôle & fiche","editPerson",p.id,"","btn-sm")}${!p.admin?button(p.status==="approved"?"Désactiver":"Réactiver","togglePerson",p.id,"","btn-sm"):""}</div></li>`).join("")||"<li class='muted'>Aucun agent.</li>"}</ul></section>`;
+}
+
+// === ACCUEIL ===
+function editFlash(){ if (!admin()) return; popup("Bandeau info",area("Message accueil (vide = masqué)","flash",S.flash||""),f=>change(s=>{s.flash=val(f,"flash");},"Bandeau mis à jour")); }
+function tileBtn({cls,title,act,id,count,alert=false,ico,editable=false}){
+  const show = count!=="" && count!==0 && count!=null;
+  return `<button type="button" class="tile ${cls}" data-act="${act}" data-id="${esc(id)}"><div class="tile-top"><span class="tile-title">${esc(title)}</span>${editable?'<span class="tile-pen">✏️</span>':""}</div><div class="tile-foot"><span class="tile-count${alert?" alert":""}${show?"":" empty"}">${show?esc(count):"0"}</span><span class="tile-ico">${ico}</span></div></button>`;
+}
+function home(){
+  const r=admin(), ai=activeIncidents()[0], ic=activeIncidents().length, oc=activeEvents().length, tc=monthTrainingsCount(), ps=pendingPeopleCount(), sc=approvedPeople().length;
+  const ea=visibleUrgentEpiCount(), kc=visibleKitScope().length, rc=visiblePendingRequests(), hc=historyTotalCount();
+  const wt = wxState.data?.city===S.city && wxState.data?.current?.temp!==null ? `${wxState.data.current.temp}°` : "";
+  return `${ai?`<button type="button" class="flash-pill" data-act="go" data-id="inter"><span>🚨 Intervention : ${esc(ai.title)}<small>${esc(ai.sector)} · Touche pour dispo / fil de l’eau</small></span><span class="flash-edit">Ouvrir ›</span></button>`:(S.flash||r)?`<div class="flash-pill"><span>📰 ${esc(S.flash||"Ajouter une info équipe")}</span>${r?`<button type="button" class="flash-edit" data-act="editFlash">✏️</button>`:""}</div>`:""}
+    <div class="tiles">
+      ${tileBtn({cls:"t-train",title:"Entraînement",act:"go",id:"training",count:tc,ico:"📅",editable:r})}
+      ${tileBtn({cls:"t-inter",title:"Intervention",act:"go",id:"inter",count:ic,alert:ic>0,ico:"🚨",editable:true})}
+      ${tileBtn({cls:"t-ops",title:"Opération",act:"go",id:"ops",count:oc,alert:oc>0,ico:"🌧️",editable:r})}
+      ${tileBtn({cls:"t-staff",title:r?"Personnel":"Mon profil",act:"go",id:"staff",count:r?(ps?`+${ps}`:sc):"",alert:r&&ps>0,ico:r?"👥":"👤",editable:r})}
+      ${tileBtn({cls:"t-kit",title:"Matériel",act:"go",id:"kit",count:ea?`${ea} EPI`:kc,alert:ea>0,ico:"🦺",editable:true})}
+      ${tileBtn({cls:"t-req",title:"Demande matériel",act:"go",id:"requests",count:rc,alert:rc>0,ico:"📦",editable:true})}
+      ${tileBtn({cls:"t-map",title:"Carte",act:"go",id:"map",count:S.access.length,ico:"🗺️",editable:r})}
+      ${tileBtn({cls:"t-meteo",title:"Prévision météo",act:"go",id:"weather",count:wt,ico:"🌤️"})}
+      ${tileBtn({cls:"t-hist",title:"Historique",act:"go",id:"history",count:hc,ico:"🗂️"})}
+    </div>
+    <button type="button" class="card card-wx card-tap" data-act="go" data-id="weather" id="homeWeatherCard">${renderHomeWeatherCard()}</button>
+    <button type="button" class="card card-hydro card-tap" data-act="openHydro" id="homeHydroCard">${renderHomeHydroCard()}</button>`;
+}
+
+// === ENTRAÎNEMENTS (CLÔTURE FORMATEUR → HISTORIQUE, INFOS, ÉCHANGES, PDF CFIS) ===
+function ficheSeance(id, r={}){
+  const a = person(id) || {};
+  return {nom:r.nom??a.nom??"",prenom:r.prenom??a.prenom??"",centre:r.centre??a.centre??"—",spe:r.spe??a.spe??"SAV",statut:r.statut??a.statut??"—",conv:r.conv??a.conv??false,vl:r.vl??a.vl??false};
+}
+function sessionInfoHtml(e){
+  const hor = [e.begin,e.end].filter(Boolean).join(" – ");
+  const trainers = Object.entries(e.members||{}).filter(([,r])=>r.role==="Formateur").map(([id])=>fullname(id));
+  const obs = Object.entries(e.members||{}).filter(([,r])=>r.role==="Formateur"&&r.obs).map(([id,r])=>({name:fullname(id),obs:r.obs}));
+  return `<div class="info-box"><strong>📋 Informations de l’entraînement</strong>
+    <p><strong>Date :</strong> ${esc(cap(dateLong.format(civil(e.date))))}<br><strong>Horaires :</strong> ${esc(hor||"À préciser")} · <strong>Lieu :</strong> ${esc(e.place||"À préciser")}<br><strong>Formateur(s) :</strong> ${esc(trainers.length?trainers.join(", "):"À confirmer")}</p>
+    ${e.info?`<p class="info-obs"><strong>Consignes / programme :</strong><br>${esc(e.info)}</p>`:""}
+    ${obs.length?`<div class="info-obs"><strong>Notes des formateurs :</strong>${obs.map(o=>`<p>• <strong>${esc(o.name)} :</strong> ${esc(o.obs)}</p>`).join("")}</div>`:""}
+  </div>`;
+}
+function training(){
+  const st = civil(selected.slice(0,7)+"-01"), y=st.getUTCFullYear(), m=st.getUTCMonth(), first=(st.getUTCDay()+6)%7, days=new Date(Date.UTC(y,m+1,0)).getUTCDate(), auj=today();
+  const act = activeTrainings(), vis = trainFilter==="all" ? act : act.filter(e=>e.type===trainFilter), byDay = new Map();
+  for (const e of vis){ if(!byDay.has(e.date)) byDay.set(e.date,[]); byDay.get(e.date).push(e); }
+  const cells = Array.from({length:days},(_,i)=>{
+    const d=dayKey(y,m,i+1), types=[...new Set((byDay.get(d)||[]).map(x=>x.type))], styles=types.map(t=>DISC_STYLE[t]).filter(Boolean);
+    let inl = "";
+    if (styles.length===1) inl = `background:${styles[0].bg};border-color:${styles[0].bd};color:${styles[0].tx}`;
+    else if (styles.length>1) inl = `background:linear-gradient(135deg,${styles.map((s,k)=>`${s.bg} ${100*k/styles.length}% ${100*(k+1)/styles.length}%`).join(",")});border-color:#171c52;color:#141842`;
+    return `<button type="button" class="day${d===auj?" today":""}${styles.length?" has-session":""}" data-act="day" data-id="${d}" aria-pressed="${d===selected}" ${inl?`style="${inl}"`:""}>${i+1}</button>`;
+  }).join("");
+  const list = (byDay.get(selected)||[]).slice().sort((a,b)=>(a.begin||"").localeCompare(b.begin||""));
+  const archCount = archivedTrainings().length;
+  return `${subBanner("t-train","📅 Entraînements","Calendrier, infos, échanges & CFIS",admin()?button("+ Séance","editTraining","","","primary btn-sm"):"")}
+    <div class="disc-tabs"><button type="button" class="disc-tab${trainFilter==="all"?" active":""}" data-act="trainFilter" data-id="all">Toutes</button>
+      ${DISC_NAMES.map(t=>{const s=DISC_STYLE[t];return`<button type="button" class="disc-tab${trainFilter===t?" active":""}" data-act="trainFilter" data-id="${esc(t)}" style="background:${s.bg};border-color:${s.bd};color:${s.tx}">${esc(t)}</button>`;}).join("")}</div>
+    <section class="card"><div class="bar between"><button type="button" class="btn btn-sm" data-act="month" data-id="-1">‹</button><strong>${esc(cap(dateMonth.format(st)))}</strong><button type="button" class="btn btn-sm" data-act="month" data-id="1">›</button>${button("Auj.","day",auj,"","btn-sm")}</div>
+      <div class="calendar">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(x=>`<span class="dayname">${x}</span>`).join("")}${'<span></span>'.repeat(first)}${cells}</div>
+      ${!admin()?`<p class="muted" style="margin:6px 0 0;font-size:.82rem">Touche une date colorée pour consulter les infos et t’inscrire.</p>`:""}</section>
+    <div id="daySessions" class="bar between" style="margin-bottom:8px"><h3 style="margin:0">${esc(cap(dateLong.format(civil(selected))))}</h3>${admin()?button("+ Créer","editTraining","","","btn-sm"):""}</div>
+    ${list.length?list.map(e=>trainingCard(e,false)).join(""):'<p class="card muted">Aucune séance programmée à cette date.</p>'}
+    ${archCount?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${archCount} entraînement(s) terminé(s) dans Historique</small>${button("Voir ›","openHistFilter","train","","btn-sm")}</div>`:""}`;
+}
+function trainingCard(e, arch=false){
+  const entries = Object.entries(e.members), a = me(), moi = e.members[a.id];
+  const nF = entries.filter(([,r])=>r.role==="Formateur").length, nR = entries.filter(([,r])=>r.repas).length;
+  const nP = entries.filter(([,r])=>(r.presence||"Présent")==="Présent").length;
+  const resp = admin(), mgr = canManageSession(a,e), ok = canEnrollTraining(a,e), canChat = !arch && (resp||ok||!!moi);
+  const msgs = Array.isArray(e.messages) ? e.messages : [], st = DISC_STYLE[e.type] || {bd:"#94a3b8"};
+  return `<section class="card" style="border-left:6px solid ${arch?"#7f95c4":st.bd}">
+    <div class="bar" style="margin-bottom:5px">${discPill(e.type)}${arch?pill("Terminé · Archivé","grey"):(e.closed?pill("Inscriptions clôturées","grey"):"")}${moi?pill(`Inscrit · ${moi.role}`,moi.role==="Formateur"?"admin":"green"):""}${!arch&&!ok?pill(e.type==="Plongée"?"🔒 Plongeurs":"🔒 SAV","grey"):""}</div>
+    <h3>${arch?"📅 ":""}${esc(e.title)}</h3>
+    ${arch&&e.doneAt?`<p class="muted" style="font-size:.8rem">Clôturé le ${esc(dateTime.format(e.doneAt))}${e.doneBy?` par ${esc(fullname(e.doneBy))}`:""}</p>`:""}
+    ${sessionInfoHtml(e)}
+    <p style="font-size:.86rem">${nF} formateur(s) · ${entries.length-nF} stagiaire(s)${arch?` · ${nP} présent(s)`:""}${nR?` · 🍽️ ${nR} repas`:""}</p>
+
+    ${!arch?`<div class="bar">
+      ${!e.closed&&ok?button(moi?"Modifier mon inscription":"M’inscrire","enroll",e.id,"","primary btn-sm"):""}
+      ${moi&&!e.closed?button("Me désinscrire","unenroll",e.id,"","btn-sm"):""}
+      ${moi?.role==="Formateur"?button("Observation formateur","observation",e.id,"","btn-sm"):""}
+      ${mgr?button("Présences / Repas / Désist.","manageSession",e.id,"","btn-sm")+button("📄 PDF CFIS","pdf",e.id,"","btn-sm")+button("✓ Clôturer (→ Historique)","closeTraining",e.id,"","success btn-sm"):""}
+      ${resp?button("Modifier la séance","editTraining",e.id,"","btn-sm"):""}
+    </div>`:`<div class="bar">
+      ${mgr?button("📄 PDF CFIS","pdf",e.id,"","primary btn-sm"):""}
+      ${resp?button("Réouvrir","reopenTraining",e.id,"","btn-sm")+button("Supprimer","deleteArchivedTraining",e.id,"","danger btn-sm"):""}
+    </div>`}
+
+    ${entries.length?`<details><summary>Inscrits (${entries.length})</summary><ul class="list">${entries.map(([id,r])=>{
+      const ag=ficheSeance(id,r), pres=r.presence||"Présent";
+      return `<li><div class="bar between"><span><strong>${esc(ag.nom)} ${esc(ag.prenom)}</strong> · ${esc(r.role)} ${speBadges(ag.spe)}</span>${!arch&&mgr?button("✕ Désistement","removeEnrollee",e.id,id,"danger btn-sm"):""}</div>
+        ${mgr?`<div class="bar" style="margin-top:4px">${pill(pres,pres==="Absent"?"red":"green")}${r.repas?pill("🍽️ Repas pris","orange"):pill("Sans repas","grey")}</div><div class="muted" style="font-size:.8rem;margin-top:3px">${esc(ag.centre)} · ${esc(ag.statut)}${ag.statut==="SPV"?(ag.conv?" conv.":" non conv."):""} · VL : ${ag.vl?"oui":"non"}</div>`:""}</li>`;
+    }).join("")}</ul></details>`:""}
+
+    ${(canChat || (arch && msgs.length))?`<div class="qa-box"><div class="bar between"><strong style="font-size:.85rem">💬 Échanges Formateur / Stagiaire (${msgs.length})</strong><small>${arch?"Archive":"Visible par tous"}</small></div>
+      ${msgs.length?`<ul class="qa-list">${msgs.map(m=>{const isT=m.roleTag==="Formateur"||m.roleTag==="Responsable";return`<li class="qa-msg${isT?" trainer":""}"><div class="qa-meta"><span><strong>${esc(fullname(m.by))}</strong> ${pill(m.roleTag||"Stagiaire",isT?"admin":"sav")}</span><span><small>${esc(dateTime.format(m.at))}</small> ${!arch&&(mgr||m.by===a.id)?`<button type="button" class="icon-del" data-act="deleteQa" data-id="${esc(e.id)}" data-val="${esc(m.id)}">×</button>`:""}</span></div><div>${esc(m.text)}</div></li>`;}).join("")}</ul>`:`<small style="display:block;margin-top:4px">Pose une question au formateur : sa réponse profitera à tout le groupe.</small>`}
+      ${canChat?`<form class="feed-form" data-qa-training="${esc(e.id)}"><input name="text" required maxlength="350" placeholder="${mgr?"Répondre ou donner une précision à tous…":"Poser une question aux formateurs…"}"><button class="btn primary btn-sm" type="submit">${mgr?"Répondre":"Poser"}</button></form>`:""}
+    </div>`:""}
+  </section>`;
+}
+function editTraining(id){
+  if (!admin()) return;
+  const e = find("training",id);
+  popup(e?"Modifier la séance":"Créer une séance",`<div class="rows">${field("Date","date",e?.date||selected,'type="date" required')}${pick("Discipline","type",DISC_NAMES,e?.type||(trainFilter!=="all"?trainFilter:DISC_NAMES[0]))}</div>
+    ${field("Intitulé (facultatif)","title",e?.title,'maxlength="90"')}${field("Lieu","place",e?.place,'maxlength="120" placeholder="Ex. Base nautique / Pont de Lourdes"')}
+    <div class="rows">${field("Début","begin",e?.begin,'type="time"')}${field("Fin","end",e?.end,'type="time"')}</div>
+    ${area("Informations / consignes pour les stagiaires","info",e?.info,'placeholder="Matériel à prévoir, point de RDV, thème…"')}
+    ${e?check("Fermer les inscriptions","closed",e.closed):""}${e&&!Object.keys(e.members).length?button("Supprimer la séance","deleteTraining",e.id,"","danger btn-sm"):""}`, f => {
+      const date=val(f,"date"), type=val(f,"type"), data={date,type,title:val(f,"title")||type,place:val(f,"place"),begin:val(f,"begin"),end:val(f,"end"),info:val(f,"info"),closed:f.has("closed")};
+      change(s=>{
+        if (e){
+          const t = s.training.find(x=>x.id===id); Object.assign(t,data);
+          const to = sessionParticipants(t, me().id);
+          if (to.length) pushNotif(s, to, `ℹ️ Infos mises à jour · ${t.title}`, `${cap(dateLong.format(civil(t.date)))}${t.place?" · "+t.place:""}${t.info?" · "+t.info:""}`, {page:"training",date:t.date});
+        } else s.training.push({id:uid(),members:{},messages:[],done:false,doneAt:null,doneBy:"",...data});
+      },"Séance enregistrée",()=>{selected=date;});
+    },"Enregistrer");
+}
+function enroll(id){
+  const e = find("training",id), a = me(); if (!e||e.closed||e.done||!a) return;
+  if (!canEnrollTraining(a,e)) return say(`Accès réservé (${e.type}).`);
+  const r = e.members[a.id]||{}, info = ficheSeance(a.id,r);
+  popup("Inscription à l’entraînement",`<div class="bar" style="margin-bottom:6px">${discPill(e.type)}<strong>${esc(e.title)}</strong></div>
+    ${sessionInfoHtml(e)}
+    <p class="muted" style="font-size:.82rem">Agent : <strong>${esc(a.prenom)} ${esc(a.nom)}</strong> ${speBadges(a.spe)}</p>
+    ${field("Centre de secours","centre",info.centre==="—"?"":info.centre,'required maxlength="80" placeholder="Ex. CIS Tarbes"')}
+    ${pick("Rôle pour cette séance","role",["Stagiaire","Formateur"],r.role||"Stagiaire")}
+    ${pick("Statut","statut",["SPP","SPV"],info.statut==="SPV"?"SPV":"SPP")}
+    <div data-conv-wrap>${pick("Conventionné employeur","conv",["Non","Oui"],info.conv?"Oui":"Non")}</div>
+    ${pick("Véhicule de service","vl",["Non","Oui"],info.vl?"Oui":"Non")}
+    ${check("🍽️ Repas pris","repas",!!r.repas)}
+    <p class="muted" style="font-size:.79rem">Une notification avec le rappel des infos sera ajoutée dans ta cloche 🔔.</p>`, f => {
+      const cur = find("training",id); if (!cur||cur.closed||cur.done||me()?.id!==a.id||!canEnrollTraining(a,cur)) return say("Inscription impossible.");
+      const centre = val(f,"centre"); if (!centre) return say("Renseigne ton centre.");
+      const statut=val(f,"statut"), role=val(f,"role"), avant=cur.members[a.id]||{}, isNew=!cur.members[a.id];
+      change(s=>{
+        const prof = s.people.find(x=>x.id===a.id); if (prof && !prof.centre) prof.centre = centre;
+        const t = s.training.find(x=>x.id===id);
+        t.members[a.id] = {nom:a.nom,prenom:a.prenom,centre,spe:a.spe,role,statut,conv:statut==="SPV"&&val(f,"conv")==="Oui",vl:val(f,"vl")==="Oui",presence:avant.presence||"Présent",repas:f.has("repas"),obs:role==="Formateur"?avant.obs||"":""};
+        const resume = [cap(dateLong.format(civil(t.date))), [t.begin,t.end].filter(Boolean).join("–")||"Horaire à préciser", t.place||"Lieu à préciser", t.info].filter(Boolean).join(" · ");
+        pushNotif(s, [a.id], `✅ ${isNew?"Inscription confirmée":"Inscription mise à jour"} · ${t.title}`, `Rôle : ${role} · ${resume}`, {page:"training",date:t.date});
+        const ldrs = sessionLeaders(s, t, a.id);
+        if (ldrs.length) pushNotif(s, ldrs, `📋 ${isNew?"Nouvel inscrit":"Inscription modifiée"} · ${t.title}`, `${a.prenom} ${a.nom} (${role}, ${centre}) · ${slotDate.format(civil(t.date))}`, {page:"training",date:t.date});
+      },`🔔 Inscription confirmée — infos enregistrées dans ta cloche`);
+    },"Valider mon inscription");
+  bindStatutToggle($("popupForm"));
+}
+function observation(id){
+  const e = find("training",id), a = me(), r = e?.members[a?.id];
+  if (!r || r.role!=="Formateur" || e.done) return;
+  popup("Observation formateur",`<p class="muted" style="font-size:.82rem">Visible par tous les stagiaires et sur le PDF CFIS.</p>${area("Observation (facultative)","obs",r.obs)}`, f => {
+    const txt = val(f,"obs");
+    change(s=>{
+      const t = s.training.find(x=>x.id===id); t.members[a.id].obs = txt;
+      if (txt) pushNotif(s, sessionParticipants(t,a.id), `📣 Note formateur · ${t.title}`, `${a.prenom} ${a.nom} : ${txt}`, {page:"training",date:t.date});
+    },"Observation enregistrée");
+  });
+}
+function manageSession(id){
+  const e = find("training",id); if (!e || e.done || !canManageSession(me(),e)) return;
+  const rows = Object.entries(e.members).sort((x,y)=>x[1].role.localeCompare(y[1].role)||fullname(x[0]).localeCompare(fullname(y[0])));
+  if (!rows.length) return say("Aucun inscrit.");
+  popup("Présences, repas & désistements",`<p class="note">Tous les inscrits sont <strong>Présents par défaut</strong>.</p>
+    ${rows.map(([agId,r])=>`<div class="roster-row"><div class="bar between" style="margin-bottom:6px"><span><strong>${esc(fullname(agId))}</strong> · <small>${esc(r.role)}</small></span>${button("✕ Désistement","removeEnrolleeModal",e.id,agId,"danger btn-sm")}</div><div class="rows">${pick("Présence","p_"+agId,POINTAGE,r.presence==="Absent"?"Absent":"Présent")}<div style="display:flex;align-items:flex-end;padding-bottom:10px">${check("🍽️ Repas pris","r_"+agId,!!r.repas)}</div></div></div>`).join("")}
+    ${check("Fermer les inscriptions","closeAfter",e.closed)}`, f => {
+      change(s=>{
+        const x = s.training.find(y=>y.id===id); if (!x) return;
+        x.closed = f.has("closeAfter");
+        for (const agId of Object.keys(x.members)){ x.members[agId].presence = val(f,"p_"+agId)==="Absent"?"Absent":"Présent"; x.members[agId].repas = f.has("r_"+agId); }
+      },"Présences et repas enregistrés");
+    },"Enregistrer");
+}
+function pdf(id){
+  const e = find("training",id); if (!e || !canManageSession(me(),e)) return;
+  const rows = Object.entries(e.members).sort((a,b)=>a[1].role.localeCompare(b[1].role)||fullname(a[0]).localeCompare(fullname(b[0])));
+  $("printout").innerHTML = `<div class="print-head"><h1>Unité Nautique 65 — Fiche d’entraînement CFIS</h1><div><strong>${esc(e.title)}</strong> · ${esc(e.type)} · ${esc(cap(dateLong.format(civil(e.date))))}</div><div>Lieu : ${esc(e.place||"—")} · Horaires : ${esc([e.begin,e.end].filter(Boolean).join(" – ")||"—")}</div>${e.info?`<div>Infos : ${esc(e.info)}</div>`:""}</div>
+    <table><thead><tr><th>Nom et prénom</th><th>Spécialité</th><th>Centre</th><th>Statut</th><th>Conv. SPV</th><th>VL</th><th>Rôle</th><th>Présence</th><th>Repas pris</th><th>Observation</th></tr></thead>
+    <tbody>${rows.map(([id,r])=>{const ag=ficheSeance(id,r), p=r.presence||"Présent"; return`<tr><td>${esc(ag.nom)} ${esc(ag.prenom)}</td><td>${esc(ag.spe)}</td><td>${esc(ag.centre)}</td><td>${esc(ag.statut)}</td><td>${ag.statut==="SPV"?(ag.conv?"Oui":"Non"):"—"}</td><td>${ag.vl?"Oui":"Non"}</td><td>${esc(r.role)}</td><td><strong>${esc(p)}</strong></td><td>${r.repas?"☑ Oui":"☐ Non"}</td><td>${esc(r.obs||"—")}</td></tr>`;}).join("")||'<tr><td colspan="10">Aucun inscrit.</td></tr>'}</tbody></table>
+    <p><strong>Inscrits :</strong> ${rows.length} · <strong>Présents :</strong> ${rows.filter(([,r])=>(r.presence||"Présent")==="Présent").length} · <strong>Absents :</strong> ${rows.filter(([,r])=>r.presence==="Absent").length} · <strong>Repas pris :</strong> ${rows.filter(([,r])=>r.repas).length}</p>
+    <div class="visa">Nom, date et signature du responsable / formateur en charge (CFIS) :</div>`;
+  window.print();
+}
+
+// === INTERVENTIONS + FIL DE L'EAU ===
+async function compressPhoto(file){
+  if (!file?.size) return ""; if (file.size>18*1024*1024) throw Error("Photo trop lourde.");
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok,fail)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>fail(Error("Photo illisible.")); i.src=url; });
+    const r = Math.min(1,960/Math.max(img.naturalWidth,img.naturalHeight)), cv = document.createElement("canvas");
+    cv.width=Math.max(1,Math.round(img.naturalWidth*r)); cv.height=Math.max(1,Math.round(img.naturalHeight*r));
+    const ctx=cv.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(img,0,0,cv.width,cv.height);
+    return cv.toDataURL("image/jpeg",.68);
+  } finally { URL.revokeObjectURL(url); }
+}
+function declare(){
+  const a = me(); if (!a) return;
+  popup("🚨 Déclarer une intervention",`<p class="note">Essai local : ne remplace pas l’alerte officielle SDIS.</p>
+    ${field("Intitulé","title","",'required maxlength="100"')}${field("Commune ou secteur","sector","",'required maxlength="100"')}
+    <label>Spécialité<select name="target"><option value="Tous">Tous (SAV + Plongeurs)</option><option value="SAV">SAV uniquement</option><option value="Plongeur">Plongeurs uniquement</option></select></label>
+    ${area("Premier détail (facultatif)","note")}
+    <label>Prendre une photo (facultatif)<input name="camera" type="file" accept="image/*" capture="environment"></label>
+    <label>Ou galerie (facultatif)<input name="gallery" type="file" accept="image/*"></label>`, async (f,form) => {
+      const title=val(f,"title"), sector=val(f,"sector"); if (!title||!sector) return say("Intitulé et secteur obligatoires.");
+      const photo = await compressPhoto(f.get("gallery")?.size?f.get("gallery"):f.get("camera"));
+      if (!form.isConnected||!$("dialog").open||me()?.id!==a.id) return;
+      change(s=>s.incidents.unshift({id:uid(),author:a.id,title,sector,target:val(f,"target")||"Tous",note:val(f,"note"),photo,at:Date.now(),closed:false,closedAt:null,replies:{},logs:[]}),"Intervention publiée",()=>{page="inter";window.scrollTo(0,0);});
+    },"Publier");
+  const f = $("popupForm");
+  f.elements.camera.onchange = () => { if (f.elements.camera.files.length) f.elements.gallery.value=""; };
+  f.elements.gallery.onchange = () => { if (f.elements.gallery.files.length) f.elements.camera.value=""; };
+}
+function interventionCard(i, arch=false){
+  const a=me(), mine=i.replies[a.id]?.kind, rows=Object.entries(i.replies), owner=admin()||i.author===a.id, ok=canReplyIncident(a,i);
+  const photoOk = typeof i.photo==="string" && i.photo.startsWith("data:image/"), byK = k => rows.filter(([,r])=>r.kind===k), logs = i.logs||[];
+  return `<section class="card" style="border-left:5px solid ${arch?"#7f95c4":"var(--red)"}">
+    <div class="bar between"><h3 style="margin:0">${arch?"🚨 ":""}${esc(i.title)}</h3><div class="bar">${i.target&&i.target!=="Tous"?pill(i.target==="Plongeur"?"Plongeurs":"SAV",i.target==="Plongeur"?"plongeur":"sav"):pill("Tous","grey")}${pill(i.closed?"Clôturée":"En cours",i.closed?"grey":"red")}</div></div>
+    <p class="muted" style="font-size:.82rem;margin-top:4px">${esc(i.sector)} · ${esc(dateTime.format(i.at))} · ${esc(fullname(i.author))}${i.closedAt?`<br>Fin ${esc(dateTime.format(i.closedAt))}`:""}</p>
+    ${i.note?`<p>${esc(i.note)}</p>`:""}${photoOk?`<img class="photo" src="${esc(i.photo)}" alt="Photo">`:""}
+    ${!i.closed?(ok?`<div class="bar" style="margin-bottom:6px">${ETATS_OP.map(([k,t,,dot])=>button(`${dot} ${t}`,"reply",i.id,k,(mine===k?"selected ":"")+"btn-sm")).join("")}${mine?button("Effacer","clearReply",i.id,"","btn-sm"):""}</div>`:`<p class="note" style="font-size:.81rem">🔒 Réservé ${esc(i.target)}.</p>`):""}
+    <div class="legend" style="margin:6px 0">${opPill("garde",`🔵 Garde : ${byK("garde").length}`)}${opPill("repos",`🟢 Repos : ${byK("repos").length}`)}${opPill("non",`🔴 Indispo : ${byK("non").length}`)}</div>
+    ${rows.length?ETATS_OP.map(([k,l])=>{const li=byK(k);return li.length?`<div class="shift-line op-${k}"><strong>${l} (${li.length}) :</strong>${li.map(([id,r])=>`<span class="agent-chip">${esc(fullname(id))}<small>${esc(clockFmt.format(r.at))}</small></span>`).join("")}</div>`:"";}).join(""):`<p class="muted" style="font-size:.8rem;margin:4px 0 0">Aucune réponse.</p>`}
+    <div class="feed-box"><strong style="font-size:.84rem">📝 Fil de l’eau / Observations (${logs.length})</strong>
+      ${logs.length?`<ul class="feed-list">${logs.map(l=>`<li><div class="feed-meta"><span><strong>${esc(clockFmt.format(l.at))}</strong> · ${esc(fullname(l.by))}</span>${!i.closed&&(admin()||l.by===a.id)?`<button type="button" class="icon-del" data-act="deleteLog" data-id="${esc(i.id)}" data-val="${esc(l.id)}">×</button>`:""}</div><div>${esc(l.text)}</div></li>`).join("")}</ul>`:`<small style="display:block;margin-top:4px">${i.closed?"Aucune observation.":"Ajoute les détails utiles au fil de l’intervention."}</small>`}
+      ${!i.closed?`<form class="feed-form" data-log-incident="${esc(i.id)}"><input name="text" required maxlength="300" placeholder="Noter une info au fil de l’eau…"><button class="btn primary btn-sm" type="submit">Noter</button></form>`:""}
+    </div>
+    <div class="bar" style="margin-top:9px">${!i.closed&&owner?button("✓ Clôturer (→ Historique)","closeIncident",i.id,"","btn-sm"):""}${!i.closed&&owner&&photoOk?button("Retirer photo","removePhoto",i.id,"","btn-sm"):""}${arch?button("📄 PDF","printIncident",i.id,"","btn-sm"):""}${arch&&admin()?button("Réouvrir","reopenIncident",i.id,"","btn-sm")+button("Supprimer","deleteIncident",i.id,"","danger btn-sm"):""}</div>
+  </section>`;
+}
+function interventionsPage(){
+  const act=activeIncidents(), ac=archivedIncidents().length;
+  return `${subBanner("t-inter","🚨 Interventions en cours","Disponibilité immédiate & fil de l’eau",button("+ Déclarer","declare","","","danger btn-sm"))}
+    <p class="muted" style="font-size:.82rem">Outil interne · ne remplace pas l’alerte officielle SDIS.</p>
+    ${act.map(i=>interventionCard(i,false)).join("")||'<p class="card muted">Aucune intervention en cours.</p>'}
+    ${ac?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${ac} intervention(s) dans Historique</small>${button("Voir ›","openHistFilter","inter","","btn-sm")}</div>`:""}`;
+}
+
+// === OPÉRATIONS / RENFORTS (DÈS 24H + TABLEAU 6H) ===
+function enregistrerHeures(id, indices, v){
+  const e=find("events",id), a=me();
+  if (!e||!a||!eventOpen(e)) return say("Renfort terminé ou clôturé.");
+  if (!etatValide(v)&&v!=="effacer") return say("Choisis une réponse.");
+  const hrs = indices.filter(k=>Number.isInteger(k)&&k>=0&&k<e.hours); if (!hrs.length) return;
+  change(s=>{
+    const reps=s.events.find(x=>x.id===id).replies, row=reps[a.id]||{};
+    for (const k of hrs){ if(v==="effacer") delete row[k]; else row[k]=v; }
+    if (Object.keys(row).length) reps[a.id]=row; else delete reps[a.id];
+  }, hrs.length===1?"Créneau mis à jour":`${hrs.length} heures mises à jour`);
+}
+function buildShifts12h(e){
+  const m = new Map();
+  for (let k=0;k<e.hours;k++){
+    const loc=parisKey(e.start+k*H), h=+loc.slice(11,13), night=h<7||h>=19;
+    let d=loc.slice(0,10); if(h<7) d=new Date(civil(d)-24*H).toISOString().slice(0,10);
+    const key=`${d}_${night?"n":"j"}`; if(!m.has(key)) m.set(key,{isNight:night,indices:[]}); m.get(key).indices.push(k);
+  }
+  return [...m.values()];
+}
+function buildBlocks6h(e){
+  const m = new Map();
+  for (let k=0;k<e.hours;k++){
+    const loc=parisKey(e.start+k*H), d=loc.slice(0,10), q=Math.floor(+loc.slice(11,13)/6), key=`${d}_${q}`;
+    if(!m.has(key)) m.set(key,{day:d,indices:[]}); m.get(key).indices.push(k);
+  }
+  return [...m.values()].map(b=>{const t0=e.start+b.indices[0]*H, t1=e.start+(b.indices[b.indices.length-1]+1)*H; return{...b,dayLbl:cap(dayShortFmt.format(civil(b.day)).replace(".","")),dateLbl:slotDate.format(t0),rangeLbl:`${hourShort(t0)}–${hourShort(t1)}`};});
+}
+function collapseRanges(e, rep, idx=null){
+  const list=idx||Array.from({length:e.hours},(_,k)=>k), out={garde:[],repos:[],non:[]};
+  let cur="", sK=-1, pK=-1; const fl=()=>{if(cur) out[cur].push({startK:sK,endK:pK,count:pK-sK+1}); cur="";};
+  for (const k of list){ const v=rep?.[k]; if(etatValide(v)){if(v===cur&&k===pK+1) pK=k; else{fl();cur=v;sK=k;pK=k;}} else fl(); }
+  fl(); return out;
+}
+const fmtRange = (e,r) => { const t0=e.start+r.startK*H, t1=e.start+(r.endK+1)*H, d0=slotDate.format(t0), d1=slotDate.format(t1); return d0===d1?`${d0} ${hourShort(t0)}–${hourShort(t1)}`:`${d0} ${hourShort(t0)} → ${d1} ${hourShort(t1)}`; };
+function tranche(id, genre){
+  const e=find("events",id); if(!me()||!e||!eventOpen(e)) return;
+  const nuit=genre==="nuit", blocs=buildShifts12h(e).filter(s=>s.isNight===nuit).map(s=>s.indices);
+  if(!blocs.length) return say("Aucune heure de ce type.");
+  const fin=b=>e.start+(b[b.length-1]+1)*H, def=Math.max(0,blocs.findIndex(b=>fin(b)>Date.now()));
+  activeTranche={id,blocs};
+  popup(nuit?"🌙 Tranche 19 h–7 h":"☀️ Tranche 7 h–19 h",`<label>1. Créneau<select id="trancheBloc">${blocs.map((b,i)=>`<option value="${i}" ${i===def?"selected":""}>${esc(dateTime.format(e.start+b[0]*H))} → ${esc(dateTime.format(fin(b)))} (${b.length} h)</option>`).join("")}</select></label>
+    <p style="font-weight:700;font-size:.86rem;margin:4px 0 6px">2. Disponibilité :</p>
+    <button type="button" class="btn op op-garde block" data-act="applyTranche" data-val="garde">🔵 De garde</button>
+    <button type="button" class="btn op op-repos block" data-act="applyTranche" data-val="repos">🟢 De repos</button>
+    <button type="button" class="btn op op-non block" data-act="applyTranche" data-val="non">🔴 Indisponible</button>
+    <button type="button" class="btn block" data-act="applyTranche" data-val="effacer">Effacer sur cette tranche</button>`, null);
+}
+function slot(id, k){
+  const e=find("events",id), a=me(); k=+k; if(!e||!a||!Number.isInteger(k)||k<0||k>=e.hours) return;
+  const t=e.start+k*H, tE=t+H, open=eventOpen(e), mine=e.replies[a.id]?.[k]||""; activeSlot={id,k};
+  const det = ETATS_OP.map(([kind,lbl])=>{
+    const ids=Object.entries(e.replies).filter(([id,r])=>r[k]===kind&&matchesSpeFilter(person(id),opsSpeFilter)).map(([id])=>id);
+    return ids.length?`<div class="shift-line op-${kind}"><strong>${lbl} (${ids.length}) :</strong>${ids.map(id=>`<span class="agent-chip">${esc(fullname(id))} ${person(id)?`<small>${esc(person(id).spe)}</small>`:""}</span>`).join("")}</div>`:"";
+  }).join("") || '<p class="muted" style="font-size:.82rem">Aucun agent sur cette heure.</p>';
+  popup(`Créneau ${slotDate.format(t)} · ${hourShort(t)}–${hourShort(tE)}`,`${open?`<button type="button" class="btn op op-garde${mine==="garde"?" op-solid":""} block" data-act="applySlot" data-val="garde">🔵 De garde</button><button type="button" class="btn op op-repos${mine==="repos"?" op-solid":""} block" data-act="applySlot" data-val="repos">🟢 De repos</button><button type="button" class="btn op op-non${mine==="non"?" op-solid":""} block" data-act="applySlot" data-val="non">🔴 Indisponible</button>${mine?`<button type="button" class="btn block" data-act="applySlot" data-val="effacer">Effacer</button>`:""}`:'<p class="note">Renfort archivé.</p>'}<div style="margin-top:12px"><strong style="font-size:.86rem">Agents sur cette heure :</strong>${det}</div>`, null);
+}
+function publishWeatherEvent(f){
+  if (!admin()) return;
+  const title=val(f,"title"), raw=val(f,"start"), date=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:00)?$/.test(raw)?raw.slice(0,16):"";
+  const hours=+f.get("hours"), start=date?parisStart(date):null;
+  if(!title) return say("Renseigne l’intitulé."); if(start===null||!date.endsWith(":00")) return say("Heure entière (Paris) requise.");
+  if(!Number.isInteger(hours)||hours<24||hours>168) return say("Durée entre 24 et 168 h."); if(start+hours*H<=Date.now()) return say("Période déjà terminée.");
+  change(s=>s.events.unshift({id:uid(),title,start,hours,closed:false,closedAt:null,replies:{}}),`Renfort ${hours} h publié`);
+}
+function renderRecap6h(e, entries){
+  const blocks = buildBlocks6h(e);
+  const tots = blocks.map(b=>{const c={garde:0,repos:0,non:0}; for(const[,r] of entries){const s=new Set(); for(const k of b.indices) if(etatValide(r[k])) s.add(r[k]); for(const v of s) c[v]++;} return c;});
+  const rows = entries.map(([agId,rep])=>{
+    const ag=person(agId);
+    const tds = blocks.map(b=>{
+      const rg=collapseRanges(e,rep,b.indices), ks=["garde","repos","non"].filter(k=>rg[k].length);
+      if(!ks.length) return `<td class="cell-empty">—</td>`;
+      if(ks.length===1 && rg[ks[0]].length===1 && rg[ks[0]][0].count===b.indices.length) return `<td class="cell-full op-${ks[0]}">${ks[0]==="garde"?"Garde":ks[0]==="repos"?"Repos":"Indispo"}</td>`;
+      const tags=[]; for(const[k,,sg] of ETATS_OP) for(const r of rg[k]) tags.push(`<span class="mini-tag op-${k}">${sg} ${hourShort(e.start+r.startK*H)}–${hourShort(e.start+(r.endK+1)*H)}</span>`);
+      return `<td><div class="cell-stack">${tags.join("")}</div></td>`;
+    }).join("");
+    return `<tr><td class="sticky-col"><strong>${esc(fullname(agId))}</strong>${ag?`<br><small>${esc(ag.spe)}</small>`:""}</td>${tds}</tr>`;
+  }).join("");
+  return `<div class="recap-wrap"><table class="recap6"><thead><tr><th class="sticky-col">Agent<br><small>Tranches 6 h</small></th>${blocks.map(b=>`<th>${esc(b.dayLbl)} ${esc(b.dateLbl)}<br><small>${esc(b.rangeLbl)}</small></th>`).join("")}</tr></thead>
+    <tbody><tr class="totals-row"><td class="sticky-col"><strong>Effectif</strong><br><small>G / R / I</small></td>${tots.map(c=>`<td><div class="tot-badges">${c.garde?`<span class="mini-tag op-garde">G${c.garde}</span>`:""}${c.repos?`<span class="mini-tag op-repos">R${c.repos}</span>`:""}${c.non?`<span class="mini-tag op-non">I${c.non}</span>`:""}${!c.garde&&!c.repos&&!c.non?'<span class="cell-empty">0</span>':""}</div></td>`).join("")}</tr>
+    ${rows||`<tr><td class="sticky-col muted">—</td><td colspan="${blocks.length}" class="muted">Aucune réponse.</td></tr>`}</tbody></table></div>`;
+}
+function weatherEventCard(e, arch=false){
+  const open=!arch&&eventOpen(e), flt=Object.entries(e.replies).filter(([id])=>matchesSpeFilter(person(id),opsSpeFilter)), moi=e.replies[me().id]||{};
+  const tf = slotHourTz.format(e.start).slice(5)!==slotHourTz.format(e.start+e.hours*H).slice(5)?slotHourTz:slotHour;
+  const cases = open ? Array.from({length:e.hours},(_,k)=>{
+    const t=e.start+k*H, c={garde:0,repos:0,non:0}; for(const[,r] of flt) if(etatValide(r[k])) c[r[k]]++;
+    const m=etatValide(moi[k])?moi[k]:"";
+    return `<button type="button" class="hour ${m?"op op-"+m:""}" data-act="slot" data-id="${esc(e.id)}" data-val="${k}"><small>${esc(slotDate.format(t))}</small><span class="hour-time">${esc(tf.format(t))}</span>${m?`<span class="hour-my">${m==="garde"?"Garde":m==="repos"?"Repos":"Indispo"}</span>`:`<small>—</small>`}<span class="counts"><span class="op-garde">G${c.garde}</span><span class="op-repos">R${c.repos}</span><span class="op-non">I${c.non}</span></span></button>`;
+  }).join("") : "";
+  const myRg = collapseRanges(e,moi), hasM = myRg.garde.length||myRg.repos.length||myRg.non.length;
+  const repliedIds = new Set(flt.map(([id])=>id)), missing = approvedPeople().filter(p=>matchesSpeFilter(p,opsSpeFilter)&&!repliedIds.has(p.id));
+  const agentsHtml = `${flt.length?`<ul class="list">${flt.map(([id,r])=>{const rg=collapseRanges(e,r);return`<li><div class="bar between"><strong>${esc(fullname(id))}</strong>${person(id)?speBadges(person(id).spe):""}</div>${ETATS_OP.map(([k,l])=>rg[k].length?`<div class="range-row">${rg[k].map(x=>opPill(k,`${l} · ${fmtRange(e,x)}`)).join("")}</div>`:"").join("")}</li>`;}).join("")}</ul>`:'<p class="muted" style="font-size:.82rem;margin-top:6px">Aucune réponse.</p>'}${admin()&&missing.length?`<div class="shift-box" style="background:#f8f9fb"><strong style="font-size:.82rem">⏳ Sans réponse (${missing.length}) :</strong><div class="bar" style="margin-top:5px">${missing.map(p=>`<span class="agent-chip">${esc(fullname(p.id))}</span>`).join("")}</div></div>`:""}`;
+
+  return `<section class="card" style="border-left:5px solid ${arch?"#7f95c4":"var(--red)"}">
+    <div class="bar between"><h3 style="margin:0">🌧️ ${esc(e.title)}</h3>${arch?pill(e.closed?"Clôturé":"Terminé","grey"):(admin()?button("✓ Clôturer","closeWeather",e.id,"","danger btn-sm"):"")}</div>
+    <p class="muted" style="font-size:.82rem;margin-top:4px">${e.hours} h · ${esc(dateTime.format(e.start))} → ${esc(dateTime.format(e.start+e.hours*H))}</p>
+    ${open?`<div class="bar" style="margin:8px 0">${button("☀️ 7 h–19 h","tranche",e.id,"jour","primary btn-sm")}${button("🌙 19 h–7 h","tranche",e.id,"nuit","primary btn-sm")}</div>`:""}
+    <div class="legend" style="margin-bottom:6px">${opPill("garde","🔵 G = Garde")}${opPill("repos","🟢 R = Repos")}${opPill("non","🔴 I = Indispo")}</div>
+    ${open?`<div class="slots" data-hours="${esc(e.id)}">${cases}</div>`:""}
+    ${open&&hasM?`<div class="shift-box" style="background:#f4f8ff;border-color:#c6dcfa;margin-top:4px"><strong style="font-size:.82rem">Mes disponibilités :</strong>${ETATS_OP.map(([k,l])=>myRg[k].length?`<div class="range-row">${myRg[k].map(x=>opPill(k,`${l} · ${fmtRange(e,x)}`)).join("")}</div>`:"").join("")}</div>`:""}
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+      <div class="bar between" style="margin-bottom:6px"><strong style="font-size:.88rem">Récapitulatif (${flt.length})</strong><div class="bar">${button("Tableau 6 h","opsView","table6","",opsView==="table6"?"primary btn-sm":"btn-sm")}${button("Par agent","opsView","agents","",opsView==="agents"?"primary btn-sm":"btn-sm")}</div></div>
+      ${admin()?`<div class="bar" style="margin-bottom:6px">${button("Tous","opsSpeFilter","all","",opsSpeFilter==="all"?"primary btn-sm":"btn-sm")}${button("SAV","opsSpeFilter","sav","",opsSpeFilter==="sav"?"primary btn-sm":"btn-sm")}${button("Plongeurs","opsSpeFilter","plongeur","",opsSpeFilter==="plongeur"?"primary btn-sm":"btn-sm")}</div>`:""}
+      ${opsView==="agents"?agentsHtml:renderRecap6h(e,flt)}
+    </div>
+    ${arch?`<div class="bar" style="margin-top:9px">${button("📄 PDF 6 h","printEvent",e.id,"","btn-sm")}${admin()?button("Supprimer","deleteEvent",e.id,"","danger btn-sm"):""}</div>`:""}
+  </section>`;
+}
+function opsPage(){
+  const act=activeEvents(), ac=archivedEvents().length;
+  return `${subBanner("t-ops","🌧️ Opération · Renforts","Dès 24 h · Tableau récapitulatif 6 h")}
+    ${admin()?`<section class="card"><h3>Nouveau renfort (24 h min.)</h3><form id="weatherEventForm">${field("Intitulé","title","",'required maxlength="100" placeholder="Ex. Crue Gave — Renfort 24h"')}<div class="rows">${field("Début (Paris)","start",parisKey(Date.now()).slice(0,13)+":00",'type="datetime-local" required step="3600"')}${field("Durée (24–168 h)","hours",24,'type="number" required min="24" max="168" step="1"')}</div><div class="bar" style="margin:-4px 0 8px"><small>Rapide :</small>${button("24 h","presetHours","","24","btn-sm")}${button("48 h","presetHours","","48","btn-sm")}${button("72 h","presetHours","","72","btn-sm")}</div><button class="btn danger block">Publier la grille</button></form></section>`:""}
+    ${act.map(e=>weatherEventCard(e,false)).join("")||'<p class="card muted">Aucun renfort en cours.</p>'}
+    ${ac?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${ac} renfort(s) dans Historique</small>${button("Voir ›","openHistFilter","ops","","btn-sm")}</div>`:""}`;
+}
+
+// === HISTORIQUE (ENTRAÎNEMENTS + INTERVENTIONS + RENFORTS TERMINÉS) ===
+function historyPage(){
+  const at=archivedTrainings().map(x=>({k:"train",t:x.doneAt||civil(x.date).getTime(),item:x}));
+  const ai=archivedIncidents().map(x=>({k:"inter",t:x.closedAt||x.at,item:x}));
+  const ao=archivedEvents().map(x=>({k:"ops",t:x.closedAt||(x.start+x.hours*H),item:x}));
+  let all=[...at,...ai,...ao].sort((a,b)=>b.t-a.t);
+  if(histFilter!=="all") all=all.filter(x=>x.k===histFilter);
+  return `${subBanner("t-hist","🗂️ Historique","Entraînements, interventions & renforts terminés")}
+    <div class="bar" style="margin-bottom:10px">
+      ${button(`Tout (${at.length+ai.length+ao.length})`,"histFilter","all","",histFilter==="all"?"primary btn-sm":"btn-sm")}
+      ${button(`Entraînements (${at.length})`,"histFilter","train","",histFilter==="train"?"primary btn-sm":"btn-sm")}
+      ${button(`Interventions (${ai.length})`,"histFilter","inter","",histFilter==="inter"?"primary btn-sm":"btn-sm")}
+      ${button(`Renforts (${ao.length})`,"histFilter","ops","",histFilter==="ops"?"primary btn-sm":"btn-sm")}
+    </div>
+    ${all.length?all.map(x=>x.k==="train"?trainingCard(x.item,true):x.k==="inter"?interventionCard(x.item,true):weatherEventCard(x.item,true)).join(""):'<p class="card muted">Aucun élément archivé. Tout entraînement, intervention ou renfort clôturé bascule ici automatiquement.</p>'}`;
+}
+function printIncident(id){
+  const i=find("incidents",id); if(!i) return;
+  const rows=Object.entries(i.replies), logs=i.logs||[];
+  $("printout").innerHTML=`<div class="print-head"><h1>Unité Nautique 65 — Compte-rendu d’intervention</h1><div><strong>${esc(i.title)}</strong> · ${esc(i.sector)} · ${esc(dateTime.format(i.at))}${i.closedAt?` → ${esc(dateTime.format(i.closedAt))}`:""}</div></div>
+    ${i.note?`<p><strong>Contexte :</strong> ${esc(i.note)}</p>`:""}<h3>Disponibilités (${rows.length})</h3><table><thead><tr><th>Agent</th><th>Rôle</th><th>Statut</th><th>Heure</th></tr></thead><tbody>${rows.map(([id,r])=>`<tr><td>${esc(fullname(id))}</td><td>${esc(person(id)?.spe||"—")}</td><td>${esc(DISPO[r.kind]||r.kind)}</td><td>${esc(dateTime.format(r.at))}</td></tr>`).join("")||'<tr><td colspan="4">Aucune.</td></tr>'}</tbody></table>
+    <h3>Fil de l’eau (${logs.length})</h3><table><thead><tr><th>Heure</th><th>Auteur</th><th>Observation</th></tr></thead><tbody>${logs.map(l=>`<tr><td>${esc(dateTime.format(l.at))}</td><td>${esc(fullname(l.by))}</td><td>${esc(l.text)}</td></tr>`).join("")||'<tr><td colspan="3">Aucune.</td></tr>'}</tbody></table>`;
+  window.print();
+}
+function printEvent(id){
+  const e=find("events",id); if(!e) return; const blocks=buildBlocks6h(e), entries=Object.entries(e.replies);
+  $("printout").innerHTML=`<div class="print-head"><h1>Unité Nautique 65 — Récapitulatif Renfort (${e.hours} h)</h1><div><strong>${esc(e.title)}</strong> · ${esc(dateTime.format(e.start))} → ${esc(dateTime.format(e.start+e.hours*H))}</div></div>
+    <table><thead><tr><th>Agent</th>${blocks.map(b=>`<th>${esc(b.dayLbl)} ${esc(b.dateLbl)}<br>${esc(b.rangeLbl)}</th>`).join("")}</tr></thead>
+    <tbody>${entries.map(([id,rep])=>`<tr><td><strong>${esc(fullname(id))}</strong></td>${blocks.map(b=>{const rg=collapseRanges(e,rep,b.indices),p=[]; for(const[k,l] of ETATS_OP) for(const r of rg[k]) p.push(r.count===b.indices.length?l:`${l} ${hourShort(e.start+r.startK*H)}–${hourShort(e.start+(r.endK+1)*H)}`); return`<td>${esc(p.join(" / ")||"—")}</td>`;}).join("")}</tr>`).join("")||`<tr><td colspan="${blocks.length+1}">Aucune réponse.</td></tr>`}</tbody></table>`;
+  window.print();
+}
+
+// === MATÉRIEL & EPI (CLOISONNÉ + CRÉATION HORS LISTE) ===
+function filteredKit(){
+  const q=kitSearch.trim().toLowerCase(), r=admin();
+  return S.kit.filter(i=>{
+    const ag=person(i.agent);
+    if(!r && i.agent!==me().id) return false;
+    if(kitFilter==="mine" && i.agent!==me().id) return false;
+    if(kitFilter==="epi" && !i.epi) return false;
+    if(kitFilter==="urgent" && !["missing","late","soon"].includes(epiInfo(i).code)) return false;
+    if(r && kitFilter==="sav" && !matchesSpeFilter(ag,"sav")) return false;
+    if(r && kitFilter==="plongeur" && !matchesSpeFilter(ag,"plongeur")) return false;
+    if(q && !`${r?(ag?.nom||"")+" "+(ag?.prenom||"")+" "+(ag?.centre||""):""} ${i.type} ${i.brand||""} ${i.serial||""} ${i.state}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderKitResults(){
+  const r=admin(), items=filteredKit();
+  if(kitMode==="table"){
+    if(!items.length) return '<p class="card muted">Aucun effet.</p>';
+    return `<section class="card" style="padding:8px"><div class="table-wrap"><table class="grid"><thead><tr>${r?"<th>Agent</th>":""}<th>Effet</th><th>Détails</th><th>État</th><th>EPI (1 an)</th><th>Actions</th></tr></thead><tbody>${items.map(x=>{const ag=person(x.agent),ep=epiInfo(x);return`<tr>${r?`<td><strong>${esc(fullname(x.agent))}</strong><br>${ag?speBadges(ag.spe):""}</td>`:""}<td><strong>${esc(x.type)}</strong>${x.serial?`<br><small>N° ${esc(x.serial)}</small>`:""}</td><td>${esc(x.brand||"—")} · T.${esc(x.size||"—")} · ${esc(x.year||"—")}</td><td>${pill(x.state,x.state==="Hors service"||x.state==="À remplacer"?"red":"grey")}</td><td>${pill(ep.label,ep.cls)}${x.epi&&ep.due?`<br><small>Éch. ${esc(ep.due)}</small>`:""}</td><td><div class="bar">${r&&x.epi?button("✓","verifyEpi",x.id,"","success btn-sm"):""}${button("✎","editKit",x.id,"","btn-sm")}</div></td></tr>`;}).join("")}</tbody></table></div></section>`;
+  }
+  const q=kitSearch.trim().toLowerCase();
+  const ags=approvedPeople().filter(a=>{
+    if(!r) return a.id===me().id;
+    if(kitFilter==="mine") return a.id===me().id;
+    if(kitFilter==="sav"&&!matchesSpeFilter(a,"sav")) return false;
+    if(kitFilter==="plongeur"&&!matchesSpeFilter(a,"plongeur")) return false;
+    const hm=items.some(i=>i.agent===a.id); if(kitFilter==="epi"||kitFilter==="urgent") return hm;
+    return q ? `${a.nom} ${a.prenom} ${a.centre}`.toLowerCase().includes(q)||hm : true;
+  });
+  if(!ags.length) return '<p class="card muted">Aucun résultat.</p>';
+  return ags.map(ag=>{
+    const ai=items.filter(x=>x.agent===ag.id), u=ai.filter(x=>epiInfo(x).urgent).length, epC=ai.filter(x=>x.epi).length;
+    return `<section class="card"><div class="bar between"><div><h3 style="margin-bottom:2px">${esc(fullname(ag.id))} ${speBadges(ag.spe)}</h3><small>${esc(ag.centre||"—")} · ${ai.length} effet(s) · ${epC} EPI</small></div><div class="bar">${u?pill(`${u} EPI`,"red"):(epC?pill("EPI OK","green"):"")}${r?button("+","editKitFor",ag.id,"","btn-sm"):""}</div></div>
+      ${ai.length?`<ul class="list">${ai.map(x=>{const ep=epiInfo(x);return`<li><div class="bar between"><strong>${esc(x.type)}${x.serial?` <small>· ${esc(x.serial)}</small>`:""}</strong><div class="bar">${pill(x.state,x.state==="Hors service"||x.state==="À remplacer"?"red":"grey")}${x.epi?pill(ep.label,ep.cls):""}</div></div><div class="muted" style="font-size:.8rem;margin:3px 0">${esc(x.brand||"—")} · T.${esc(x.size||"—")} · ${esc(x.year||"—")}${x.epi?`<br>Vérif. : <strong>${esc(x.verifDate||"Jamais")}</strong>${ep.due?` → Éch. <strong>${esc(ep.due)}</strong>`:""}`:""}</div><div class="bar" style="margin-top:5px">${r&&x.epi?button("✓ Vérifié","verifyEpi",x.id,"","success btn-sm"):""}${button("Modifier","editKit",x.id,"","btn-sm")}${button("Retirer","deleteKit",x.id,"","btn-sm")}</div></li>`;}).join("")}</ul>`:`<p class="muted" style="margin:6px 0 0;font-size:.82rem">Aucun matériel renseigné.</p>`}</section>`;
+  }).join("");
+}
+function kitPage(){
+  const r=admin(), sc=visibleKitScope(), urg=sc.filter(x=>epiInfo(x).urgent).length, soon=sc.filter(x=>epiInfo(x).code==="soon").length;
+  return `${subBanner("t-kit",r?"🦺 Matériel & EPI (Équipe)":"🦺 Mon matériel & EPI",r?"Listing complet de tous les agents & contrôle EPI":"Ton paquetage personnel & suivi EPI",`<div class="bar">${button("+ Effet","editKit","","","primary btn-sm")}${button("📦","request","","","btn-sm")}</div>`)}
+    <section class="card"><div class="legend" style="margin-bottom:8px">${pill(`Total : ${sc.length}`)}${pill(`EPI : ${sc.filter(x=>x.epi).length}`,"plongeur")}${pill(`À vérifier : ${urg}`,urg?"red":"green")}${soon?pill(`Sous 30j : ${soon}`,"orange"):""}</div>
+      <input id="kitSearchInput" type="search" value="${esc(kitSearch)}" placeholder="${r?"Rechercher agent, effet, marque, n° série…":"Rechercher un effet, une marque, un n° série…"}" style="margin:0 0 8px">
+      <div class="bar" style="margin-bottom:8px">${button("Tout","kitFilter","all","",kitFilter==="all"?"primary btn-sm":"btn-sm")}${button("EPI","kitFilter","epi","",kitFilter==="epi"?"primary btn-sm":"btn-sm")}${button("À vérifier","kitFilter","urgent","",kitFilter==="urgent"?"danger btn-sm":"btn-sm")}${r?button("SAV","kitFilter","sav","",kitFilter==="sav"?"primary btn-sm":"btn-sm")+button("Plongeurs","kitFilter","plongeur","",kitFilter==="plongeur"?"primary btn-sm":"btn-sm")+button("Moi","kitFilter","mine","",kitFilter==="mine"?"primary btn-sm":"btn-sm"):""}</div>
+      <div class="bar between"><div class="bar">${button(r?"Par agent":"Fiches","kitMode","agents","",kitMode==="agents"?"primary btn-sm":"btn-sm")}${button("Tableau","kitMode","table","",kitMode==="table"?"primary btn-sm":"btn-sm")}</div><div class="bar">${button("📄 PDF","printKit","","","btn-sm")}${button("📊 Excel","csvKit","","","btn-sm")}</div></div></section>
+    <div id="kitResults">${renderKitResults()}</div>`;
+}
+function editKit(id, forced=""){
+  const x=find("kit",id), a=me(); if(!a||(x&&x.agent!==a.id&&!admin())) return;
+  const tg=x?.agent||forced||a.id, cats=allKitCats();
+  const existingCustom = x && !cats.includes(x.type) ? x.type : "";
+  const dt = x ? (existingCustom ? "__OTHER__" : x.type) : cats[0];
+  const isE = x ? !!x.epi : DEFAULT_EPI.has(dt);
+
+  popup(x?"Modifier un effet":"Ajouter un effet",`
+    ${admin()?`<label>Agent<select name="agent">${approvedPeople().map(p=>`<option value="${esc(p.id)}" ${p.id===tg?"selected":""}>${esc(fullname(p.id))}</option>`).join("")}</select></label>`:""}
+    <label>Effet (liste déroulante)
+      <select name="type">
+        ${cats.map(c=>`<option value="${esc(c)}" ${c===dt?"selected":""}>${esc(c)}</option>`).join("")}
+        <option value="__OTHER__" ${dt==="__OTHER__"?"selected":""}>➕ Autre matériel (non prévu dans la liste)…</option>
+      </select>
+    </label>
+    ${field("Ou créer un matériel hors liste","customType",existingCustom,'maxlength="60" placeholder="Ex. Longe, Harnais, Combinaison étanche…"')}
+    <div class="rows">${field("Marque","brand",x?.brand,'maxlength="60"')}${field("Taille","size",x?.size,'maxlength="30"')}${pick("État","state",STATES,x?.state||"Bon")}${field("Année","year",x?.year,`type="number" min="1980" max="${today().slice(0,4)}"`)}</div>
+    ${field("N° série / lot","serial",x?.serial,'maxlength="60"')}${check("EPI à vérifier 1 fois/an","epi",isE)}
+    <div id="epiW" ${isE?"":"hidden"}><div class="rows">${field("Dernière vérif.","verifDate",x?.verifDate,`type="date" max="${today()}"`)}${field("Remarque EPI","verifNote",x?.verifNote,'maxlength="120"')}</div></div>`, f => {
+      const custom = val(f,"customType"), chosen = val(f,"type");
+      const finalType = custom || (chosen==="__OTHER__" ? "" : chosen);
+      if (!finalType) return say("Saisis le nom du nouveau matériel dans la case « Ou créer un matériel hors liste ».");
+      const epi=f.has("epi"), fd={agent:admin()?val(f,"agent")||a.id:a.id,type:finalType,brand:val(f,"brand"),size:val(f,"size"),state:val(f,"state"),year:val(f,"year"),serial:val(f,"serial"),epi,verifDate:epi?val(f,"verifDate"):"",verifNote:epi?val(f,"verifNote"):""};
+      change(s=>{
+        if (!Array.isArray(s.customCats)) s.customCats = [];
+        if (!CATS.includes(finalType) && !s.customCats.includes(finalType)) s.customCats.push(finalType);
+        if(x) Object.assign(s.kit.find(i=>i.id===id),fd); else s.kit.push({id:uid(),verifBy:"",...fd});
+      }, custom ? `Matériel « ${finalType} » créé et ajouté à la liste` : "Matériel enregistré");
+    });
+
+  const f=$("popupForm"), ts=f.elements.namedItem("type"), ci=f.elements.namedItem("customType"), ec=f.elements.namedItem("epi"), w=$("epiW");
+  let tch=!!x;
+  ec.onchange=()=>{tch=true;w.hidden=!ec.checked;};
+  ts.onchange=()=>{
+    if (ts.value==="__OTHER__") { ci.focus(); }
+    if (!tch) { ec.checked=DEFAULT_EPI.has(ts.value); w.hidden=!ec.checked; }
+  };
+}
+function printKit(){
+  const items=filteredKit().slice().sort((a,b)=>fullname(a.agent).localeCompare(fullname(b.agent))||a.type.localeCompare(b.type));
+  $("printout").innerHTML=`<div class="print-head"><h1>Unité Nautique 65 — Listing Matériel & EPI</h1><div>${esc(dateTime.format(Date.now()))} · ${items.length} ligne(s)</div></div>
+    <table><thead><tr><th>Agent</th><th>Rôle</th><th>Centre</th><th>Effet</th><th>Marque</th><th>Taille</th><th>N° série</th><th>Année</th><th>État</th><th>EPI</th><th>Vérif.</th><th>Échéance</th><th>Statut</th></tr></thead>
+    <tbody>${items.map(x=>{const ag=person(x.agent),ep=epiInfo(x);return`<tr><td>${esc(fullname(x.agent))}</td><td>${esc(ag?.spe||"—")}</td><td>${esc(ag?.centre||"—")}</td><td>${esc(x.type)}</td><td>${esc(x.brand||"—")}</td><td>${esc(x.size||"—")}</td><td>${esc(x.serial||"—")}</td><td>${esc(x.year||"—")}</td><td>${esc(x.state)}</td><td>${x.epi?"Oui":"Non"}</td><td>${esc(x.verifDate||(x.epi?"Jamais":"—"))}</td><td>${esc(ep.due||"—")}</td><td>${esc(ep.label)}</td></tr>`;}).join("")||'<tr><td colspan="13">Aucun matériel.</td></tr>'}</tbody></table><div class="visa">Contrôle annuel EPI — Signature :</div>`;
+  window.print();
+}
+function csvKit(){
+  const items=filteredKit().slice().sort((a,b)=>fullname(a.agent).localeCompare(fullname(b.agent))||a.type.localeCompare(b.type));
+  const c=v=>{let s=String(v??""); if(/^[=+\-@]/.test(s)) s="'"+s; return`"${s.replace(/"/g,'""')}"`;};
+  const lines=[["Agent","Rôle","Centre","Effet","Marque","Taille","N° série","Année","État","EPI","Dernière vérif.","Échéance","Statut","Remarque"].map(c).join(";")];
+  for(const x of items){const ag=person(x.agent),ep=epiInfo(x); lines.push([fullname(x.agent),ag?.spe||"",ag?.centre||"",x.type,x.brand||"",x.size||"",x.serial||"",x.year||"",x.state,x.epi?"Oui":"Non",x.verifDate||"",ep.due||"",ep.label,x.verifNote||""].map(c).join(";"));}
+  const u=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"})), a=document.createElement("a");
+  a.href=u; a.download=`materiel-epi-nautique65-${today()}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); say("Export Excel téléchargé");
+}
+
+// === DEMANDES MATÉRIEL & CLOCHE NOTIFICATIONS ===
+function request(){
+  const a=me(); if(!a) return;
+  const cats = allKitCats();
+  popup("📦 Demande de matériel",`<label>Effet demandé<select name="type">${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}<option value="__OTHER__">➕ Autre matériel (hors liste)…</option></select></label>
+    ${field("Ou autre matériel (si absent de la liste)","customType","",'maxlength="60" placeholder="Préciser si hors liste"')}
+    ${field("Taille","size","",'maxlength="30"')}${pick("Urgence","urgency",["Normale","Urgente (EPI)"],"Normale")}${area("Motif","reason","","required")}`, f => {
+    const custom=val(f,"customType"), chosen=val(f,"type"), finalType=custom||(chosen==="__OTHER__"?"":chosen), r=val(f,"reason");
+    if(!finalType) return say("Précise le nom du matériel demandé."); if(!r) return say("Précise le motif.");
+    change(s=>s.requests.unshift({id:uid(),agent:a.id,type:finalType,size:val(f,"size"),urgency:val(f,"urgency"),reason:r,status:"En attente",at:Date.now()}),"Demande enregistrée");
+  },"Envoyer");
+}
+function requestList(rows, team){
+  return rows.length?`<ul class="list">${rows.map(r=>`<li><div class="bar between"><strong>${esc(r.type)}${r.size?" · T."+esc(r.size):""}</strong><div class="bar">${r.urgency?.startsWith("Urgente")?pill("Urgent","orange"):""}${pill(r.status,r.status==="En attente"?"red":r.status==="Validée"?"green":"grey")}</div></div><div class="muted" style="font-size:.8rem">${team?esc(fullname(r.agent))+" · ":""}${esc(dateTime.format(r.at))}</div><p style="margin:4px 0 6px;font-size:.86rem">${esc(r.reason)}</p>${team&&r.status==="En attente"?`<div class="bar">${button("Valider","resolve",r.id,"Validée","success btn-sm")}${button("Refuser","resolve",r.id,"Refusée","btn-sm")}</div>`:""}</li>`).join("")}</ul>`:"<p class='muted'>Aucune demande.</p>";
+}
+function requestsPage(){
+  const r=admin(), rows=r?S.requests:S.requests.filter(x=>x.agent===me().id), att=rows.filter(x=>x.status==="En attente"), tr=rows.filter(x=>x.status!=="En attente");
+  return `${subBanner("t-req","📦 Demandes matériel","Besoins & validations",button("+ Demander","request","","","primary btn-sm"))}
+    <section class="card"><h3>En attente (${att.length})</h3>${requestList(att,r)}</section>
+    <section class="card"><h3>Historique (${tr.length})</h3>${requestList(tr,r)}</section>`;
+}
+function bell(){
+  const a=me(); if(!a) return;
+  const r=admin(), ea=visibleUrgentEpiCount(), ps=pendingPeopleCount(), ns=myNotifs(), un=unreadNotifCount();
+  popup("🔔 Notifications",`${r&&ps?`<p class="note" style="background:#fff4cc;color:#6b4400;margin-bottom:9px"><strong>⏳ ${ps} inscription(s) à valider</strong><br>${button("Ouvrir Personnel","go","staff","","btn-sm primary")}</p>`:""}
+    ${ea?`<p class="note" style="margin-bottom:9px"><strong>🛡️ ${ea} EPI à vérifier</strong><br>${button("Ouvrir EPI","openEpiUrgent","","","btn-sm primary")}</p>`:""}
+    <div class="bar between" style="margin:4px 0 7px"><h3 style="margin:0">Entraînements & échanges (${ns.length})</h3>${un?button("Tout lu","markAllRead","","","btn-sm"):""}</div>
+    ${ns.length?ns.slice(0,20).map(n=>`<div class="notif-item${!(n.readBy||[]).includes(a.id)?" unread":""}"><div class="bar between"><strong>${esc(n.title)}</strong><small>${esc(dateTime.format(n.at))}</small></div><div class="muted" style="margin:3px 0">${esc(n.body)}</div>${n.link?button("Ouvrir ›","openNotif",n.id,"","btn-sm"):""}</div>`).join(""):"<p class='muted' style='font-size:.83rem'>Aucune notification d’entraînement.</p>"}
+    <h3 style="margin-top:12px">${r?"Demandes de matériel":"Mes demandes"}</h3>${requestList(r?S.requests:S.requests.filter(x=>x.agent===a.id),r)}`);
+}
+
+// === CARTOGRAPHIE (65) ===
+function mapPage(){
+  const fl=geoMode==="flood", z=S.zone, cb=MAP_BASES[baseIdx], nb=MAP_BASES[(baseIdx+1)%MAP_BASES.length];
+  $("geoTop").innerHTML=`${subBanner("t-map","🗺️ Carte · 65","Gave de Pau · Adour · Neste",button(`Fond : ${nb.name}`,"base","","","btn-sm"))}
+    <section class="card"><div class="bar" style="margin-bottom:9px">${button("Accès","geoMode","acces","",!fl?"primary btn-sm":"btn-sm")}${button("Inondations","geoMode","flood","",fl?"primary btn-sm":"btn-sm")}${button("↻ Carte","retryMap","","","btn-sm")}</div>
+      <label>Rivière<select id="riverChoice"><option value="">Toutes</option>${options(Object.keys(RIVERS),river)}</select></label>
+      ${fl?`<p class="note">Zone inondable ≠ inondation en direct.</p><p style="font-size:.84rem">${z?`Scénario : <strong>${esc(z.source)}</strong> (${esc(z.date)})`:"Aucun scénario GeoJSON."}</p><div class="bar" style="margin-bottom:7px"><a class="btn btn-sm" href="https://www.vigicrues.gouv.fr/" target="_blank" rel="noopener">Vigicrues ↗</a><a class="btn btn-sm" href="https://www.georisques.gouv.fr/cartes-interactives" target="_blank" rel="noopener">Géorisques ↗</a></div>${admin()?`<div class="bar">${button("Importer GeoJSON","importZone","","","btn-sm")}${z?button("Retirer","removeZone","","","btn-sm"):""}</div>`:""}`:`<p class="muted" style="font-size:.82rem">Fond : ${esc(cb.name)}. ${admin()?"Touche la carte pour ajouter un accès.":"Accès vérifiés par le responsable."}</p>${admin()?button("+ Ajouter un accès","editAccess","","","primary btn-sm"):""}`}</section>`;
+  $("riverChoice").onchange = e => { river=e.target.value; recenter=true; mapPage(); };
+  const list=S.access.filter(p=>!river||p.river===river);
+  $("geoList").innerHTML=list.length?list.map(p=>`<section class="card"><h3>${esc(p.name)}</h3><p style="font-size:.84rem">${esc(p.river)} · ${esc(p.lat.toFixed(5))}, ${esc(p.lon.toFixed(5))}</p><p class="muted" style="font-size:.82rem">${esc(p.info)} · Vérifié le ${esc(p.date)}</p>${p.obs?`<p>${pill(p.obs.state,p.obs.state==="Impraticable"?"red":p.obs.state==="Praticable"?"green":"grey")} <small>${esc(dateTime.format(p.obs.at))} · ${esc(fullname(p.obs.by))}</small>${p.obs.note?`<br>${esc(p.obs.note)}`:""}</p>`:"<p class='muted' style='font-size:.8rem'>Pas d’observation terrain.</p>"}<div class="bar">${button("Centrer","focusPoint",p.id,"","btn-sm")}${admin()&&!fl?button("Modifier","editAccess",p.id,"","btn-sm"):""}${fl?button("État terrain","observe",p.id,"","btn-sm"):""}</div></section>`).join(""):'<p class="card muted">Aucun accès vérifié saisi.</p>';
+  drawMap();
+}
+function loadAsset(tag, attrs){
+  return new Promise((ok,fail)=>{const n=document.createElement(tag); Object.assign(n,attrs); const t=setTimeout(()=>{n.remove();fail(Error());},8500); n.onload=()=>{clearTimeout(t);ok(n);}; n.onerror=()=>{clearTimeout(t);n.remove();fail(Error());}; document.head.append(n);});
+}
+function leaflet(){
+  if(window.L) return Promise.resolve(window.L); if(leafletPromise) return leafletPromise;
+  const bases=["https://unpkg.com/leaflet@1.9.4/dist/leaflet.","https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet."];
+  const tryB = async b => { const c=await loadAsset("link",{rel:"stylesheet",href:b+"css",crossOrigin:"anonymous"}); try{await loadAsset("script",{src:b+"js",crossOrigin:"anonymous"}); if(!window.L) throw Error(); return window.L;}catch(e){c.remove();throw e;} };
+  return leafletPromise = tryB(bases[0]).catch(()=>tryB(bases[1])).catch(()=>tryB(bases[2])).catch(e=>{leafletPromise=null;throw e;});
+}
+async function drawMap(refresh=false, fb=0){
+  const run = ++mapRun; if(!map) $("mapStatus").textContent="Chargement carte…";
+  try {
+    const L = await leaflet(); if(run!==mapRun||page!=="map"||!me()) return;
+    if(!map){
+      map=L.map("map").setView([43.07,0.15],9); drawn=L.layerGroup().addTo(map);
+      map.on("click",ev=>{ if(!admin()||geoMode!=="acces") return; const lat=+ev.latlng.lat.toFixed(5), lon=+ev.latlng.lng.toFixed(5), box=document.createElement("div"); box.innerHTML=`<strong>Point choisi</strong><br>${lat}, ${lon}<br>`; const b=document.createElement("button"); b.type="button"; b.className="btn primary btn-sm"; b.style.marginTop="6px"; b.textContent="+ Ajouter accès ici"; b.onclick=()=>{map.closePopup();editAccess("",lat,lon);}; box.append(b); L.popup().setLatLng(ev.latlng).setContent(box).openOn(map); });
+    }
+    const cfg=MAP_BASES[baseIdx];
+    if(!tiles||drawnBase!==cfg.id||refresh){
+      if(tiles) tiles.remove(); const layer=L.tileLayer(cfg.url,{maxZoom:18,attribution:cfg.attr}); let ok=false, errs=0; tiles=layer; drawnBase=cfg.id;
+      $("mapStatus").textContent=`Chargement ${cfg.name}…`;
+      layer.on("tileload",()=>{ok=true;if(tiles===layer)$("mapStatus").textContent=`Fond : ${cfg.name}.`;});
+      layer.on("tileerror",()=>{errs++;if(!ok&&tiles===layer&&errs===2){if(fb<MAP_BASES.length-1){baseIdx=(baseIdx+1)%MAP_BASES.length;drawMap(true,fb+1);}else $("mapStatus").textContent="Fonds indisponibles.";}});
+      layer.addTo(map);
+    }
+    if(recenter){const[lat,lon,z]=RIVERS[river]||[43.07,0.15,9]; map.setView([lat,lon],z); recenter=false;}
+    drawn.clearLayers();
+    if(geoMode==="flood"&&S.zone) L.geoJSON(S.zone.geo,{style:{color:"#1e5aa8",weight:2,fillOpacity:.24}}).addTo(drawn);
+    for(const p of S.access.filter(x=>!river||x.river===river)){
+      const mk=L.circleMarker([p.lat,p.lon],{radius:8,color:geoMode==="flood"&&p.obs?.state==="Impraticable"?"#e62e4d":"#1e5aa8",fillOpacity:.88}).addTo(drawn);
+      mk.bindPopup(`<strong>${esc(p.name)}</strong><br>${esc(p.info)}<br>Vérifié le ${esc(p.date)}${p.obs?`<br>${esc(p.obs.state)}`:""}`);
+      if(focusPoint===p.id){map.setView([p.lat,p.lon],Math.max(14,map.getZoom()));mk.openPopup();focusPoint="";}
+    }
+    requestAnimationFrame(()=>{if(page==="map"&&map)map.invalidateSize();}); setTimeout(()=>{if(page==="map"&&map)map.invalidateSize();},220);
+  } catch (_) { if(run===mapRun&&page==="map") $("mapStatus").textContent="Carte indisponible hors ligne."; }
+}
+function editAccess(id, pLat="", pLon=""){
+  if(!admin()) return; const p=find("access",id);
+  popup(p?"Modifier accès":"Ajouter un accès",`${field("Nom","name",p?.name,'required maxlength="100"')}${pick("Rivière","river",Object.keys(RIVERS),p?.river||river)}<div class="rows">${field("Latitude","lat",p?.lat??pLat,'required inputmode="decimal"')}${field("Longitude","lon",p?.lon??pLon,'required inputmode="decimal"')}</div>${field("Date vérification","date",p?.date||today(),`type="date" required max="${today()}"`)}${area("Infos accès / dangers","info",p?.info,"required")}${p?button("Supprimer","deleteAccess",p.id,"","danger btn-sm"):""}`, f => {
+    const num=k=>{const x=val(f,k).replace(",",".");return x?+x:NaN;}, lat=num("lat"), lon=num("lon"), name=val(f,"name"), info=val(f,"info");
+    if(!name||!info||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180) return say("Coordonnées invalides.");
+    const fd={name,lat,lon,info,date:val(f,"date"),river:val(f,"river")}, pid=p?p.id:uid();
+    change(s=>{if(p) Object.assign(s.access.find(x=>x.id===id),fd); else s.access.push({id:pid,obs:null,...fd});},"Accès enregistré",()=>{river=fd.river;focusPoint=pid;});
+  });
+}
+function observe(id){
+  const p=find("access",id), a=me(); if(!p||!a) return;
+  popup("Observation terrain",`<p>${esc(p.name)}</p>${pick("État","state",["Non vérifié","Praticable","Impraticable"],p.obs?.state)}${area("Précisions","note",p.obs?.note||"")}`, f => change(s=>{s.access.find(x=>x.id===id).obs={state:val(f,"state"),note:val(f,"note"),at:Date.now(),by:a.id};},"Observation enregistrée"));
+}
+function importZone(){
+  if(!admin()) return;
+  popup("Importer GeoJSON",`<label>Fichier GeoJSON (400 ko max)<input type="file" name="geo" accept=".geojson,.json" required></label>${field("Source","source","",'required maxlength="150"')}${field("Date","date","",'type="date" required')}`, async (f,form) => {
+    const file=f.get("geo"), src=val(f,"source"); if(!file?.size||file.size>400000||!src) return say("Fichier 400 ko max et source obligatoire.");
+    let d; try{d=JSON.parse(await file.text());}catch(_){return say("JSON illisible.");}
+    const geoms=d?.type==="FeatureCollection"&&Array.isArray(d.features)?d.features.map(x=>x.geometry):[d?.type==="Feature"?d.geometry:d];
+    let tot=0; const bad=()=>{throw Error("Polygones GeoJSON WGS84 attendus.");};
+    const ring=r=>{if(!Array.isArray(r)||r.length<4) bad(); return r.map(p=>{if(++tot>14000) throw Error("Trop détaillé."); if(!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>90) bad(); return[p[0],p[1]];});};
+    const poly=p=>{if(!Array.isArray(p)||!p.length) bad(); return p.map(ring);};
+    const geo={type:"FeatureCollection",features:geoms.map(g=>{if(!g||!["Polygon","MultiPolygon"].includes(g.type)||!Array.isArray(g.coordinates)||!g.coordinates.length) bad(); return{type:"Feature",properties:{},geometry:{type:g.type,coordinates:g.type==="Polygon"?poly(g.coordinates):g.coordinates.map(poly)}};})};
+    if(!form.isConnected||!$("dialog").open) return;
+    change(s=>{s.zone={source:src,date:val(f,"date"),geo};},"Scénario importé");
+  },"Importer");
+}
+
+// === RENDU & ACTIONS ===
+function renderHeader(a){
+  const nTot = unreadNotifCount() + (admin()?pendingPeopleCount()+visiblePendingRequests():0) + visibleUrgentEpiCount();
+  const init = ((a.prenom?.[0]||"")+(a.nom?.[0]||"")).toUpperCase() || "UN";
+  const right = `<div class="top-actions"><button type="button" class="icon-round" data-act="bell" aria-label="Notifications">🔔${nTot?`<span class="bell-badge">${nTot>99?"99+":nTot}</span>`:""}</button><button type="button" class="avatar-round" data-act="profile" aria-label="Profil">${esc(init)}</button></div>`;
+  if (page==="home"){
+    $("headerInner").innerHTML = `<div class="top-row"><div><h1 class="hero-date">${esc(cap(dateHero.format(civil(today()))))}</h1><div class="hero-sub" id="headerWeatherLine"></div><div class="role-strip">${a.admin?pill("Administrateur","admin"):pill("Agent")}${speBadges(a.spe)}</div></div>${right}</div>`;
+    renderHeaderClockLine();
+  } else {
+    $("headerInner").innerHTML = `<div class="top-row" style="align-items:center"><div class="bar">${button("← Accueil","go","home","","btn-sm")}<strong style="font-size:.95rem">Unité Nautique 65</strong></div>${right}</div>`;
+  }
+}
+function renderNav(){
+  const ec=visibleUrgentEpiCount(), tc=monthTrainingsCount(), hc=historyTotalCount(), cur=p=>page===p?'aria-current="page"':"";
+  $("navGrid").innerHTML=`<button type="button" data-act="go" data-id="home" ${cur("home")}><span class="nav-ico ni-home">🏠</span>Accueil</button>
+    <button type="button" data-act="go" data-id="training" ${cur("training")}><span class="nav-ico ni-train">📅${tc?`<span class="nav-dot">${tc}</span>`:""}</span>Entraîn.</button>
+    <button type="button" class="declare" data-act="declare"><span class="nav-ico">🚨</span>Déclarer</button>
+    <button type="button" data-act="go" data-id="kit" ${cur("kit")}><span class="nav-ico ni-kit">🦺${ec?`<span class="nav-dot">${ec}</span>`:""}</span>Matériel</button>
+    <button type="button" data-act="go" data-id="history" ${cur("history")}><span class="nav-ico ni-hist">🗂️${hc?`<span class="nav-dot" style="background:#38579c">${hc}</span>`:""}</span>Historique</button>`;
+}
+function render(){
+  const a=me(); $("login").hidden=!!a; $("app").hidden=!a; if(!a){auth();return;}
+  $("storageWarning").hidden=durable; renderHeader(a); renderNav();
+  const host=$("content"); $("geo").hidden=page!=="map"; host.hidden=page==="map";
+  if(page==="map"){mapPage();return;}
+  const off=new Map([...host.querySelectorAll("[data-hours]")].map(x=>[x.dataset.hours,x.scrollLeft]));
+  const views={home,training,inter:interventionsPage,ops:opsPage,history:historyPage,staff,kit:kitPage,requests:requestsPage,weather:()=>`<div id="weatherHost">${renderWeatherPageHtml()}</div>`};
+  host.innerHTML=(views[page]||home)();
+  host.querySelectorAll("[data-hours]").forEach(x=>{x.scrollLeft=off.get(x.dataset.hours)||0;});
+  const ks=$("kitSearchInput"); if(ks) ks.oninput=e=>{kitSearch=e.target.value;if($("kitResults"))$("kitResults").innerHTML=renderKitResults();};
+  bindCityPicker();
+}
+
+const actions = {
+  auth:()=>{registering=!registering;regConfirmMsg="";render();},
+  demo:()=>{session("demo");render();ensureWeather(false);ensureHydro(false);},
+  close:closePopup, profile:openProfile, bell, go, editPerson, editAppCode, editFlash,
+  logout:()=>{closePopup();session("");render();},
+  markAllRead:()=>{ const a=me(); if(a) change(s=>{for(const n of s.notifs||[]) if(n.to?.includes(a.id)&&!n.readBy.includes(a.id)) n.readBy.push(a.id);},"Marqué comme lu",()=>bell()); },
+  openNotif:id=>{
+    const a=me(), n=(S.notifs||[]).find(x=>x.id===id); if(!a||!n) return;
+    change(s=>{const t=(s.notifs||[]).find(x=>x.id===id); if(t&&!t.readBy.includes(a.id)) t.readBy.push(a.id);},"",()=>{
+      if(n.link?.date) selected=n.link.date;
+      if(n.link?.histFilter) histFilter=n.link.histFilter;
+      if(n.link?.page){ page=n.link.page; render(); if(page==="training") setTimeout(()=>$("daySessions")?.scrollIntoView({behavior:"smooth",block:"start"}),60); }
+    });
+  },
+  staffFilter:f=>{staffFilter=f;render();},
+  copyCode:c=>{if(navigator.clipboard?.writeText) navigator.clipboard.writeText(c).then(()=>say("Copié : "+c)).catch(()=>say(c)); else say(c);},
+  approvePerson:id=>{ if(!admin()) return; const p=person(id); if(!p||p.status!=="pending") return; const sp=SPECIALITES.includes($("pendingRole_"+id)?.value)?$("pendingRole_"+id).value:"SAV"; change(s=>{const t=s.people.find(x=>x.id===id);t.status="approved";t.active=true;t.spe=sp;},`${p.prenom} validé(e) · ${ROLE_LABELS[sp]}`); },
+  rejectPerson:id=>{ if(!admin()) return; const p=person(id); if(p&&p.status==="pending"&&confirm(`Refuser ${p.prenom} ${p.nom} ?`)) change(s=>{s.people=s.people.filter(x=>x.id!==id);},"Refusé"); },
+  togglePerson:id=>{ const a=person(id); if(admin()&&a&&!a.admin&&a.status!=="pending") change(s=>{const t=s.people.find(x=>x.id===id);t.status=t.status==="approved"?"disabled":"approved";t.active=t.status==="approved";}); },
+  trainFilter:f=>{trainFilter=f;render();},
+  day:d=>{selected=d;render();},
+  month:n=>{const d=civil(selected);selected=dayKey(d.getUTCFullYear(),d.getUTCMonth()+Number(n),1);render();},
+  editTraining, enroll, observation, manageSession, pdf,
+  closeTraining:id=>{
+    const e=find("training",id), a=me();
+    if(!e||e.done||!canManageSession(a,e)) return;
+    if(confirm(`Clôturer l’entraînement « ${e.title} » ? Il sera stocké dans Historique (le PDF CFIS restera téléchargeable).`)){
+      change(s=>{
+        const t=s.training.find(x=>x.id===id);
+        t.done=true; t.closed=true; t.doneAt=Date.now(); t.doneBy=a.id;
+        const admins=s.people.filter(p=>p.admin&&p.status==="approved"&&p.id!==a.id).map(p=>p.id);
+        if(admins.length){
+          const ms=Object.values(t.members||{}), pres=ms.filter(m=>(m.presence||"Présent")==="Présent").length, rep=ms.filter(m=>m.repas).length;
+          pushNotif(s, admins, `✅ Entraînement clôturé · ${t.title}`, `Clôturé par ${a.prenom} ${a.nom} · ${pres} présent(s), ${rep} repas (archivé dans Historique)`, {page:"history",histFilter:"train"});
+        }
+      },"Entraînement clôturé et archivé dans Historique");
+    }
+  },
+  reopenTraining:id=>{
+    const e=find("training",id);
+    if(admin()&&e?.done&&confirm("Réouvrir cet entraînement dans le calendrier actif ?")){
+      change(s=>{const t=s.training.find(x=>x.id===id);t.done=false;t.doneAt=null;t.doneBy="";},"Entraînement réouvert",()=>{selected=e.date;page="training";});
+    }
+  },
+  deleteArchivedTraining:id=>{
+    if(admin()&&find("training",id)?.done&&confirm("Supprimer définitivement cet entraînement de l’historique ?")){
+      change(s=>{s.training=s.training.filter(x=>x.id!==id);},"Entraînement supprimé");
+    }
+  },
+  removeEnrollee:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.done&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`); },
+  removeEnrolleeModal:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.done&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`,()=>{const u=find("training",sid);if(u&&!u.done&&Object.keys(u.members).length&&canManageSession(me(),u)) manageSession(sid);}); },
+  deleteTraining:id=>{ const e=find("training",id); if(admin()&&e&&!Object.keys(e.members).length&&confirm("Supprimer cette séance ?")) change(s=>{s.training=s.training.filter(x=>x.id!==id);},"Séance supprimée"); },
+  unenroll:id=>{ const e=find("training",id), a=me(); if(e&&!e.closed&&!e.done&&a&&confirm("Retirer ton inscription ?")) change(s=>{delete s.training.find(x=>x.id===id).members[a.id];},"Désinscrit"); },
+  deleteQa:(sid,mid)=>{ const e=find("training",sid), m=e?.messages?.find(x=>x.id===mid); if(!e||e.done||!m||(!canManageSession(me(),e)&&m.by!==me()?.id)) return; if(confirm("Supprimer ce message ?")) change(s=>{const t=s.training.find(x=>x.id===sid);t.messages=t.messages.filter(x=>x.id!==mid);},"Message supprimé"); },
+  declare, slot, tranche,
+  presetHours:(_,v)=>{const i=document.querySelector('#weatherEventForm input[name="hours"]'); if(i){i.value=v;i.focus();}},
+  applySlot:(_,v)=>{if(activeSlot) enregistrerHeures(activeSlot.id,[activeSlot.k],v);},
+  applyTranche:(_,v)=>{if(!activeTranche) return; const b=activeTranche.blocs[Number($("trancheBloc")?.value??0)]; if(b) enregistrerHeures(activeTranche.id,b,v);},
+  opsView:v=>{opsView=v;render();}, opsSpeFilter:f=>{opsSpeFilter=f;render();},
+  histFilter:f=>{histFilter=f;render();}, openHistFilter:f=>{histFilter=f;go("history");},
+  reply:(id,k)=>{const i=find("incidents",id),a=me(); if(i&&!i.closed&&a&&etatValide(k)&&canReplyIncident(a,i)) change(s=>{s.incidents.find(x=>x.id===id).replies[a.id]={kind:k,at:Date.now()};},"Disponibilité enregistrée");},
+  clearReply:id=>{const i=find("incidents",id),a=me(); if(i&&!i.closed&&a&&i.replies[a.id]) change(s=>{delete s.incidents.find(x=>x.id===id).replies[a.id];},"Réponse retirée");},
+  deleteLog:(iid,lid)=>{const i=find("incidents",iid),l=i?.logs?.find(x=>x.id===lid); if(i&&!i.closed&&l&&(admin()||l.by===me()?.id)&&confirm("Supprimer ?")) change(s=>{const t=s.incidents.find(x=>x.id===iid);t.logs=t.logs.filter(x=>x.id!==lid);},"Supprimé");},
+  closeIncident:id=>{const i=find("incidents",id); if(i&&!i.closed&&(admin()||i.author===me()?.id)&&confirm("Clôturer ? Elle basculera dans Historique.")) change(s=>{const t=s.incidents.find(x=>x.id===id);t.closed=true;t.closedAt=Date.now();},"Archivée dans Historique");},
+  reopenIncident:id=>{const i=find("incidents",id); if(admin()&&i?.closed&&confirm("Réouvrir cette intervention ?")) change(s=>{const t=s.incidents.find(x=>x.id===id);t.closed=false;t.closedAt=null;},"Réouverte",()=>{page="inter";});},
+  deleteIncident:id=>{if(admin()&&find("incidents",id)&&confirm("Supprimer définitivement ?")) change(s=>{s.incidents=s.incidents.filter(x=>x.id!==id);},"Supprimée");},
+  removePhoto:id=>{const i=find("incidents",id); if(i&&(admin()||i.author===me()?.id)&&confirm("Retirer photo ?")) change(s=>{s.incidents.find(x=>x.id===id).photo="";},"Photo retirée");},
+  closeWeather:id=>{if(admin()&&find("events",id)&&confirm("Clôturer ? Il basculera dans Historique.")) change(s=>{const t=s.events.find(x=>x.id===id);t.closed=true;t.closedAt=Date.now();},"Archivé dans Historique");},
+  deleteEvent:id=>{if(admin()&&find("events",id)&&confirm("Supprimer définitivement ?")) change(s=>{s.events=s.events.filter(x=>x.id!==id);},"Supprimé");},
+  printIncident, printEvent,
+  kitFilter:f=>{kitFilter=f;render();}, kitMode:m=>{kitMode=m;render();},
+  openEpiUrgent:()=>{closePopup();kitFilter="urgent";kitMode="table";go("kit");},
+  editKit:id=>editKit(id,""), editKitFor:aid=>editKit("",aid),
+  verifyEpi:id=>{const x=find("kit",id); if(admin()&&x) change(s=>{const i=s.kit.find(y=>y.id===id);i.epi=true;i.verifDate=today();i.verifBy=fullname(me().id);},`EPI vérifié · éch. ${addOneYear(today())}`);},
+  deleteKit:id=>{const x=find("kit",id); if(x&&(admin()||x.agent===me()?.id)&&confirm("Retirer ?")) change(s=>{s.kit=s.kit.filter(y=>y.id!==id);},"Retiré");},
+  printKit, csvKit, request,
+  resolve:(id,v)=>{if(admin()&&find("requests",id)?.status==="En attente"&&["Validée","Refusée"].includes(v)) change(s=>{s.requests.find(x=>x.id===id).status=v;},"Demande "+v.toLowerCase());},
+  geoMode:m=>{geoMode=m;mapPage();}, base:()=>{baseIdx=(baseIdx+1)%MAP_BASES.length;mapPage();},
+  retryMap:()=>drawMap(true), focusPoint:id=>{focusPoint=id;drawMap();$("map").scrollIntoView({block:"center"});},
+  editAccess:id=>editAccess(id), deleteAccess:id=>{if(admin()&&find("access",id)&&confirm("Supprimer ?")) change(s=>{s.access=s.access.filter(x=>x.id!==id);},"Supprimé");},
+  observe, importZone, removeZone:()=>{if(admin()&&confirm("Retirer le scénario ?")) change(s=>{s.zone=null;});},
+  weatherSub:s=>{weatherSub=s;render();if(s==="hydro") ensureHydro(false);},
+  openHydro:()=>{weatherSub="hydro";go("weather");ensureHydro(false);},
+  hydroRiver:r=>{hydroRiver=r;render();}, refreshHydro:()=>ensureHydro(true),
+  refreshAllWx:()=>{ensureWeather(true);ensureHydro(true);}
+};
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b||b.disabled) return;
+  const {act, id="", val:v=""} = b.dataset, isCal = act==="day" && b.classList.contains("day");
+  actions[act]?.(id, v);
+  if (isCal && me() && !admin()){
+    const open = activeTrainings().filter(x=>x.date===id && !x.closed && (trainFilter==="all"||x.type===trainFilter) && canEnrollTraining(me(),x));
+    if (open.length===1 && !open[0].members[me().id]) enroll(open[0].id);
+    else if (open.length) $("daySessions")?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+
+document.addEventListener("submit", e => {
+  const form = e.target;
+  if (form.id==="weatherEventForm") { e.preventDefault(); publishWeatherEvent(new FormData(form)); return; }
+  const incId = form.dataset?.logIncident;
+  if (incId){
+    e.preventDefault();
+    const i=find("incidents",incId), a=me(), text=val(new FormData(form),"text");
+    if (!i||i.closed||!a||!text) return;
+    change(s=>{const t=s.incidents.find(x=>x.id===incId); if(!Array.isArray(t.logs)) t.logs=[]; t.logs.push({id:uid(),by:a.id,at:Date.now(),text});},"Ajouté au fil de l’eau");
+    return;
+  }
+  const trId = form.dataset?.qaTraining;
+  if (trId){
+    e.preventDefault();
+    const tr=find("training",trId), a=me(), text=val(new FormData(form),"text");
+    if (!tr||tr.done||!a||!text||!(admin()||canEnrollTraining(a,tr)||tr.members[a.id])) return;
+    const isT = isTrainerOn(a,tr), roleTag = isT ? "Formateur" : (admin() ? "Responsable" : "Stagiaire");
+    change(s=>{
+      const target = s.training.find(x=>x.id===trId);
+      if (!Array.isArray(target.messages)) target.messages = [];
+      target.messages.push({id:uid(),by:a.id,roleTag,at:Date.now(),text});
+      if (isT || admin()){
+        const askers = target.messages.map(m=>m.by).filter(id=>id!==a.id);
+        pushNotif(s, [...sessionParticipants(target,a.id), ...askers], `💬 Réponse ${roleTag} · ${target.title}`, `${a.prenom} ${a.nom} : ${text}`, {page:"training",date:target.date});
+      } else {
+        pushNotif(s, sessionLeaders(s,target,a.id), `❓ Question stagiaire · ${target.title}`, `${a.prenom} ${a.nom} : ${text}`, {page:"training",date:target.date});
+      }
+    }, isT||admin() ? "Réponse publiée (notifiée aux inscrits)" : "Question envoyée aux formateurs");
+  }
+});
+
+setInterval(()=>{
+  if (!me()) return;
+  if (page==="home") renderHeaderClockLine();
+  const c = activeEvents().length;
+  if (c !== lastActiveOpsCount) { lastActiveOpsCount = c; render(); }
+}, 15000);
+
+render();
+if (me()) { ensureWeather(false); ensureHydro(false); }
+})();
+</script>
+</body>
+</html>
