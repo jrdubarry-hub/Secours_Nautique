@@ -6,6 +6,7 @@ html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f4f8">
 <title>Unité Nautique 65</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#171c52;--muted:#59637d;--line:#e4e1db;--blue:#1e5aa8;--indigo:#23196b;--red:#e62e4d;--sh:0 5px 16px rgba(23,28,82,.08)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -337,6 +338,48 @@ try {
 } catch (_) { durable = false; }
 try { logged = sessionStorage.getItem(KEY) || ""; } catch (_) {}
 
+const CLOUD_URL = "https://dcmralqaifolbydveuzb.supabase.co";
+const CLOUD_KEY = "sb_publishable_TQqdsRpVWSCB3F1xzEQtNA_fw6NWOTb";
+const supabase = window.supabase?.createClient(CLOUD_URL, CLOUD_KEY);
+let cloudSaveTimer = null;
+
+async function saveCloud(){
+  if(!supabase) return false;
+  try{
+    const {error}=await supabase.from("app_state").upsert(
+      {id:"main",data:S,updated_at:new Date().toISOString()},
+      {onConflict:"id"}
+    );
+    if(error) throw error;
+    return true;
+  }catch(error){
+    console.warn("Synchronisation Supabase impossible:", error.message||error);
+    return false;
+  }
+}
+
+async function loadCloud(){
+  if(!supabase) return false;
+  try{
+    const {data,error}=await supabase.from("app_state").select("data").eq("id","main").maybeSingle();
+    if(error) throw error;
+    if(data?.data){
+      S=hydrate(data.data);
+      try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}
+      return true;
+    }
+    return await saveCloud();
+  }catch(error){
+    console.warn("Chargement Supabase impossible:", error.message||error);
+    return false;
+  }
+}
+
+function scheduleCloudSave(){
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(saveCloud,300);
+}
+
 const adminUser = () => S.people.find(p=>p.admin);
 const isSetupDone = () => { const a=adminUser(); return !!(a && a.pin && S.appCode); };
 
@@ -425,7 +468,7 @@ function popup(title, html, save=null, lbl="Enregistrer"){
 function change(edit, msg="Enregistré", after=null){
   const c=JSON.parse(JSON.stringify(S)); edit(c);
   if(durable){ try{ localStorage.setItem(KEY,JSON.stringify(c)); }catch(_){ say("Stockage plein ou bloqué."); return false; } }
-  S=c; lastOpsCnt=actEv().length; closePop(); if(after) after(); render(); if(msg) say(msg); return true;
+  S=c; lastOpsCnt=actEv().length; closePop(); if(after) after(); render(); scheduleCloudSave(); if(msg) say(msg); return true;
 }
 function session(id){ logged=id; registering=false; regMsg=""; page="home"; selected=today(); kitFilter="all"; kitSearch=""; try{ if(id) sessionStorage.setItem(KEY,id); else sessionStorage.removeItem(KEY); }catch(_){} }
 function go(p){ closePop(); page=p; render(); window.scrollTo(0,0); }
@@ -1313,8 +1356,23 @@ setInterval(()=>{
   const c=actEv().length; if(c!==lastOpsCnt){lastOpsCnt=c;render();}
 }, 15000);
 
-render();
-if(me()){ ensureWx(false); ensureHydro(false); }
+loadCloud().finally(()=>{
+  render();
+  if(me()){ ensureWx(false); ensureHydro(false); }
+  if(supabase){
+    supabase.channel("app-state-main").on(
+      "postgres_changes",
+      {event:"*",schema:"public",table:"app_state",filter:"id=eq.main"},
+      payload=>{
+        if(payload.new?.data){
+          S=hydrate(payload.new.data);
+          try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){}
+          render();
+        }
+      }
+    ).subscribe();
+  }
+});
 })();
 </script>
 </body>
