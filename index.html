@@ -82,8 +82,6 @@ main{padding:2px 15px calc(98px + env(safe-area-inset-bottom))}
 .qa-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;font-size:.74rem}
 .notif-item{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:7px;font-size:.83rem}
 .notif-item.unread{background:#eef5ff;border-color:#9dc2f5;border-left:4px solid var(--blue)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.86rem;margin:8px 0}
-.kv dt{color:var(--muted);font-weight:650}.kv dd{margin:0;font-weight:700}
 
 /* Bleu = Garde | Vert = Repos | Rouge = Indisponible */
 .op-garde,.btn[data-act="reply"][data-val="garde"]{--opc:#124da3;--opf:#cfe4ff;--opb:#2b7ae4}
@@ -162,6 +160,8 @@ table.grid{width:100%;border-collapse:collapse;background:#fff;font-size:.82rem}
 table.grid th,table.grid td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 table.grid th{background:#f1f4fa;font-weight:750;white-space:nowrap}table.grid tr:last-child td{border-bottom:0}
 .roster-row{border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:8px;background:#fafbfe}
+.kv-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem}
+.kv-row:first-of-type{border-top:0}
 
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:30;background:#fff;border-top:1px solid rgba(23,28,82,.08);box-shadow:0 -4px 18px rgba(23,28,82,.09);padding-bottom:env(safe-area-inset-bottom)}
 nav .nav-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px 6px}
@@ -259,11 +259,9 @@ const MAP_BASES = [
   {id:"osm",name:"OpenStreetMap",url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",attr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}
 ];
 
-const demo = () => ({
-  appCode:"NAUT65",
-  people:[{id:"demo",nom:"Démo",prenom:"Responsable",email:"responsable@exemple.test",pin:"DEMO65",centre:"CIS Bagnères-de-Bigorre",spe:"Plongeur & SAV",statut:"SPP",conv:false,vl:false,admin:true,active:true,status:"approved",createdAt:Date.now()}],
-  training:[],incidents:[],events:[],kit:[],customCats:[],requests:[],access:[],notifs:[],zone:null,city:"Bagnères-de-Bigorre",
-  flash:"Vérification annuelle EPI : pensez à mettre à jour votre paquetage."
+const emptyState = () => ({
+  appCode:"", people:[], training:[], incidents:[], events:[], kit:[], customCats:[], requests:[], access:[], notifs:[], zone:null,
+  city:"Bagnères-de-Bigorre", flash:""
 });
 
 const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -301,33 +299,36 @@ function normalizeSpe(spe, isAdmin){
   return s && p ? "Plongeur & SAV" : p ? "Plongeur" : "SAV";
 }
 function hydrate(raw){
-  const base = demo(), data = {...base,...raw};
-  data.appCode = String(data.appCode || "NAUT65").trim().toUpperCase() || "NAUT65";
-  data.people = (Array.isArray(data.people) && data.people.length ? data.people : base.people).map(p => {
+  const data = {...emptyState(), ...raw};
+  data.appCode = String(data.appCode || "").trim().toUpperCase();
+  data.people = (Array.isArray(data.people) ? data.people : []).map(p => {
     const status = p.status || (p.active === false ? "disabled" : "approved");
     return {centre:"",statut:"SPP",conv:false,vl:false,createdAt:Date.now(),...p,status,active:status==="approved",spe:status==="pending"?(p.spe||""):normalizeSpe(p.spe,p.admin)};
   });
   data.training = (Array.isArray(data.training) ? data.training : []).map(e => {
     const members = {};
     for (const [k,m] of Object.entries(e.members || {})) members[k] = {...m,presence:m.presence==="Absent"?"Absent":"Présent",repas:!!m.repas};
-    return {info:"",messages:[],done:false,doneAt:null,doneBy:"",...e,info:String(e.info||""),messages:Array.isArray(e.messages)?e.messages:[],done:!!e.done,members};
+    return {info:"",messages:[],archived:false,archivedAt:null,archivedBy:"",...e,info:String(e.info||""),messages:Array.isArray(e.messages)?e.messages:[],archived:!!e.archived,members};
   });
   data.incidents = (Array.isArray(data.incidents) ? data.incidents : []).map(i => ({target:i.target||"Tous",logs:Array.isArray(i.logs)?i.logs:[],closedAt:i.closedAt||null,...i}));
   data.events = (Array.isArray(data.events) ? data.events : []).map(ev => ({closedAt:ev.closedAt||null,...ev}));
   data.kit = (Array.isArray(data.kit) ? data.kit : []).map(k => ({epi:typeof k.epi==="boolean"?k.epi:DEFAULT_EPI.has(k.type),verifDate:k.verifDate||"",verifBy:k.verifBy||"",verifNote:k.verifNote||"",serial:k.serial||"",...k}));
-  data.customCats = Array.isArray(data.customCats) ? [...new Set(data.customCats.map(x=>String(x||"").trim()).filter(x=>x && !CATS.includes(x)))] : [];
+  data.customCats = Array.isArray(data.customCats) ? [...new Set(data.customCats.map(x=>String(x||"").trim()).filter(Boolean))] : [];
   data.notifs = Array.isArray(data.notifs) ? data.notifs.slice(0,80) : [];
   if (!CITIES_65[data.city]) data.city = "Bagnères-de-Bigorre";
   return data;
 }
 
-let S = demo(), durable = true, logged = "";
+let S = emptyState(), durable = true, logged = "";
 try {
   const raw = localStorage.getItem(KEY);
   if (raw) { const p = JSON.parse(raw); if (!Array.isArray(p.people) || !Array.isArray(p.training)) throw Error(); S = hydrate(p); }
   localStorage.setItem(KEY+"_probe","1"); localStorage.removeItem(KEY+"_probe");
 } catch (_) { durable = false; }
 try { logged = sessionStorage.getItem(KEY) || ""; } catch (_) {}
+
+// Vérifie si un véritable compte administrateur (non-démo) a été configuré
+const hasConfiguredAdmin = () => S.people.some(p => p.admin && p.status==="approved" && !(p.id==="demo" && p.email==="responsable@exemple.test")) && !!S.appCode;
 
 let page="home", selected=today(), registering=false, regConfirmMsg="", trainFilter="all";
 let opsView="table6", opsSpeFilter="all", histFilter="all", staffFilter="all";
@@ -337,12 +338,12 @@ let toastTimer, leafletPromise, map, tiles, drawn, drawnBase="", mapRun=0;
 let wxState={loading:false,error:"",data:null,city:""}, hydroState={loading:false,error:"",data:null};
 
 const person = id => S.people.find(a=>a.id===id);
-const me = () => S.people.find(a=>a.id===logged && a.status==="approved");
+const me = () => hasConfiguredAdmin() ? S.people.find(a=>a.id===logged && a.status==="approved") : null;
 const admin = () => !!me()?.admin;
 const fullname = id => { const a = person(id); return a ? `${a.prenom} ${a.nom}` : "Agent"; };
 const find = (k,id) => S[k].find(x=>x.id===id);
 const etatValide = v => ETATS_OP.some(([k])=>k===v);
-const allKitCats = () => [...CATS, ...(S.customCats||[]).filter(c=>!CATS.includes(c))];
+const allCats = () => [...new Set([...CATS, ...(S.customCats||[])])];
 
 const hasSav = a => !!a && (a.admin || /sav/i.test(a.spe||""));
 const hasPlongeur = a => !!a && (a.admin || /plongeur/i.test(a.spe||""));
@@ -358,7 +359,7 @@ const speBadges = spe => {
   return h || '<span class="pill grey">Rôle à attribuer</span>';
 };
 
-// Notifications
+// Notifications intégrées (stagiaires, formateurs & admin)
 function pushNotif(state, recipients, title, body, link=null){
   const ids = [...new Set((recipients||[]).filter(Boolean))];
   if (!ids.length) return;
@@ -393,12 +394,12 @@ function epiInfo(item){
 
 const pendingPeopleCount = () => S.people.filter(p=>p.status==="pending").length;
 const approvedPeople = () => S.people.filter(p=>p.status==="approved");
+const visiblePendingReqCount = () => (admin()?S.requests:S.requests.filter(r=>r.agent===me()?.id)).filter(d=>d.status==="En attente").length;
 const visibleKitScope = () => admin() ? S.kit : S.kit.filter(k=>k.agent===me()?.id);
-const visibleUrgentEpiCount = () => visibleKitScope().filter(k=>epiInfo(k).urgent).length;
-const visiblePendingRequests = () => (admin() ? S.requests : S.requests.filter(r=>r.agent===me()?.id)).filter(d=>d.status==="En attente").length;
+const urgentEpiCount = () => visibleKitScope().filter(k=>epiInfo(k).urgent).length;
 
-const activeTrainings = () => S.training.filter(t=>!t.done);
-const archivedTrainings = () => S.training.filter(t=>t.done);
+const activeTrainings = () => S.training.filter(e=>!e.archived);
+const archivedTrainings = () => S.training.filter(e=>e.archived);
 const activeIncidents = () => S.incidents.filter(i=>!i.closed);
 const archivedIncidents = () => S.incidents.filter(i=>i.closed);
 const eventOpen = e => !e.closed && Date.now() < e.start + e.hours*H;
@@ -457,6 +458,7 @@ async function fetchJson(url, ms=9000){
   const c = new AbortController(), t = setTimeout(()=>c.abort(), ms);
   try { const r = await fetch(url,{signal:c.signal}); if (!r.ok) throw Error(); return await r.json(); } finally { clearTimeout(t); }
 }
+
 function parseWeather(raw, city){
   const h = raw.hourly || {}, times = h.time || [], byDay = new Map();
   for (let i=0;i<times.length;i++){
@@ -474,6 +476,7 @@ function parseWeather(raw, city){
   const c = raw.current || {};
   return {city,fetchedAt:Date.now(),current:{temp:Number.isFinite(+c.temperature_2m)?Math.round(+c.temperature_2m):null,code:+(c.weather_code??0),wind:Math.round(+(c.wind_speed_10m||0)),gust:Math.round(+(c.wind_gusts_10m||0)),rain:Math.round(+(c.precipitation||0)*10)/10},days:[...byDay.entries()].map(([date,b])=>({date,nuit:sum(b.nuit),matin:sum(b.matin),aprem:sum(b.aprem),soir:sum(b.soir)}))};
 }
+
 async function ensureWeather(force=false){
   const city = CITIES_65[S.city] ? S.city : "Bagnères-de-Bigorre";
   if (!force && wxState.data && wxState.city===city && Date.now()-wxState.data.fetchedAt<20*60000) return;
@@ -506,6 +509,7 @@ function stationPriority(st){
   const i = ["tarbes","vic-en-bigorre","vic en bigorre","aureilhan","borderes","andrest","estirac","maubourguet","lourdes","bagneres","argeles","luz","sarrancolin","arreau"].findIndex(k=>t.includes(k));
   return i >= 0 ? i : 50;
 }
+
 async function ensureHydro(force=false){
   if (!force && hydroState.data && Date.now()-hydroState.data.fetchedAt<10*60000) return;
   const cached = loadCache(HYDRO_CACHE_KEY), valid = cached && Array.isArray(cached.stations) ? cached : null;
@@ -629,53 +633,93 @@ function updateLiveWidgets(){
 }
 function bindCityPicker(){ const p = $("cityPicker"); if (p) p.onchange = e => { if (CITIES_65[e.target.value]) change(s=>{s.city=e.target.value;},"",()=>ensureWeather(false)); }; }
 
-// === CONNEXION, INSCRIPTION SIMPLIFIÉE & PERSONNEL CLOISONNÉ ===
+// === CONNEXION, CONFIGURATION INITIALE ADMIN (SANS DÉMO, SANS CODE AFFICHÉ) & PERSONNEL ===
 function auth(){
+  if (!hasConfiguredAdmin()){
+    $("auth").innerHTML = `<h2>Configuration Administrateur</h2>
+      <p class="muted" style="font-size:.83rem">Crée ton compte responsable et définis le code d’accès que tu remettras à tes agents.</p>
+      <form id="setupForm">
+        <div class="rows">${field("Nom","nom","",'required maxlength="60"')}${field("Prénom","prenom","",'required maxlength="60"')}</div>
+        ${field("Adresse mail","email","",'type="email" required maxlength="120"')}
+        ${field("Centre de secours","centre","",'required maxlength="80" placeholder="Ex. CIS Bagnères-de-Bigorre"')}
+        ${field("Mot de passe administrateur (6 car. min.)","pin","",'type="password" required minlength="6" maxlength="40" autocomplete="new-password"')}
+        ${field("Code d’accès à donner aux agents (4 car. min.)","appCode","",'required minlength="4" maxlength="24" placeholder="Choisis ton code secret"')}
+        <button class="btn primary block">Valider et ouvrir l’application</button>
+      </form>`;
+    $("setupForm").onsubmit = e => {
+      e.preventDefault();
+      const f = new FormData(e.currentTarget);
+      const nom=val(f,"nom"), prenom=val(f,"prenom"), email=val(f,"email").toLowerCase(), centre=val(f,"centre");
+      const pin=val(f,"pin"), code=val(f,"appCode").toUpperCase().replace(/\s+/g,"");
+      if (!nom||!prenom||!email||!centre) return say("Remplis tous les champs.");
+      if (pin.length<6) return say("Mot de passe admin : 6 caractères minimum.");
+      if (code.length<4) return say("Code agents : 4 caractères minimum.");
+      const existingDemo = S.people.find(p=>p.id==="demo"), adminId = existingDemo ? "demo" : uid();
+      change(s=>{
+        s.appCode = code;
+        const prof = {id:adminId,nom,prenom,email,pin,centre,spe:"Plongeur & SAV",statut:"SPP",conv:false,vl:false,admin:true,active:true,status:"approved",createdAt:Date.now()};
+        const idx = s.people.findIndex(x=>x.id===adminId);
+        if (idx>=0) s.people[idx] = prof; else s.people.unshift(prof);
+      },"Compte administrateur configuré",()=>{ session(adminId); ensureWeather(false); ensureHydro(false); });
+    };
+    return;
+  }
+
   $("auth").innerHTML = registering
-    ? `<h2>Inscription agent</h2><p class="muted" style="font-size:.83rem">Activé dès validation par le responsable (rôle SAV / Plongeur).</p>
-       <form id="authForm"><div class="rows">${field("Nom","nom","",'required maxlength="60"')}${field("Prénom","prenom","",'required maxlength="60"')}</div>${field("Adresse mail","email","",'type="email" required maxlength="120"')}${field("Code de l’application","appCode","",'required maxlength="32" placeholder="Code remis par le responsable"')}<button class="btn primary block">Envoyer ma demande</button></form><br>${button("← Connexion","auth","","","btn-sm")}`
+    ? `<h2>Inscription agent</h2><p class="muted" style="font-size:.83rem">Ton compte sera activé dès validation par le responsable (attribution rôle SAV / Plongeur).</p>
+       <form id="authForm"><div class="rows">${field("Nom","nom","",'required maxlength="60"')}${field("Prénom","prenom","",'required maxlength="60"')}</div>${field("Adresse mail","email","",'type="email" required maxlength="120"')}${field("Code de l’application","appCode","",'type="password" required maxlength="32" placeholder="Code remis par le responsable"')}<button class="btn primary block">Envoyer ma demande</button></form><br>${button("← Retour connexion","auth","","","btn-sm")}`
     : `<h2>Connexion</h2>${regConfirmMsg?`<p class="note ok" style="margin-bottom:10px">${esc(regConfirmMsg)}</p>`:""}
-       <form id="authForm">${field("Adresse mail","email","",'type="email" required')}${field("Code de l’application","appCode","",'type="password" required placeholder="Code remis par le responsable"')}<button class="btn primary block">Se connecter</button></form><br>
-       <div class="bar">${button("Ouvrir démo responsable","demo","","","primary btn-sm")}${button("Créer un compte agent","auth","","","btn-sm")}</div>
-       <p class="muted" style="margin-top:9px;font-size:.81rem">Maquette locale · Code de test : <strong>${esc(S.appCode)}</strong></p>`;
+       <form id="authForm">${field("Adresse mail","email","",'type="email" required autocomplete="username"')}${field("Code d’accès / Mot de passe","secret","",'type="password" required autocomplete="current-password" placeholder="Code remis par le responsable"')}<button class="btn primary block">Se connecter</button></form><br>
+       <div class="bar">${button("Créer un compte agent","auth","","","btn-sm")}</div>`;
+
   $("authForm").onsubmit = e => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget), email = val(f,"email").toLowerCase(), code = val(f,"appCode").toUpperCase();
+    const f = new FormData(e.currentTarget), email = val(f,"email").toLowerCase();
     if (!registering){
-      const a = S.people.find(x=>x.email===email);
-      if (!a) return say("Aucun compte trouvé avec ce mail.");
-      if (!(code===S.appCode.toUpperCase() || (a.pin && val(f,"appCode")===a.pin))) return say("Code incorrect.");
-      if (a.status==="pending") return say("Inscription en attente de validation.");
-      if (a.status!=="approved") return say("Compte désactivé.");
+      const secret = val(f,"secret"), a = S.people.find(x=>x.email===email);
+      if (!a) return say("Aucun compte trouvé avec cette adresse mail.");
+      if (a.admin){
+        if (secret !== a.pin) return say("Mot de passe administrateur incorrect.");
+      } else {
+        if (secret.toUpperCase() !== S.appCode.toUpperCase()) return say("Code d’accès incorrect.");
+      }
+      if (a.status==="pending") return say("Inscription en attente de validation par le responsable.");
+      if (a.status!=="approved") return say("Ce compte a été désactivé.");
       session(a.id); render(); ensureWeather(false); ensureHydro(false); return;
     }
-    const nom = val(f,"nom"), prenom = val(f,"prenom");
-    if (!nom||!prenom||!email||!code) return say("Remplis tous les champs.");
+    const nom = val(f,"nom"), prenom = val(f,"prenom"), code = val(f,"appCode").toUpperCase();
+    if (!nom||!prenom||!email||!code) return say("Merci de remplir tous les champs.");
     if (code!==S.appCode.toUpperCase()) return say("Code de l’application incorrect.");
     const ex = S.people.find(x=>x.email===email);
-    if (ex) return say(ex.status==="pending"?"Demande déjà en attente.":"Mail déjà inscrit.");
+    if (ex) return say(ex.status==="pending"?"Demande déjà en attente de validation.":"Cette adresse mail est déjà inscrite.");
     change(s=>{ s.people.unshift({id:uid(),nom,prenom,email,pin:"",centre:"",spe:"",statut:"SPP",conv:false,vl:false,admin:false,active:false,status:"pending",createdAt:Date.now()}); },"",()=>{
       registering = false;
-      regConfirmMsg = `Demande envoyée pour ${prenom} ${nom} ! Connecte-toi en responsable pour la valider dans Personnel.`;
+      regConfirmMsg = `Demande envoyée pour ${prenom} ${nom}. Le responsable va valider ton inscription et t’attribuer ton rôle.`;
     });
   };
 }
+
 function rightsHtml(a){
-  if (a.admin) return "Accès complet Administrateur : validations, tout le personnel, tout le matériel/EPI, séances, PDF CFIS, opérationnel, historique et carte.";
+  if (a.admin) return "Accès complet Administrateur : validations, rôles, séances, PDF CFIS, opérationnel, matériel/EPI de l’équipe, historique et carte.";
   const l = hasSav(a)&&hasPlongeur(a) ? ["Entraînements : SAV/SEV, Plongée, PPABE, Embarcation","Interventions : toutes"]
     : hasPlongeur(a) ? ["Entraînements : Plongée, PPABE, Embarcation (SAV/SEV verrouillé)","Interventions : Tous et Plongeurs"]
     : ["Entraînements : SAV/SEV, PPABE, Embarcation (Plongée verrouillée)","Interventions : Tous et SAV"];
-  l.push("Personnel & Matériel : accès uniquement à ton profil et à ton propre paquetage");
-  l.push("Stagiaire : lecture infos + échanges Q&A (pas de modification de séance)");
-  l.push("Si formateur sur une séance : réponses, désistements, repas, clôture (→ Historique) et PDF CFIS");
+  l.push("Matériel & Personnel : consultation de ton paquetage et de ton profil uniquement","Stagiaire : lecture infos + échanges Q&A (pas de modification de séance)","Si formateur sur une séance : clôture, désistements, repas et PDF CFIS");
   return l.map(x=>`• ${esc(x)}`).join("<br>");
 }
 function openProfile(){
   const a = me(); if (!a) return;
-  popup("Mon profil & droits",`<p><strong>${esc(fullname(a.id))}</strong><br>${esc(a.centre||"Centre —")} · ${esc(a.statut)}${a.statut==="SPV"?(a.conv?" conv.":" non conv."):""}</p>
+  popup("Mon profil",`<p><strong>${esc(fullname(a.id))}</strong><br>${esc(a.centre||"Centre —")} · ${esc(a.statut)}${a.statut==="SPV"?(a.conv?" conv.":" non conv."):""}</p>
     <div class="bar" style="margin-bottom:9px">${a.admin?pill("Administrateur","admin"):pill("Agent validé","green")}${speBadges(a.spe)}</div>
     <p class="note" style="font-size:.81rem;margin-bottom:10px"><strong>Mes droits :</strong><br>${rightsHtml(a)}</p>
-    <div class="bar">${button("Modifier ma fiche","editPerson",a.id,"","btn-sm")}${a.admin?button("Personnel","go","staff","","primary btn-sm"):""}${button("Déconnexion","logout","","","danger btn-sm")}</div>`);
+    <div class="bar">${button("Modifier ma fiche","editPerson",a.id,"","btn-sm")}${a.admin?button("Mot de passe admin","changeAdminPass","","","btn-sm")+button("Personnel","go","staff","","primary btn-sm"):""}${button("Déconnexion","logout","","","danger btn-sm")}</div>`);
+}
+function changeAdminPass(){
+  const a = me(); if (!a?.admin) return;
+  popup("Mot de passe administrateur",field("Nouveau mot de passe (6 car. min.)","pin","",'type="password" required minlength="6" maxlength="40"'), f => {
+    const p = val(f,"pin"); if (p.length<6) return say("Minimum 6 caractères.");
+    change(s=>{ s.people.find(x=>x.id===a.id).pin = p; },"Mot de passe administrateur mis à jour");
+  });
 }
 function bindStatutToggle(f){
   const st = f?.elements.namedItem("statut"), cv = f?.elements.namedItem("conv"), w = f?.querySelector("[data-conv-wrap]");
@@ -685,7 +729,7 @@ function bindStatutToggle(f){
 }
 function editPerson(id){
   const a = person(id); if (!a || (!admin() && me()?.id!==id)) return;
-  popup("Fiche agent",`<div class="rows">${field("Nom","nom",a.nom,'required maxlength="60"')}${field("Prénom","prenom",a.prenom,'required maxlength="60"')}${field("Adresse mail","email",a.email,'type="email" required maxlength="120"')}${field("Centre de secours","centre",a.centre,'maxlength="80"')}
+  popup("Ma fiche agent",`<div class="rows">${field("Nom","nom",a.nom,'required maxlength="60"')}${field("Prénom","prenom",a.prenom,'required maxlength="60"')}${field("Adresse mail","email",a.email,'type="email" required maxlength="120"')}${field("Centre de secours","centre",a.centre,'maxlength="80"')}
     ${admin()?`<label>Rôle & droits<select name="spe">${SPECIALITES.map(s=>`<option value="${esc(s)}" ${s===a.spe?"selected":""}>${esc(ROLE_LABELS[s])}</option>`).join("")}</select></label>`:""}
     ${pick("Statut","statut",["SPP","SPV"],a.statut||"SPP")}<div data-conv-wrap>${pick("Conventionné SPV","conv",["Non","Oui"],a.conv?"Oui":"Non")}</div></div>${check("Véhicule de service","vl",a.vl)}`, f => {
       const nom=val(f,"nom"), prenom=val(f,"prenom"), email=val(f,"email").toLowerCase();
@@ -698,48 +742,36 @@ function editPerson(id){
 }
 function editAppCode(){
   if (!admin()) return;
-  popup("Code de l’application",field("Nouveau code","appCode",S.appCode,'required minlength="4" maxlength="24"'), f => {
+  popup("Code d’accès agents",`<p class="muted" style="font-size:.82rem">Choisis le code secret à communiquer à tes agents pour leur inscription et leur connexion.</p>${field("Code d’accès agents (4 car. min.)","appCode",S.appCode,'required minlength="4" maxlength="24"')}`, f => {
     const c = val(f,"appCode").toUpperCase().replace(/\s+/g,"");
     if (c.length<4) return say("Minimum 4 caractères.");
-    change(s=>{ s.appCode = c; },"Code modifié : "+c);
+    change(s=>{ s.appCode = c; },"Code d’accès modifié : "+c);
   });
 }
 function staff(){
   const a = me();
-  // Non-administrateur : voit UNIQUEMENT son propre profil !
+  // Non-admin : ne voit QUE son propre profil !
   if (!admin()){
-    return `${subBanner("t-staff","👤 Mon profil","Personnel · fiche personnelle")}
+    return `${subBanner("t-staff","👤 Mon profil","Informations personnelles & droits d’accès",button("Modifier","editPerson",a.id,"","primary btn-sm"))}
       <section class="card">
-        <div class="bar between" style="margin-bottom:8px">
-          <h3 style="margin:0">${esc(fullname(a.id))}</h3>
-          <div class="bar">${speBadges(a.spe)}${pill("Validé","green")}</div>
-        </div>
-        <dl class="kv">
-          <dt>Adresse mail</dt><dd>${esc(a.email)}</dd>
-          <dt>Centre de secours</dt><dd>${esc(a.centre || "Non renseigné")}</dd>
-          <dt>Statut</dt><dd>${esc(a.statut)}${a.statut==="SPV"?(a.conv?" (conventionné)":" (non conventionné)"):""}</dd>
-          <dt>Véhicule service</dt><dd>${a.vl ? "Oui" : "Non"}</dd>
-          <dt>Rôle attribué</dt><dd>${esc(ROLE_LABELS[a.spe] || a.spe)}</dd>
-        </dl>
-        <div class="bar" style="margin-top:10px">
-          ${button("Modifier ma fiche","editPerson",a.id,"","primary btn-sm")}
-          ${button("Déconnexion","logout","","","danger btn-sm")}
-        </div>
+        <div class="bar between" style="margin-bottom:8px"><h3 style="margin:0">${esc(fullname(a.id))}</h3><div class="bar">${speBadges(a.spe)}</div></div>
+        <div class="kv-row"><span class="muted">Adresse mail</span><strong>${esc(a.email)}</strong></div>
+        <div class="kv-row"><span class="muted">Centre de secours</span><strong>${esc(a.centre||"Non renseigné")}</strong></div>
+        <div class="kv-row"><span class="muted">Statut</span><strong>${esc(a.statut)}${a.statut==="SPV"?(a.conv?" (conventionné)":" (non conventionné)"):""}</strong></div>
+        <div class="kv-row"><span class="muted">Véhicule de service</span><strong>${a.vl?"Oui":"Non"}</strong></div>
       </section>
-      <section class="card">
-        <h3>🔑 Mes droits d’accès</h3>
-        <p class="muted" style="font-size:.82rem;margin:0">${rightsHtml(a)}</p>
-      </section>`;
+      <section class="card"><h3>🔑 Mes droits d’accès</h3><p class="muted" style="font-size:.83rem;margin:0">${rightsHtml(a)}</p></section>
+      <div class="bar">${button("Modifier ma fiche","editPerson",a.id,"","primary btn-sm")}${button("Se déconnecter","logout","","","danger btn-sm")}</div>`;
   }
 
-  // Administrateur : voit TOUT le personnel, validations & code appli
+  // Administrateur : voit tout le personnel + validations + gestion du code agents
   const pend = S.people.filter(p=>p.status==="pending"), valList = S.people.filter(p=>p.status!=="pending"), act = valList.filter(p=>p.status==="approved");
-  const flt = valList.filter(x=>staffFilter==="all"||(staffFilter==="savOnly"&&x.spe==="SAV")||(staffFilter==="plongOnly"&&x.spe==="Plongeur")||(staffFilter==="both"&&x.spe==="Plongeur & SAV"));
+  const flt = valList.filter(p=>staffFilter==="all"||(staffFilter==="savOnly"&&p.spe==="SAV")||(staffFilter==="plongOnly"&&p.spe==="Plongeur")||(staffFilter==="both"&&p.spe==="Plongeur & SAV"));
   return `${subBanner("t-staff","👥 Personnel & Droits",`${pend.length} à valider · ${act.length} validé(s)`)}
-    <section class="card card-code"><div class="bar between"><div><small style="display:block;font-weight:700">CODE APPLICATION</small><strong style="font-size:1.25rem;letter-spacing:.06em">${esc(S.appCode)}</strong></div><div class="bar">${button("Copier","copyCode",S.appCode,"","btn-sm")}${button("Modifier","editAppCode","","","primary btn-sm")}</div></div></section>
-    ${pend.length?`<section class="card card-pending"><div class="bar between" style="margin-bottom:6px"><h3 style="margin:0">⏳ Inscriptions à valider (${pend.length})</h3>${pill("Action requise","red")}</div><ul class="list">${pend.map(p=>`<li><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><div class="muted" style="font-size:.81rem">${esc(p.email)} · ${esc(dateTime.format(p.createdAt||Date.now()))}</div><label style="margin:7px 0 6px;font-size:.82rem">Rôle :<select id="pendingRole_${esc(p.id)}"><option value="SAV">SAV uniquement</option><option value="Plongeur">Plongeur uniquement</option><option value="Plongeur & SAV">Plongeur & SAV</option></select></label><div class="bar">${button("✓ Valider","approvePerson",p.id,"","success btn-sm")}${button("✕ Refuser","rejectPerson",p.id,"","danger btn-sm")}</div></li>`).join("")}</ul></section>`:`<p class="note ok" style="margin-bottom:10px">✓ Aucune inscription en attente.</p>`}
+    <section class="card card-code"><div class="bar between"><div><small style="display:block;font-weight:700">CODE AGENTS (À DONNER PAR TOI)</small><strong style="font-size:1.25rem;letter-spacing:.06em">${esc(S.appCode)}</strong></div><div class="bar">${button("Copier","copyCode",S.appCode,"","btn-sm")}${button("Modifier","editAppCode","","","primary btn-sm")}</div></div></section>
+    ${pend.length?`<section class="card card-pending"><div class="bar between" style="margin-bottom:6px"><h3 style="margin:0">⏳ Inscriptions à valider (${pend.length})</h3>${pill("Action requise","red")}</div><ul class="list">${pend.map(p=>`<li><strong>${esc(p.prenom)} ${esc(p.nom)}</strong><div class="muted" style="font-size:.81rem">${esc(p.email)} · ${esc(dateTime.format(p.createdAt||Date.now()))}</div><label style="margin:7px 0 6px;font-size:.82rem">Attribuer le rôle :<select id="pendingRole_${esc(p.id)}"><option value="SAV">SAV uniquement</option><option value="Plongeur">Plongeur uniquement</option><option value="Plongeur & SAV">Plongeur & SAV</option></select></label><div class="bar">${button("✓ Valider","approvePerson",p.id,"","success btn-sm")}${button("✕ Refuser","rejectPerson",p.id,"","danger btn-sm")}</div></li>`).join("")}</ul></section>`:`<p class="note ok" style="margin-bottom:10px">✓ Aucune inscription en attente.</p>`}
     <div class="bar" style="margin-bottom:10px">${button(`Tous (${act.length})`,"staffFilter","all","",staffFilter==="all"?"primary btn-sm":"btn-sm")}${button(`SAV seul (${act.filter(p=>p.spe==="SAV").length})`,"staffFilter","savOnly","",staffFilter==="savOnly"?"primary btn-sm":"btn-sm")}${button(`Plongeur seul (${act.filter(p=>p.spe==="Plongeur").length})`,"staffFilter","plongOnly","",staffFilter==="plongOnly"?"primary btn-sm":"btn-sm")}${button(`Plongeur & SAV (${act.filter(p=>p.spe==="Plongeur & SAV").length})`,"staffFilter","both","",staffFilter==="both"?"primary btn-sm":"btn-sm")}</div>
-    <section class="card"><h3>Équipe validée</h3><ul class="list">${flt.map(p=>`<li><div class="bar between"><strong>${esc(fullname(p.id))}</strong><div class="bar">${speBadges(p.spe)}${p.admin?pill("Admin","admin"):(p.status==="disabled"?pill("Désactivé","red"):"")}</div></div><div class="muted" style="font-size:.82rem;margin:3px 0">${esc(p.centre||"Centre —")} · ${esc(p.statut)}${p.statut==="SPV"?(p.conv?" conv.":" non conv."):""} · ${p.vl?"VL service":"Sans VL"}</div><div class="muted" style="font-size:.8rem">${esc(p.email)}</div><div class="bar" style="margin-top:6px">${button("Rôle & fiche","editPerson",p.id,"","btn-sm")}${!p.admin?button(p.status==="approved"?"Désactiver":"Réactiver","togglePerson",p.id,"","btn-sm"):""}</div></li>`).join("")||"<li class='muted'>Aucun agent.</li>"}</ul></section>`;
+    <section class="card"><h3>Équipe complète (${flt.length})</h3><ul class="list">${flt.map(p=>`<li><div class="bar between"><strong>${esc(fullname(p.id))}</strong><div class="bar">${speBadges(p.spe)}${p.admin?pill("Admin","admin"):(p.status==="disabled"?pill("Désactivé","red"):"")}</div></div><div class="muted" style="font-size:.82rem;margin:3px 0">${esc(p.centre||"Centre —")} · ${esc(p.statut)}${p.statut==="SPV"?(p.conv?" conv.":" non conv."):""} · ${p.vl?"VL service":"Sans VL"}</div><div class="muted" style="font-size:.8rem">${esc(p.email)}</div><div class="bar" style="margin-top:6px">${button("Rôle & fiche","editPerson",p.id,"","btn-sm")}${!p.admin?button(p.status==="approved"?"Désactiver":"Réactiver","togglePerson",p.id,"","btn-sm"):""}</div></li>`).join("")||"<li class='muted'>Aucun agent.</li>"}</ul></section>`;
 }
 
 // === ACCUEIL ===
@@ -749,8 +781,7 @@ function tileBtn({cls,title,act,id,count,alert=false,ico,editable=false}){
   return `<button type="button" class="tile ${cls}" data-act="${act}" data-id="${esc(id)}"><div class="tile-top"><span class="tile-title">${esc(title)}</span>${editable?'<span class="tile-pen">✏️</span>':""}</div><div class="tile-foot"><span class="tile-count${alert?" alert":""}${show?"":" empty"}">${show?esc(count):"0"}</span><span class="tile-ico">${ico}</span></div></button>`;
 }
 function home(){
-  const r=admin(), ai=activeIncidents()[0], ic=activeIncidents().length, oc=activeEvents().length, tc=monthTrainingsCount(), ps=pendingPeopleCount(), sc=approvedPeople().length;
-  const ea=visibleUrgentEpiCount(), kc=visibleKitScope().length, rc=visiblePendingRequests(), hc=historyTotalCount();
+  const r=admin(), ai=activeIncidents()[0], ic=activeIncidents().length, oc=activeEvents().length, tc=monthTrainingsCount(), ps=pendingPeopleCount(), sc=approvedPeople().length, ea=urgentEpiCount(), kc=visibleKitScope().length, rc=visiblePendingReqCount(), hc=historyTotalCount();
   const wt = wxState.data?.city===S.city && wxState.data?.current?.temp!==null ? `${wxState.data.current.temp}°` : "";
   return `${ai?`<button type="button" class="flash-pill" data-act="go" data-id="inter"><span>🚨 Intervention : ${esc(ai.title)}<small>${esc(ai.sector)} · Touche pour dispo / fil de l’eau</small></span><span class="flash-edit">Ouvrir ›</span></button>`:(S.flash||r)?`<div class="flash-pill"><span>📰 ${esc(S.flash||"Ajouter une info équipe")}</span>${r?`<button type="button" class="flash-edit" data-act="editFlash">✏️</button>`:""}</div>`:""}
     <div class="tiles">
@@ -768,7 +799,7 @@ function home(){
     <button type="button" class="card card-hydro card-tap" data-act="openHydro" id="homeHydroCard">${renderHomeHydroCard()}</button>`;
 }
 
-// === ENTRAÎNEMENTS (CLÔTURE FORMATEUR → HISTORIQUE, INFOS, ÉCHANGES, PDF CFIS) ===
+// === ENTRAÎNEMENTS (CLÔTURE FORMATEUR → HISTORIQUE, INFOS, NOTIFS, ÉCHANGES Q&A, PDF CFIS) ===
 function ficheSeance(id, r={}){
   const a = person(id) || {};
   return {nom:r.nom??a.nom??"",prenom:r.prenom??a.prenom??"",centre:r.centre??a.centre??"—",spe:r.spe??a.spe??"SAV",statut:r.statut??a.statut??"—",conv:r.conv??a.conv??false,vl:r.vl??a.vl??false};
@@ -803,42 +834,38 @@ function training(){
       <div class="calendar">${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(x=>`<span class="dayname">${x}</span>`).join("")}${'<span></span>'.repeat(first)}${cells}</div>
       ${!admin()?`<p class="muted" style="margin:6px 0 0;font-size:.82rem">Touche une date colorée pour consulter les infos et t’inscrire.</p>`:""}</section>
     <div id="daySessions" class="bar between" style="margin-bottom:8px"><h3 style="margin:0">${esc(cap(dateLong.format(civil(selected))))}</h3>${admin()?button("+ Créer","editTraining","","","btn-sm"):""}</div>
-    ${list.length?list.map(e=>trainingCard(e,false)).join(""):'<p class="card muted">Aucune séance programmée à cette date.</p>'}
-    ${archCount?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${archCount} entraînement(s) terminé(s) dans Historique</small>${button("Voir ›","openHistFilter","train","","btn-sm")}</div>`:""}`;
+    ${list.length?list.map(e=>trainingCard(e,false)).join(""):'<p class="card muted">Aucune séance active à cette date.</p>'}
+    ${archCount?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${archCount} entraînement(s) clôturé(s) dans Historique</small>${button("Voir ›","openHistFilter","train","","btn-sm")}</div>`:""}`;
 }
 function trainingCard(e, arch=false){
   const entries = Object.entries(e.members), a = me(), moi = e.members[a.id];
   const nF = entries.filter(([,r])=>r.role==="Formateur").length, nR = entries.filter(([,r])=>r.repas).length;
-  const nP = entries.filter(([,r])=>(r.presence||"Présent")==="Présent").length;
-  const resp = admin(), mgr = canManageSession(a,e), ok = canEnrollTraining(a,e), canChat = !arch && (resp||ok||!!moi);
+  const resp = admin(), mgr = canManageSession(a,e), ok = canEnrollTraining(a,e), canChat = resp||ok||!!moi;
   const msgs = Array.isArray(e.messages) ? e.messages : [], st = DISC_STYLE[e.type] || {bd:"#94a3b8"};
   return `<section class="card" style="border-left:6px solid ${arch?"#7f95c4":st.bd}">
-    <div class="bar" style="margin-bottom:5px">${discPill(e.type)}${arch?pill("Terminé · Archivé","grey"):(e.closed?pill("Inscriptions clôturées","grey"):"")}${moi?pill(`Inscrit · ${moi.role}`,moi.role==="Formateur"?"admin":"green"):""}${!arch&&!ok?pill(e.type==="Plongée"?"🔒 Plongeurs":"🔒 SAV","grey"):""}</div>
+    <div class="bar" style="margin-bottom:5px">${discPill(e.type)}${arch?pill("Clôturé · Historique","grey"):(e.closed?pill("Inscriptions clôturées","grey"):"")}${moi?pill(`Inscrit · ${moi.role}`,moi.role==="Formateur"?"admin":"green"):""}${!arch&&!ok?pill(e.type==="Plongée"?"🔒 Plongeurs":"🔒 SAV","grey"):""}</div>
     <h3>${arch?"📅 ":""}${esc(e.title)}</h3>
-    ${arch&&e.doneAt?`<p class="muted" style="font-size:.8rem">Clôturé le ${esc(dateTime.format(e.doneAt))}${e.doneBy?` par ${esc(fullname(e.doneBy))}`:""}</p>`:""}
+    ${arch&&e.archivedAt?`<p class="muted" style="font-size:.79rem">Clôturé le ${esc(dateTime.format(e.archivedAt))}${e.archivedBy?` par ${esc(fullname(e.archivedBy))}`:""}</p>`:""}
     ${sessionInfoHtml(e)}
-    <p style="font-size:.86rem">${nF} formateur(s) · ${entries.length-nF} stagiaire(s)${arch?` · ${nP} présent(s)`:""}${nR?` · 🍽️ ${nR} repas`:""}</p>
-
-    ${!arch?`<div class="bar">
-      ${!e.closed&&ok?button(moi?"Modifier mon inscription":"M’inscrire","enroll",e.id,"","primary btn-sm"):""}
-      ${moi&&!e.closed?button("Me désinscrire","unenroll",e.id,"","btn-sm"):""}
-      ${moi?.role==="Formateur"?button("Observation formateur","observation",e.id,"","btn-sm"):""}
-      ${mgr?button("Présences / Repas / Désist.","manageSession",e.id,"","btn-sm")+button("📄 PDF CFIS","pdf",e.id,"","btn-sm")+button("✓ Clôturer (→ Historique)","closeTraining",e.id,"","success btn-sm"):""}
-      ${resp?button("Modifier la séance","editTraining",e.id,"","btn-sm"):""}
-    </div>`:`<div class="bar">
-      ${mgr?button("📄 PDF CFIS","pdf",e.id,"","primary btn-sm"):""}
-      ${resp?button("Réouvrir","reopenTraining",e.id,"","btn-sm")+button("Supprimer","deleteArchivedTraining",e.id,"","danger btn-sm"):""}
-    </div>`}
-
+    <p style="font-size:.86rem">${nF} formateur(s) · ${entries.length-nF} stagiaire(s)${nR?` · 🍽️ ${nR} repas`:""}</p>
+    <div class="bar">
+      ${!arch&&!e.closed&&ok?button(moi?"Modifier mon inscription":"M’inscrire","enroll",e.id,"","primary btn-sm"):""}
+      ${!arch&&moi&&!e.closed?button("Me désinscrire","unenroll",e.id,"","btn-sm"):""}
+      ${!arch&&moi?.role==="Formateur"?button("Observation formateur","observation",e.id,"","btn-sm"):""}
+      ${!arch&&mgr?button("Présences / Repas / Désist.","manageSession",e.id,"","btn-sm"):""}
+      ${mgr?button("📄 PDF CFIS","pdf",e.id,"","btn-sm"):""}
+      ${!arch&&mgr?button("✓ Clôturer (→ Historique)","closeTraining",e.id,"","success btn-sm"):""}
+      ${!arch&&resp?button("Modifier la séance","editTraining",e.id,"","btn-sm"):""}
+      ${arch&&resp?button("Réouvrir","reopenTraining",e.id,"","btn-sm")+button("Supprimer","deleteArchivedTraining",e.id,"","danger btn-sm"):""}
+    </div>
     ${entries.length?`<details><summary>Inscrits (${entries.length})</summary><ul class="list">${entries.map(([id,r])=>{
       const ag=ficheSeance(id,r), pres=r.presence||"Présent";
       return `<li><div class="bar between"><span><strong>${esc(ag.nom)} ${esc(ag.prenom)}</strong> · ${esc(r.role)} ${speBadges(ag.spe)}</span>${!arch&&mgr?button("✕ Désistement","removeEnrollee",e.id,id,"danger btn-sm"):""}</div>
         ${mgr?`<div class="bar" style="margin-top:4px">${pill(pres,pres==="Absent"?"red":"green")}${r.repas?pill("🍽️ Repas pris","orange"):pill("Sans repas","grey")}</div><div class="muted" style="font-size:.8rem;margin-top:3px">${esc(ag.centre)} · ${esc(ag.statut)}${ag.statut==="SPV"?(ag.conv?" conv.":" non conv."):""} · VL : ${ag.vl?"oui":"non"}</div>`:""}</li>`;
     }).join("")}</ul></details>`:""}
-
-    ${(canChat || (arch && msgs.length))?`<div class="qa-box"><div class="bar between"><strong style="font-size:.85rem">💬 Échanges Formateur / Stagiaire (${msgs.length})</strong><small>${arch?"Archive":"Visible par tous"}</small></div>
+    ${canChat&&(!arch||msgs.length)?`<div class="qa-box"><div class="bar between"><strong style="font-size:.85rem">💬 Échanges Formateur / Stagiaire (${msgs.length})</strong><small>${arch?"Archivé":"Visible par tous"}</small></div>
       ${msgs.length?`<ul class="qa-list">${msgs.map(m=>{const isT=m.roleTag==="Formateur"||m.roleTag==="Responsable";return`<li class="qa-msg${isT?" trainer":""}"><div class="qa-meta"><span><strong>${esc(fullname(m.by))}</strong> ${pill(m.roleTag||"Stagiaire",isT?"admin":"sav")}</span><span><small>${esc(dateTime.format(m.at))}</small> ${!arch&&(mgr||m.by===a.id)?`<button type="button" class="icon-del" data-act="deleteQa" data-id="${esc(e.id)}" data-val="${esc(m.id)}">×</button>`:""}</span></div><div>${esc(m.text)}</div></li>`;}).join("")}</ul>`:`<small style="display:block;margin-top:4px">Pose une question au formateur : sa réponse profitera à tout le groupe.</small>`}
-      ${canChat?`<form class="feed-form" data-qa-training="${esc(e.id)}"><input name="text" required maxlength="350" placeholder="${mgr?"Répondre ou donner une précision à tous…":"Poser une question aux formateurs…"}"><button class="btn primary btn-sm" type="submit">${mgr?"Répondre":"Poser"}</button></form>`:""}
+      ${!arch?`<form class="feed-form" data-qa-training="${esc(e.id)}"><input name="text" required maxlength="350" placeholder="${mgr?"Répondre ou donner une précision à tous…":"Poser une question aux formateurs…"}"><button class="btn primary btn-sm" type="submit">${mgr?"Répondre":"Poser"}</button></form>`:""}
     </div>`:""}
   </section>`;
 }
@@ -849,19 +876,19 @@ function editTraining(id){
     ${field("Intitulé (facultatif)","title",e?.title,'maxlength="90"')}${field("Lieu","place",e?.place,'maxlength="120" placeholder="Ex. Base nautique / Pont de Lourdes"')}
     <div class="rows">${field("Début","begin",e?.begin,'type="time"')}${field("Fin","end",e?.end,'type="time"')}</div>
     ${area("Informations / consignes pour les stagiaires","info",e?.info,'placeholder="Matériel à prévoir, point de RDV, thème…"')}
-    ${e?check("Fermer les inscriptions","closed",e.closed):""}${e&&!Object.keys(e.members).length?button("Supprimer la séance","deleteTraining",e.id,"","danger btn-sm"):""}`, f => {
+    ${e?check("Fermer les inscriptions (sans archiver)","closed",e.closed):""}${e&&!Object.keys(e.members).length?button("Supprimer la séance","deleteTraining",e.id,"","danger btn-sm"):""}`, f => {
       const date=val(f,"date"), type=val(f,"type"), data={date,type,title:val(f,"title")||type,place:val(f,"place"),begin:val(f,"begin"),end:val(f,"end"),info:val(f,"info"),closed:f.has("closed")};
       change(s=>{
         if (e){
           const t = s.training.find(x=>x.id===id); Object.assign(t,data);
           const to = sessionParticipants(t, me().id);
           if (to.length) pushNotif(s, to, `ℹ️ Infos mises à jour · ${t.title}`, `${cap(dateLong.format(civil(t.date)))}${t.place?" · "+t.place:""}${t.info?" · "+t.info:""}`, {page:"training",date:t.date});
-        } else s.training.push({id:uid(),members:{},messages:[],done:false,doneAt:null,doneBy:"",...data});
+        } else s.training.push({id:uid(),members:{},messages:[],archived:false,archivedAt:null,archivedBy:"",...data});
       },"Séance enregistrée",()=>{selected=date;});
     },"Enregistrer");
 }
 function enroll(id){
-  const e = find("training",id), a = me(); if (!e||e.closed||e.done||!a) return;
+  const e = find("training",id), a = me(); if (!e||e.closed||e.archived||!a) return;
   if (!canEnrollTraining(a,e)) return say(`Accès réservé (${e.type}).`);
   const r = e.members[a.id]||{}, info = ficheSeance(a.id,r);
   popup("Inscription à l’entraînement",`<div class="bar" style="margin-bottom:6px">${discPill(e.type)}<strong>${esc(e.title)}</strong></div>
@@ -874,7 +901,7 @@ function enroll(id){
     ${pick("Véhicule de service","vl",["Non","Oui"],info.vl?"Oui":"Non")}
     ${check("🍽️ Repas pris","repas",!!r.repas)}
     <p class="muted" style="font-size:.79rem">Une notification avec le rappel des infos sera ajoutée dans ta cloche 🔔.</p>`, f => {
-      const cur = find("training",id); if (!cur||cur.closed||cur.done||me()?.id!==a.id||!canEnrollTraining(a,cur)) return say("Inscription impossible.");
+      const cur = find("training",id); if (!cur||cur.closed||cur.archived||me()?.id!==a.id||!canEnrollTraining(a,cur)) return say("Inscription impossible.");
       const centre = val(f,"centre"); if (!centre) return say("Renseigne ton centre.");
       const statut=val(f,"statut"), role=val(f,"role"), avant=cur.members[a.id]||{}, isNew=!cur.members[a.id];
       change(s=>{
@@ -891,7 +918,7 @@ function enroll(id){
 }
 function observation(id){
   const e = find("training",id), a = me(), r = e?.members[a?.id];
-  if (!r || r.role!=="Formateur" || e.done) return;
+  if (!r || r.role!=="Formateur" || e.archived) return;
   popup("Observation formateur",`<p class="muted" style="font-size:.82rem">Visible par tous les stagiaires et sur le PDF CFIS.</p>${area("Observation (facultative)","obs",r.obs)}`, f => {
     const txt = val(f,"obs");
     change(s=>{
@@ -901,15 +928,13 @@ function observation(id){
   });
 }
 function manageSession(id){
-  const e = find("training",id); if (!e || e.done || !canManageSession(me(),e)) return;
+  const e = find("training",id); if (!e || e.archived || !canManageSession(me(),e)) return;
   const rows = Object.entries(e.members).sort((x,y)=>x[1].role.localeCompare(y[1].role)||fullname(x[0]).localeCompare(fullname(y[0])));
   if (!rows.length) return say("Aucun inscrit.");
   popup("Présences, repas & désistements",`<p class="note">Tous les inscrits sont <strong>Présents par défaut</strong>.</p>
-    ${rows.map(([agId,r])=>`<div class="roster-row"><div class="bar between" style="margin-bottom:6px"><span><strong>${esc(fullname(agId))}</strong> · <small>${esc(r.role)}</small></span>${button("✕ Désistement","removeEnrolleeModal",e.id,agId,"danger btn-sm")}</div><div class="rows">${pick("Présence","p_"+agId,POINTAGE,r.presence==="Absent"?"Absent":"Présent")}<div style="display:flex;align-items:flex-end;padding-bottom:10px">${check("🍽️ Repas pris","r_"+agId,!!r.repas)}</div></div></div>`).join("")}
-    ${check("Fermer les inscriptions","closeAfter",e.closed)}`, f => {
+    ${rows.map(([agId,r])=>`<div class="roster-row"><div class="bar between" style="margin-bottom:6px"><span><strong>${esc(fullname(agId))}</strong> · <small>${esc(r.role)}</small></span>${button("✕ Désistement","removeEnrolleeModal",e.id,agId,"danger btn-sm")}</div><div class="rows">${pick("Présence","p_"+agId,POINTAGE,r.presence==="Absent"?"Absent":"Présent")}<div style="display:flex;align-items:flex-end;padding-bottom:10px">${check("🍽️ Repas pris","r_"+agId,!!r.repas)}</div></div></div>`).join("")}`, f => {
       change(s=>{
         const x = s.training.find(y=>y.id===id); if (!x) return;
-        x.closed = f.has("closeAfter");
         for (const agId of Object.keys(x.members)){ x.members[agId].presence = val(f,"p_"+agId)==="Absent"?"Absent":"Présent"; x.members[agId].repas = f.has("r_"+agId); }
       },"Présences et repas enregistrés");
     },"Enregistrer");
@@ -939,7 +964,7 @@ async function compressPhoto(file){
 }
 function declare(){
   const a = me(); if (!a) return;
-  popup("🚨 Déclarer une intervention",`<p class="note">Essai local : ne remplace pas l’alerte officielle SDIS.</p>
+  popup("🚨 Déclarer une intervention",`<p class="note">Outil interne : ne remplace pas la chaîne d’alerte officielle SDIS.</p>
     ${field("Intitulé","title","",'required maxlength="100"')}${field("Commune ou secteur","sector","",'required maxlength="100"')}
     <label>Spécialité<select name="target"><option value="Tous">Tous (SAV + Plongeurs)</option><option value="SAV">SAV uniquement</option><option value="Plongeur">Plongeurs uniquement</option></select></label>
     ${area("Premier détail (facultatif)","note")}
@@ -1098,9 +1123,9 @@ function opsPage(){
     ${ac?`<div class="bar between card" style="padding:10px 13px"><small>🗂️ ${ac} renfort(s) dans Historique</small>${button("Voir ›","openHistFilter","ops","","btn-sm")}</div>`:""}`;
 }
 
-// === HISTORIQUE (ENTRAÎNEMENTS + INTERVENTIONS + RENFORTS TERMINÉS) ===
+// === HISTORIQUE (ENTRAÎNEMENTS CLÔTURÉS, INTERVENTIONS & RENFORTS) ===
 function historyPage(){
-  const at=archivedTrainings().map(x=>({k:"train",t:x.doneAt||civil(x.date).getTime(),item:x}));
+  const at=archivedTrainings().map(x=>({k:"train",t:x.archivedAt||civil(x.date).getTime(),item:x}));
   const ai=archivedIncidents().map(x=>({k:"inter",t:x.closedAt||x.at,item:x}));
   const ao=archivedEvents().map(x=>({k:"ops",t:x.closedAt||(x.start+x.hours*H),item:x}));
   let all=[...at,...ai,...ao].sort((a,b)=>b.t-a.t);
@@ -1108,8 +1133,8 @@ function historyPage(){
   return `${subBanner("t-hist","🗂️ Historique","Entraînements, interventions & renforts terminés")}
     <div class="bar" style="margin-bottom:10px">
       ${button(`Tout (${at.length+ai.length+ao.length})`,"histFilter","all","",histFilter==="all"?"primary btn-sm":"btn-sm")}
-      ${button(`Entraînements (${at.length})`,"histFilter","train","",histFilter==="train"?"primary btn-sm":"btn-sm")}
-      ${button(`Interventions (${ai.length})`,"histFilter","inter","",histFilter==="inter"?"primary btn-sm":"btn-sm")}
+      ${button(`Entraîn. (${at.length})`,"histFilter","train","",histFilter==="train"?"primary btn-sm":"btn-sm")}
+      ${button(`Interv. (${ai.length})`,"histFilter","inter","",histFilter==="inter"?"primary btn-sm":"btn-sm")}
       ${button(`Renforts (${ao.length})`,"histFilter","ops","",histFilter==="ops"?"primary btn-sm":"btn-sm")}
     </div>
     ${all.length?all.map(x=>x.k==="train"?trainingCard(x.item,true):x.k==="inter"?interventionCard(x.item,true):weatherEventCard(x.item,true)).join(""):'<p class="card muted">Aucun élément archivé. Tout entraînement, intervention ou renfort clôturé bascule ici automatiquement.</p>'}`;
@@ -1130,13 +1155,12 @@ function printEvent(id){
   window.print();
 }
 
-// === MATÉRIEL & EPI (CLOISONNÉ + CRÉATION HORS LISTE) ===
+// === MATÉRIEL & EPI (ADMIN = TOUS, AGENTS = UNIQUEMENT LEUR MATÉRIEL + CASE HORS LISTE) ===
 function filteredKit(){
   const q=kitSearch.trim().toLowerCase(), r=admin();
-  return S.kit.filter(i=>{
+  return visibleKitScope().filter(i=>{
     const ag=person(i.agent);
-    if(!r && i.agent!==me().id) return false;
-    if(kitFilter==="mine" && i.agent!==me().id) return false;
+    if(r && kitFilter==="mine" && i.agent!==me().id) return false;
     if(kitFilter==="epi" && !i.epi) return false;
     if(kitFilter==="urgent" && !["missing","late","soon"].includes(epiInfo(i).code)) return false;
     if(r && kitFilter==="sav" && !matchesSpeFilter(ag,"sav")) return false;
@@ -1152,67 +1176,51 @@ function renderKitResults(){
     return `<section class="card" style="padding:8px"><div class="table-wrap"><table class="grid"><thead><tr>${r?"<th>Agent</th>":""}<th>Effet</th><th>Détails</th><th>État</th><th>EPI (1 an)</th><th>Actions</th></tr></thead><tbody>${items.map(x=>{const ag=person(x.agent),ep=epiInfo(x);return`<tr>${r?`<td><strong>${esc(fullname(x.agent))}</strong><br>${ag?speBadges(ag.spe):""}</td>`:""}<td><strong>${esc(x.type)}</strong>${x.serial?`<br><small>N° ${esc(x.serial)}</small>`:""}</td><td>${esc(x.brand||"—")} · T.${esc(x.size||"—")} · ${esc(x.year||"—")}</td><td>${pill(x.state,x.state==="Hors service"||x.state==="À remplacer"?"red":"grey")}</td><td>${pill(ep.label,ep.cls)}${x.epi&&ep.due?`<br><small>Éch. ${esc(ep.due)}</small>`:""}</td><td><div class="bar">${r&&x.epi?button("✓","verifyEpi",x.id,"","success btn-sm"):""}${button("✎","editKit",x.id,"","btn-sm")}</div></td></tr>`;}).join("")}</tbody></table></div></section>`;
   }
   const q=kitSearch.trim().toLowerCase();
-  const ags=approvedPeople().filter(a=>{
-    if(!r) return a.id===me().id;
+  const ags = r ? approvedPeople().filter(a=>{
     if(kitFilter==="mine") return a.id===me().id;
     if(kitFilter==="sav"&&!matchesSpeFilter(a,"sav")) return false;
     if(kitFilter==="plongeur"&&!matchesSpeFilter(a,"plongeur")) return false;
     const hm=items.some(i=>i.agent===a.id); if(kitFilter==="epi"||kitFilter==="urgent") return hm;
     return q ? `${a.nom} ${a.prenom} ${a.centre}`.toLowerCase().includes(q)||hm : true;
-  });
+  }) : [me()];
   if(!ags.length) return '<p class="card muted">Aucun résultat.</p>';
   return ags.map(ag=>{
     const ai=items.filter(x=>x.agent===ag.id), u=ai.filter(x=>epiInfo(x).urgent).length, epC=ai.filter(x=>x.epi).length;
-    return `<section class="card"><div class="bar between"><div><h3 style="margin-bottom:2px">${esc(fullname(ag.id))} ${speBadges(ag.spe)}</h3><small>${esc(ag.centre||"—")} · ${ai.length} effet(s) · ${epC} EPI</small></div><div class="bar">${u?pill(`${u} EPI`,"red"):(epC?pill("EPI OK","green"):"")}${r?button("+","editKitFor",ag.id,"","btn-sm"):""}</div></div>
+    return `<section class="card"><div class="bar between"><div><h3 style="margin-bottom:2px">${r?esc(fullname(ag.id)):"Mon paquetage"} ${speBadges(ag.spe)}</h3><small>${esc(ag.centre||"—")} · ${ai.length} effet(s) · ${epC} EPI</small></div><div class="bar">${u?pill(`${u} EPI`,"red"):(epC?pill("EPI OK","green"):"")}${r?button("+","editKitFor",ag.id,"","btn-sm"):""}</div></div>
       ${ai.length?`<ul class="list">${ai.map(x=>{const ep=epiInfo(x);return`<li><div class="bar between"><strong>${esc(x.type)}${x.serial?` <small>· ${esc(x.serial)}</small>`:""}</strong><div class="bar">${pill(x.state,x.state==="Hors service"||x.state==="À remplacer"?"red":"grey")}${x.epi?pill(ep.label,ep.cls):""}</div></div><div class="muted" style="font-size:.8rem;margin:3px 0">${esc(x.brand||"—")} · T.${esc(x.size||"—")} · ${esc(x.year||"—")}${x.epi?`<br>Vérif. : <strong>${esc(x.verifDate||"Jamais")}</strong>${ep.due?` → Éch. <strong>${esc(ep.due)}</strong>`:""}`:""}</div><div class="bar" style="margin-top:5px">${r&&x.epi?button("✓ Vérifié","verifyEpi",x.id,"","success btn-sm"):""}${button("Modifier","editKit",x.id,"","btn-sm")}${button("Retirer","deleteKit",x.id,"","btn-sm")}</div></li>`;}).join("")}</ul>`:`<p class="muted" style="margin:6px 0 0;font-size:.82rem">Aucun matériel renseigné.</p>`}</section>`;
   }).join("");
 }
 function kitPage(){
   const r=admin(), sc=visibleKitScope(), urg=sc.filter(x=>epiInfo(x).urgent).length, soon=sc.filter(x=>epiInfo(x).code==="soon").length;
-  return `${subBanner("t-kit",r?"🦺 Matériel & EPI (Équipe)":"🦺 Mon matériel & EPI",r?"Listing complet de tous les agents & contrôle EPI":"Ton paquetage personnel & suivi EPI",`<div class="bar">${button("+ Effet","editKit","","","primary btn-sm")}${button("📦","request","","","btn-sm")}</div>`)}
+  return `${subBanner("t-kit",r?"🦺 Matériel & EPI (Équipe)":"🦺 Mon matériel & EPI",r?"Tous les agents & contrôle annuel EPI":"Ton paquetage personnel uniquement",`<div class="bar">${button("+ Effet","editKit","","","primary btn-sm")}${button("📦","request","","","btn-sm")}</div>`)}
     <section class="card"><div class="legend" style="margin-bottom:8px">${pill(`Total : ${sc.length}`)}${pill(`EPI : ${sc.filter(x=>x.epi).length}`,"plongeur")}${pill(`À vérifier : ${urg}`,urg?"red":"green")}${soon?pill(`Sous 30j : ${soon}`,"orange"):""}</div>
       <input id="kitSearchInput" type="search" value="${esc(kitSearch)}" placeholder="${r?"Rechercher agent, effet, marque, n° série…":"Rechercher un effet, une marque, un n° série…"}" style="margin:0 0 8px">
       <div class="bar" style="margin-bottom:8px">${button("Tout","kitFilter","all","",kitFilter==="all"?"primary btn-sm":"btn-sm")}${button("EPI","kitFilter","epi","",kitFilter==="epi"?"primary btn-sm":"btn-sm")}${button("À vérifier","kitFilter","urgent","",kitFilter==="urgent"?"danger btn-sm":"btn-sm")}${r?button("SAV","kitFilter","sav","",kitFilter==="sav"?"primary btn-sm":"btn-sm")+button("Plongeurs","kitFilter","plongeur","",kitFilter==="plongeur"?"primary btn-sm":"btn-sm")+button("Moi","kitFilter","mine","",kitFilter==="mine"?"primary btn-sm":"btn-sm"):""}</div>
-      <div class="bar between"><div class="bar">${button(r?"Par agent":"Fiches","kitMode","agents","",kitMode==="agents"?"primary btn-sm":"btn-sm")}${button("Tableau","kitMode","table","",kitMode==="table"?"primary btn-sm":"btn-sm")}</div><div class="bar">${button("📄 PDF","printKit","","","btn-sm")}${button("📊 Excel","csvKit","","","btn-sm")}</div></div></section>
+      <div class="bar between"><div class="bar">${button(r?"Par agent":"Liste","kitMode","agents","",kitMode==="agents"?"primary btn-sm":"btn-sm")}${button("Tableau","kitMode","table","",kitMode==="table"?"primary btn-sm":"btn-sm")}</div><div class="bar">${button("📄 PDF","printKit","","","btn-sm")}${button("📊 Excel","csvKit","","","btn-sm")}</div></div></section>
     <div id="kitResults">${renderKitResults()}</div>`;
 }
 function editKit(id, forced=""){
   const x=find("kit",id), a=me(); if(!a||(x&&x.agent!==a.id&&!admin())) return;
-  const tg=x?.agent||forced||a.id, cats=allKitCats();
-  const existingCustom = x && !cats.includes(x.type) ? x.type : "";
-  const dt = x ? (existingCustom ? "__OTHER__" : x.type) : cats[0];
-  const isE = x ? !!x.epi : DEFAULT_EPI.has(dt);
-
-  popup(x?"Modifier un effet":"Ajouter un effet",`
-    ${admin()?`<label>Agent<select name="agent">${approvedPeople().map(p=>`<option value="${esc(p.id)}" ${p.id===tg?"selected":""}>${esc(fullname(p.id))}</option>`).join("")}</select></label>`:""}
-    <label>Effet (liste déroulante)
-      <select name="type">
-        ${cats.map(c=>`<option value="${esc(c)}" ${c===dt?"selected":""}>${esc(c)}</option>`).join("")}
-        <option value="__OTHER__" ${dt==="__OTHER__"?"selected":""}>➕ Autre matériel (non prévu dans la liste)…</option>
-      </select>
-    </label>
-    ${field("Ou créer un matériel hors liste","customType",existingCustom,'maxlength="60" placeholder="Ex. Longe, Harnais, Combinaison étanche…"')}
+  const tg=x?.agent||forced||a.id, cats=allCats(), inList=!x||cats.includes(x.type);
+  const dt=inList?(x?.type||cats[0]):"Autre (hors liste)", isE=x?!!x.epi:DEFAULT_EPI.has(dt);
+  popup(x?"Modifier un effet":"Ajouter un effet",`${admin()?`<label>Agent<select name="agent">${approvedPeople().map(p=>`<option value="${esc(p.id)}" ${p.id===tg?"selected":""}>${esc(fullname(p.id))}</option>`).join("")}</select></label>`:""}
+    ${pick("Effet (liste déroulante)","type",[...cats,"Autre (hors liste)"],dt)}
+    ${field("Ou créer un matériel hors liste","customType",inList?"":x.type,'maxlength="60" placeholder="Saisir si absent de la liste (ex. Harnais, Sangle…)"')}
     <div class="rows">${field("Marque","brand",x?.brand,'maxlength="60"')}${field("Taille","size",x?.size,'maxlength="30"')}${pick("État","state",STATES,x?.state||"Bon")}${field("Année","year",x?.year,`type="number" min="1980" max="${today().slice(0,4)}"`)}</div>
     ${field("N° série / lot","serial",x?.serial,'maxlength="60"')}${check("EPI à vérifier 1 fois/an","epi",isE)}
     <div id="epiW" ${isE?"":"hidden"}><div class="rows">${field("Dernière vérif.","verifDate",x?.verifDate,`type="date" max="${today()}"`)}${field("Remarque EPI","verifNote",x?.verifNote,'maxlength="120"')}</div></div>`, f => {
-      const custom = val(f,"customType"), chosen = val(f,"type");
-      const finalType = custom || (chosen==="__OTHER__" ? "" : chosen);
-      if (!finalType) return say("Saisis le nom du nouveau matériel dans la case « Ou créer un matériel hors liste ».");
+      const custom = val(f,"customType"), picked = val(f,"type");
+      const finalType = custom || (picked!=="Autre (hors liste)" ? picked : "");
+      if (!finalType) return say("Choisis un effet dans la liste ou saisis un nouveau matériel dans la case hors liste.");
       const epi=f.has("epi"), fd={agent:admin()?val(f,"agent")||a.id:a.id,type:finalType,brand:val(f,"brand"),size:val(f,"size"),state:val(f,"state"),year:val(f,"year"),serial:val(f,"serial"),epi,verifDate:epi?val(f,"verifDate"):"",verifNote:epi?val(f,"verifNote"):""};
       change(s=>{
-        if (!Array.isArray(s.customCats)) s.customCats = [];
-        if (!CATS.includes(finalType) && !s.customCats.includes(finalType)) s.customCats.push(finalType);
-        if(x) Object.assign(s.kit.find(i=>i.id===id),fd); else s.kit.push({id:uid(),verifBy:"",...fd});
-      }, custom ? `Matériel « ${finalType} » créé et ajouté à la liste` : "Matériel enregistré");
+        if (custom && !CATS.includes(custom) && !(s.customCats||[]).includes(custom)) { if(!Array.isArray(s.customCats)) s.customCats=[]; s.customCats.push(custom); }
+        if (x) Object.assign(s.kit.find(i=>i.id===id),fd); else s.kit.push({id:uid(),verifBy:"",...fd});
+      },"Matériel enregistré");
     });
-
-  const f=$("popupForm"), ts=f.elements.namedItem("type"), ci=f.elements.namedItem("customType"), ec=f.elements.namedItem("epi"), w=$("epiW");
-  let tch=!!x;
+  const f=$("popupForm"), ts=f.elements.namedItem("type"), ct=f.elements.namedItem("customType"), ec=f.elements.namedItem("epi"), w=$("epiW"); let tch=!!x;
   ec.onchange=()=>{tch=true;w.hidden=!ec.checked;};
-  ts.onchange=()=>{
-    if (ts.value==="__OTHER__") { ci.focus(); }
-    if (!tch) { ec.checked=DEFAULT_EPI.has(ts.value); w.hidden=!ec.checked; }
-  };
+  ts.onchange=()=>{ if(ts.value==="Autre (hors liste)") ct.focus(); if(!tch){ec.checked=DEFAULT_EPI.has(ts.value);w.hidden=!ec.checked;} };
 }
 function printKit(){
   const items=filteredKit().slice().sort((a,b)=>fullname(a.agent).localeCompare(fullname(b.agent))||a.type.localeCompare(b.type));
@@ -1233,12 +1241,12 @@ function csvKit(){
 // === DEMANDES MATÉRIEL & CLOCHE NOTIFICATIONS ===
 function request(){
   const a=me(); if(!a) return;
-  const cats = allKitCats();
-  popup("📦 Demande de matériel",`<label>Effet demandé<select name="type">${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")}<option value="__OTHER__">➕ Autre matériel (hors liste)…</option></select></label>
-    ${field("Ou autre matériel (si absent de la liste)","customType","",'maxlength="60" placeholder="Préciser si hors liste"')}
-    ${field("Taille","size","",'maxlength="30"')}${pick("Urgence","urgency",["Normale","Urgente (EPI)"],"Normale")}${area("Motif","reason","","required")}`, f => {
-    const custom=val(f,"customType"), chosen=val(f,"type"), finalType=custom||(chosen==="__OTHER__"?"":chosen), r=val(f,"reason");
-    if(!finalType) return say("Précise le nom du matériel demandé."); if(!r) return say("Précise le motif.");
+  popup("📦 Demande de matériel",`${pick("Effet demandé","type",[...allCats(),"Autre (hors liste)"])}
+    ${field("Ou autre matériel (hors liste)","customType","",'maxlength="60" placeholder="Si absent de la liste"')}
+    ${field("Taille (facultatif)","size","",'maxlength="30"')}${pick("Urgence","urgency",["Normale","Urgente (EPI)"],"Normale")}${area("Motif","reason","","required")}`, f => {
+    const custom=val(f,"customType"), picked=val(f,"type"), finalType=custom||(picked!=="Autre (hors liste)"?picked:""), r=val(f,"reason");
+    if(!finalType) return say("Choisis ou saisis le matériel demandé.");
+    if(!r) return say("Précise le motif.");
     change(s=>s.requests.unshift({id:uid(),agent:a.id,type:finalType,size:val(f,"size"),urgency:val(f,"urgency"),reason:r,status:"En attente",at:Date.now()}),"Demande enregistrée");
   },"Envoyer");
 }
@@ -1253,11 +1261,11 @@ function requestsPage(){
 }
 function bell(){
   const a=me(); if(!a) return;
-  const r=admin(), ea=visibleUrgentEpiCount(), ps=pendingPeopleCount(), ns=myNotifs(), un=unreadNotifCount();
+  const r=admin(), ea=urgentEpiCount(), ps=pendingPeopleCount(), ns=myNotifs(), un=unreadNotifCount();
   popup("🔔 Notifications",`${r&&ps?`<p class="note" style="background:#fff4cc;color:#6b4400;margin-bottom:9px"><strong>⏳ ${ps} inscription(s) à valider</strong><br>${button("Ouvrir Personnel","go","staff","","btn-sm primary")}</p>`:""}
     ${ea?`<p class="note" style="margin-bottom:9px"><strong>🛡️ ${ea} EPI à vérifier</strong><br>${button("Ouvrir EPI","openEpiUrgent","","","btn-sm primary")}</p>`:""}
     <div class="bar between" style="margin:4px 0 7px"><h3 style="margin:0">Entraînements & échanges (${ns.length})</h3>${un?button("Tout lu","markAllRead","","","btn-sm"):""}</div>
-    ${ns.length?ns.slice(0,20).map(n=>`<div class="notif-item${!(n.readBy||[]).includes(a.id)?" unread":""}"><div class="bar between"><strong>${esc(n.title)}</strong><small>${esc(dateTime.format(n.at))}</small></div><div class="muted" style="margin:3px 0">${esc(n.body)}</div>${n.link?button("Ouvrir ›","openNotif",n.id,"","btn-sm"):""}</div>`).join(""):"<p class='muted' style='font-size:.83rem'>Aucune notification d’entraînement.</p>"}
+    ${ns.length?ns.slice(0,20).map(n=>`<div class="notif-item${!(n.readBy||[]).includes(a.id)?" unread":""}"><div class="bar between"><strong>${esc(n.title)}</strong><small>${esc(dateTime.format(n.at))}</small></div><div class="muted" style="margin:3px 0">${esc(n.body)}</div>${n.link?button("Voir ›","openNotif",n.id,"","btn-sm"):""}</div>`).join(""):"<p class='muted' style='font-size:.83rem'>Aucune notification d’entraînement.</p>"}
     <h3 style="margin-top:12px">${r?"Demandes de matériel":"Mes demandes"}</h3>${requestList(r?S.requests:S.requests.filter(x=>x.agent===a.id),r)}`);
 }
 
@@ -1339,7 +1347,7 @@ function importZone(){
 
 // === RENDU & ACTIONS ===
 function renderHeader(a){
-  const nTot = unreadNotifCount() + (admin()?pendingPeopleCount()+visiblePendingRequests():0) + visibleUrgentEpiCount();
+  const nTot = unreadNotifCount() + urgentEpiCount() + (admin()?pendingPeopleCount()+visiblePendingReqCount():0);
   const init = ((a.prenom?.[0]||"")+(a.nom?.[0]||"")).toUpperCase() || "UN";
   const right = `<div class="top-actions"><button type="button" class="icon-round" data-act="bell" aria-label="Notifications">🔔${nTot?`<span class="bell-badge">${nTot>99?"99+":nTot}</span>`:""}</button><button type="button" class="avatar-round" data-act="profile" aria-label="Profil">${esc(init)}</button></div>`;
   if (page==="home"){
@@ -1350,7 +1358,7 @@ function renderHeader(a){
   }
 }
 function renderNav(){
-  const ec=visibleUrgentEpiCount(), tc=monthTrainingsCount(), hc=historyTotalCount(), cur=p=>page===p?'aria-current="page"':"";
+  const ec=urgentEpiCount(), tc=monthTrainingsCount(), hc=historyTotalCount(), cur=p=>page===p?'aria-current="page"':"";
   $("navGrid").innerHTML=`<button type="button" data-act="go" data-id="home" ${cur("home")}><span class="nav-ico ni-home">🏠</span>Accueil</button>
     <button type="button" data-act="go" data-id="training" ${cur("training")}><span class="nav-ico ni-train">📅${tc?`<span class="nav-dot">${tc}</span>`:""}</span>Entraîn.</button>
     <button type="button" class="declare" data-act="declare"><span class="nav-ico">🚨</span>Déclarer</button>
@@ -1372,8 +1380,7 @@ function render(){
 
 const actions = {
   auth:()=>{registering=!registering;regConfirmMsg="";render();},
-  demo:()=>{session("demo");render();ensureWeather(false);ensureHydro(false);},
-  close:closePopup, profile:openProfile, bell, go, editPerson, editAppCode, editFlash,
+  close:closePopup, profile:openProfile, changeAdminPass, bell, go, editPerson, editAppCode, editFlash,
   logout:()=>{closePopup();session("");render();},
   markAllRead:()=>{ const a=me(); if(a) change(s=>{for(const n of s.notifs||[]) if(n.to?.includes(a.id)&&!n.readBy.includes(a.id)) n.readBy.push(a.id);},"Marqué comme lu",()=>bell()); },
   openNotif:id=>{
@@ -1381,7 +1388,7 @@ const actions = {
     change(s=>{const t=(s.notifs||[]).find(x=>x.id===id); if(t&&!t.readBy.includes(a.id)) t.readBy.push(a.id);},"",()=>{
       if(n.link?.date) selected=n.link.date;
       if(n.link?.histFilter) histFilter=n.link.histFilter;
-      if(n.link?.page){ page=n.link.page; render(); if(page==="training") setTimeout(()=>$("daySessions")?.scrollIntoView({behavior:"smooth",block:"start"}),60); }
+      if(n.link?.page){ page=n.link.page; render(); setTimeout(()=>$("daySessions")?.scrollIntoView({behavior:"smooth",block:"start"}),60); }
     });
   },
   staffFilter:f=>{staffFilter=f;render();},
@@ -1395,35 +1402,31 @@ const actions = {
   editTraining, enroll, observation, manageSession, pdf,
   closeTraining:id=>{
     const e=find("training",id), a=me();
-    if(!e||e.done||!canManageSession(a,e)) return;
-    if(confirm(`Clôturer l’entraînement « ${e.title} » ? Il sera stocké dans Historique (le PDF CFIS restera téléchargeable).`)){
+    if(!e||e.archived||!canManageSession(a,e)) return;
+    if(confirm(`Clôturer l’entraînement « ${e.title} » ? Il sera archivé dans Historique (le PDF CFIS restera disponible).`)){
       change(s=>{
         const t=s.training.find(x=>x.id===id);
-        t.done=true; t.closed=true; t.doneAt=Date.now(); t.doneBy=a.id;
-        const admins=s.people.filter(p=>p.admin&&p.status==="approved"&&p.id!==a.id).map(p=>p.id);
-        if(admins.length){
-          const ms=Object.values(t.members||{}), pres=ms.filter(m=>(m.presence||"Présent")==="Présent").length, rep=ms.filter(m=>m.repas).length;
-          pushNotif(s, admins, `✅ Entraînement clôturé · ${t.title}`, `Clôturé par ${a.prenom} ${a.nom} · ${pres} présent(s), ${rep} repas (archivé dans Historique)`, {page:"history",histFilter:"train"});
-        }
+        t.archived=true; t.closed=true; t.archivedAt=Date.now(); t.archivedBy=a.id;
+        pushNotif(s, sessionParticipants(t,a.id), `🏁 Entraînement clôturé · ${t.title}`, `Archivé dans Historique par ${a.prenom} ${a.nom}.`, {page:"history",histFilter:"train"});
       },"Entraînement clôturé et archivé dans Historique");
     }
   },
   reopenTraining:id=>{
     const e=find("training",id);
-    if(admin()&&e?.done&&confirm("Réouvrir cet entraînement dans le calendrier actif ?")){
-      change(s=>{const t=s.training.find(x=>x.id===id);t.done=false;t.doneAt=null;t.doneBy="";},"Entraînement réouvert",()=>{selected=e.date;page="training";});
+    if(admin()&&e?.archived&&confirm("Réouvrir cet entraînement dans le calendrier ?")){
+      change(s=>{const t=s.training.find(x=>x.id===id);t.archived=false;t.closed=false;t.archivedAt=null;t.archivedBy="";},"Entraînement réouvert",()=>{selected=e.date;page="training";});
     }
   },
   deleteArchivedTraining:id=>{
-    if(admin()&&find("training",id)?.done&&confirm("Supprimer définitivement cet entraînement de l’historique ?")){
+    if(admin()&&find("training",id)&&confirm("Supprimer définitivement cet entraînement de l’historique ?")){
       change(s=>{s.training=s.training.filter(x=>x.id!==id);},"Entraînement supprimé");
     }
   },
-  removeEnrollee:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.done&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`); },
-  removeEnrolleeModal:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.done&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`,()=>{const u=find("training",sid);if(u&&!u.done&&Object.keys(u.members).length&&canManageSession(me(),u)) manageSession(sid);}); },
+  removeEnrollee:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.archived&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`); },
+  removeEnrolleeModal:(sid,aid)=>{ const e=find("training",sid); if(e&&!e.archived&&canManageSession(me(),e)&&e.members[aid]&&confirm(`Retirer ${fullname(aid)} (désistement) ?`)) change(s=>{delete s.training.find(x=>x.id===sid).members[aid];},`${fullname(aid)} retiré(e)`,()=>{const u=find("training",sid);if(u&&Object.keys(u.members).length&&canManageSession(me(),u)) manageSession(sid);}); },
   deleteTraining:id=>{ const e=find("training",id); if(admin()&&e&&!Object.keys(e.members).length&&confirm("Supprimer cette séance ?")) change(s=>{s.training=s.training.filter(x=>x.id!==id);},"Séance supprimée"); },
-  unenroll:id=>{ const e=find("training",id), a=me(); if(e&&!e.closed&&!e.done&&a&&confirm("Retirer ton inscription ?")) change(s=>{delete s.training.find(x=>x.id===id).members[a.id];},"Désinscrit"); },
-  deleteQa:(sid,mid)=>{ const e=find("training",sid), m=e?.messages?.find(x=>x.id===mid); if(!e||e.done||!m||(!canManageSession(me(),e)&&m.by!==me()?.id)) return; if(confirm("Supprimer ce message ?")) change(s=>{const t=s.training.find(x=>x.id===sid);t.messages=t.messages.filter(x=>x.id!==mid);},"Message supprimé"); },
+  unenroll:id=>{ const e=find("training",id), a=me(); if(e&&!e.closed&&!e.archived&&a&&confirm("Retirer ton inscription ?")) change(s=>{delete s.training.find(x=>x.id===id).members[a.id];},"Désinscrit"); },
+  deleteQa:(sid,mid)=>{ const e=find("training",sid), m=e?.messages?.find(x=>x.id===mid); if(!e||e.archived||!m||(!canManageSession(me(),e)&&m.by!==me()?.id)) return; if(confirm("Supprimer ce message ?")) change(s=>{const t=s.training.find(x=>x.id===sid);t.messages=t.messages.filter(x=>x.id!==mid);},"Message supprimé"); },
   declare, slot, tranche,
   presetHours:(_,v)=>{const i=document.querySelector('#weatherEventForm input[name="hours"]'); if(i){i.value=v;i.focus();}},
   applySlot:(_,v)=>{if(activeSlot) enregistrerHeures(activeSlot.id,[activeSlot.k],v);},
@@ -1483,7 +1486,7 @@ document.addEventListener("submit", e => {
   if (trId){
     e.preventDefault();
     const tr=find("training",trId), a=me(), text=val(new FormData(form),"text");
-    if (!tr||tr.done||!a||!text||!(admin()||canEnrollTraining(a,tr)||tr.members[a.id])) return;
+    if (!tr||tr.archived||!a||!text||!(admin()||canEnrollTraining(a,tr)||tr.members[a.id])) return;
     const isT = isTrainerOn(a,tr), roleTag = isT ? "Formateur" : (admin() ? "Responsable" : "Stagiaire");
     change(s=>{
       const target = s.training.find(x=>x.id===trId);
